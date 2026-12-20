@@ -1,6 +1,14 @@
 # Statistics
 
-[Open Statistics](https://study-hub-opal-mu.vercel.app/subjects/statistics/) · [Revision PDF](docs/on-thi/Statistics_Revision_Guide.pdf)
+[Open Statistics on Study Hub](https://study-hub-opal-mu.vercel.app/subjects/statistics/) · [Subject index](../../README.md)
+
+## How to study
+
+1. Start with the [Statistics Revision Guide (26 pages)](docs/on-thi/Statistics_Revision_Guide.pdf) for the lecture summaries and method guide. Use it for revision at home; print only if you prefer working on paper.
+2. Recall the methods with [flashcards](https://study-hub-opal-mu.vercel.app/subjects/statistics/#flashcards), then use the [quiz and fill-ins](https://study-hub-opal-mu.vercel.app/subjects/statistics/#quiz) to find and retry weak topics.
+3. Solve the [written problems](https://study-hub-opal-mu.vercel.app/subjects/statistics/#tu-luan) before opening the worked answers on the site or in the PDF.
+
+## What's included
 
 Original study content organized around the 12 topics in the local 61CSE214 notes: role of statistics, descriptive statistics, probability, discrete distributions, continuous distributions, joint distributions, estimation and sampling, statistical intervals, one-sample tests, two-sample inference, regression and correlation, and one-way ANOVA.
 
@@ -11,6 +19,8 @@ Original study content organized around the 12 topics in the local 61CSE214 note
 - English UI, questions and answers, with concise Vietnamese tips about common mistakes.
 
 The problems and PDF are original revision materials, not official exam questions. No raw instructor slides, exam papers, textbooks, personal contact information or private source paths are included. The local course materials were used to identify scope; they are not copied into this subject.
+
+## Regenerate and verify
 
 `study.json` contains the recall content, questions, overviews and written solutions. `build_revision.py` generates `index.html` and the revision PDF from it. The normal site build consumes the committed HTML, JSON and PDF with `node build.mjs`; it does not require Python or fonts on Vercel.
 
