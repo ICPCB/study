@@ -11,11 +11,15 @@ for (const subject of await readdir(join(root, 'subjects'), { withFileTypes: tru
   if (!subject.isDirectory()) continue;
   const source = join(root, 'subjects', subject.name);
   const target = join(output, 'subjects', subject.name);
-  const pdfs = join(source, 'docs', 'on-thi');
   await mkdir(join(target, 'pdf'), { recursive: true });
-  for (const file of ['index.html', 'study.json']) {
-    await copyFile(join(source, file), join(target, file));
+  await copyFile(join(source, 'index.html'), join(target, 'index.html'));
+  if (subject.name === 'software-engineering-1') {
+    await copyFile(join(source, 'TONG-HOP.pdf'), join(target, 'pdf', 'TONG-HOP.pdf'));
+    continue;
   }
+
+  await copyFile(join(source, 'study.json'), join(target, 'study.json'));
+  const pdfs = join(source, 'docs', 'on-thi');
   for (const file of await readdir(pdfs, { withFileTypes: true })) {
     if (file.isFile() && file.name.endsWith('.pdf')) {
       await copyFile(join(pdfs, file.name), join(target, 'pdf', file.name));
