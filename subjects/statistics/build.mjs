@@ -25,10 +25,16 @@ function tex(source, displayMode = false) {
   });
 }
 
+function inlineTex(source) {
+  const breakableList = source.replace(/-?\d+(?:\.\d+)?(?:,\s*-?\d+(?:\.\d+)?){4,}/g,
+    (list) => list.replaceAll(',', ',\\allowbreak '));
+  return tex(breakableList);
+}
+
 function rich(source) {
   source = source.replace(/([A-Za-z]+)\$(\^(?:\{[^{}]+\}|\d))\$/g,
     (_, unit, power) => '$\\text{' + unit + '}' + power + '$');
-  return source.split(/(?<!\\)\$(.*?)(?<!\\)\$/g).map((part, i) => i % 2 ? tex(part) :
+  return source.split(/(?<!\\)\$(.*?)(?<!\\)\$/g).map((part, i) => i % 2 ? inlineTex(part) :
     escape(part).replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>').replace(/\*([^*]+)\*/g, '<em>$1</em>')
   ).join('');
 }
@@ -146,9 +152,10 @@ function figure(id) {
   }
   if (id === 'L11-S07-example') {
     return svg('0 0 460 160', 'Curved residual pattern', '<path class="axes" d="M35 12V135H440 M35 76H440"/>' +
-      [[65,32],[100,53],[136,79],[174,103],[212,111],[251,102],[287,83],[325,67],[365,43],[406,24]]
+      [[50,16.6],[80,46.3],[110,70.6],[140,89.5],[170,103],[200,111.1],[230,113.8],
+        [260,111.1],[290,103],[320,89.5],[350,70.6],[380,46.3],[410,16.6]]
         .map(([x,y]) => '<circle class="residual" cx="' + x + '" cy="' + y + '" r="4"/>').join('') +
-      '<text x="239" y="155">Fitted value</text><text x="55" y="19">Residual</text>');
+      '<text x="239" y="155">Fitted value (centered scale)</text><text x="55" y="19">Residual</text>');
   }
   throw new Error('Unknown figure ' + id);
 }
@@ -263,10 +270,17 @@ export async function buildStatistics(target) {
   const { formulas, explain } = await load('./content/recall.json');
   const lectureOf = new Map(sections.map((s) => [s.id, s.lecture]));
   const associate = (item) => ({ ...item, lecture: lectureOf.get(item.section) });
+  const overrides = new Map(Object.entries(await load('./content/calculation-overrides.json')));
   const calculate = (await load('./study.json')).slice(1).flatMap(({ chapter, quiz }) =>
-    quiz.flatMap(([prompt, answers, correct, why], i) => !selection[chapter] || selection[chapter].includes(i + 1)
-      ? [{ id: 'C-L' + two(chapter) + '-Q' + two(i + 1), lecture: chapter, prompt: rich(prompt),
-        options: answers.map(rich), answer: answers[correct ?? 0], correct, why: rich(why) }] : []));
+    quiz.flatMap(([prompt, answers, correct, why], i) => {
+      if (selection[chapter] && !selection[chapter].includes(i + 1)) return [];
+      const id = 'C-L' + two(chapter) + '-Q' + two(i + 1);
+      const override = overrides.get(id);
+      overrides.delete(id);
+      return [{ id, lecture: chapter, prompt: rich(override?.prompt ?? prompt),
+        options: answers.map(rich), answer: answers[correct ?? 0], correct, why: rich(override?.why ?? why) }];
+    }));
+  if (overrides.size) throw new Error('Unknown calculation override IDs: ' + [...overrides.keys()].join(', '));
   await writeFile(join(target, 'recall.json'), JSON.stringify({
     formulas: formulas.map((item) => ({ ...associate(item), tex: tex(item.tex, true), options: item.options.map((opt) => tex(opt, true)),
       cue: rich(item.cue), symbols: rich(item.symbols), why: rich(item.why), trap: rich(item.trap) })),

@@ -4,7 +4,7 @@
       "id": "F-L02-S04",
       "section": "L02-S04",
       "name": "Upper box-plot fence",
-      "cue": "Set the cutoff above which an observation is a potential outlier.",
+      "cue": "Under the standard box-plot rule, find the upper fence for potential outliers.",
       "tex": "UF=Q_3+1.5IQR",
       "symbols": "$Q_3$ is the upper quartile and $IQR$ is the interquartile range.",
       "options": [
@@ -89,7 +89,7 @@
       "id": "F-L03-S06",
       "section": "L03-S06",
       "name": "Total probability over a partition",
-      "cue": "Find the chance of a target event by splitting the sample space into cases.",
+      "cue": "Compute a target probability from a partition of mutually exclusive, exhaustive cases, each with positive probability.",
       "tex": "P(B)=\\sum_i P(B\\mid E_i)P(E_i)",
       "symbols": "$B$ is the target and $E_i$ are the disjoint, exhaustive cases.",
       "options": [
@@ -123,7 +123,7 @@
       "id": "F-L03-S08",
       "section": "L03-S08",
       "name": "Bayes' theorem",
-      "cue": "Update the chance of a particular cause after observing evidence.",
+      "cue": "Given evidence of positive probability, update the prior probability of a cause using the likelihood of that evidence.",
       "tex": "P(E_j\\mid B)=\\frac{P(B\\mid E_j)P(E_j)}{P(B)}",
       "symbols": "$E_j$ is the cause and $B$ is the observed evidence.",
       "options": [
@@ -133,7 +133,7 @@
         "P(E_j\\mid B)=\\frac{P(B\\mid E_j)P(E_j)}{P(B)}"
       ],
       "correct": 3,
-      "why": "Nhân độ khả dĩ với xác suất tiên nghiệm rồi chia xác suất bằng chứng.",
+      "why": "Nhân xác suất tiên nghiệm với xác suất quan sát được bằng chứng khi biết nguyên nhân, rồi chia cho xác suất của bằng chứng.",
       "trap": "Đừng đánh đồng hai chiều điều kiện."
     },
     {
@@ -208,7 +208,7 @@
       "id": "F-L04-S06",
       "section": "L04-S06",
       "name": "Geometric waiting-time mass",
-      "cue": "Find the chance the first success occurs on a particular trial.",
+      "cue": "In independent Bernoulli trials with the same success probability, find the chance that the first success occurs on trial $x$.",
       "tex": "P(X=x)=(1-p)^{x-1}p",
       "symbols": "$X$ counts trials through the first success and $p$ is the success probability.",
       "options": [
@@ -218,14 +218,14 @@
         "P(X=x)=(1-p)^{x-1}"
       ],
       "correct": 0,
-      "why": "Trước lần cuối có đúng số lần thất bại bằng số lần thử trừ một.",
+      "why": "Để thành công lần đầu ở lần thử thứ $x$, cả $x-1$ lần trước đều phải thất bại.",
       "trap": "Vẫn phải nhân xác suất thành công của lần cuối."
     },
     {
       "id": "F-L04-S06-2",
       "section": "L04-S06",
       "name": "Negative binomial waiting-time mass",
-      "cue": "Find the chance a specified success number is reached on a particular trial.",
+      "cue": "In independent Bernoulli trials with the same success probability, find the chance of the $r$th success on trial $x$, where $x\\ge r$.",
       "tex": "P(T=x)=\\binom{x-1}{r-1}p^r(1-p)^{x-r}",
       "symbols": "$T$ counts trials through success $r$ and $p$ is the success probability.",
       "options": [
@@ -242,7 +242,7 @@
       "id": "F-L04-S07",
       "section": "L04-S07",
       "name": "Hypergeometric mass",
-      "cue": "Find the probability of a marked count in a sample drawn without replacement.",
+      "cue": "Find the probability of exactly $x$ marked objects in a simple random sample of fixed size drawn without replacement.",
       "tex": "P(X=x)=\\frac{\\binom Kx\\binom{N-K}{n-x}}{\\binom Nn}",
       "symbols": "$N$ is the population size, $K$ the marked count, $n$ the sample size and $x$ the marked sample count.",
       "options": [
@@ -252,14 +252,14 @@
         "P(X=x)=\\frac{\\binom Kx\\binom{N-K}{n-x}}{\\binom Kn}"
       ],
       "correct": 2,
-      "why": "Chọn riêng vật được đánh dấu và vật không đánh dấu rồi chia tổng số mẫu.",
+      "why": "Nhân số cách chọn các vật được đánh dấu với số cách chọn các vật còn lại, rồi chia cho tổng số mẫu có thể chọn.",
       "trap": "Mẫu số phải đếm các mẫu có đúng cỡ mẫu đã cho."
     },
     {
       "id": "F-L04-S08",
       "section": "L04-S08",
       "name": "Poisson count mass",
-      "cue": "Find the chance of a given count in a fixed interval with a constant event rate.",
+      "cue": "For a homogeneous Poisson process with rate $\\lambda$ per unit time, find the chance of $x$ events in time $t$.",
       "tex": "P(X=x)=\\frac{e^{-\\lambda t}(\\lambda t)^x}{x!}",
       "symbols": "$\\lambda$ is the rate per unit time, $t$ is exposure time and $x$ is the observed count value.",
       "options": [
@@ -269,8 +269,8 @@
         "P(X=x)=\\frac{e^{-\\lambda t}(\\lambda t)^x}{x!}"
       ],
       "correct": 3,
-      "why": "Dùng cùng kỳ vọng đếm theo khoảng thời gian cho cả số mũ và lũy thừa.",
-      "trap": "Đừng thay lẫn rate theo đơn vị với kỳ vọng trong cả khoảng."
+      "why": "Số sự kiện kỳ vọng trong cả khoảng là $\\lambda t$. Dùng giá trị này ở cả hai thừa số trong tử số.",
+      "trap": "Phân biệt tốc độ trung bình trên một đơn vị thời gian với số sự kiện kỳ vọng trong cả khoảng."
     },
     {
       "id": "F-L05-S02",
@@ -327,7 +327,7 @@
       "id": "F-L05-S05",
       "section": "L05-S05",
       "name": "Standardize a normal variable",
-      "cue": "Convert a normal observation to standard-normal units.",
+      "cue": "Convert a normal observation to standard-normal units, with larger observations receiving larger scores.",
       "tex": "Z=\\frac{X-\\mu}{\\sigma}",
       "symbols": "$X$ is the observation, $\\mu$ the mean, $\\sigma$ the standard deviation and $Z$ the standardized variable.",
       "options": [
@@ -344,7 +344,7 @@
       "id": "F-L05-S05-2",
       "section": "L05-S05",
       "name": "Normal quantile",
-      "cue": "Find the cutoff with a specified cumulative probability to its left.",
+      "cue": "Find the quantile of a normal variable with left-tail probability $p$.",
       "tex": "x_p=\\mu+\\sigma\\Phi^{-1}(p)",
       "symbols": "$p$ is the left-tail probability, $\\Phi$ the standard normal CDF, $\\mu$ the mean and $\\sigma$ the standard deviation.",
       "options": [
@@ -354,14 +354,14 @@
         "x_p=\\mu+\\frac{\\Phi^{-1}(p)}{\\sigma}"
       ],
       "correct": 0,
-      "why": "Đổi điểm chuẩn trở về thang đo gốc bằng phép nhân rồi cộng tâm.",
+      "why": "Nhân phân vị chuẩn tắc với độ lệch chuẩn rồi cộng trung bình.",
       "trap": "Đã cho xác suất bên trái thì không đổi sang phần bù."
     },
     {
       "id": "F-L05-S06",
       "section": "L05-S06",
       "name": "Normal approximation to a binomial",
-      "cue": "Match the first two moments of a binomial count with a normal distribution.",
+      "cue": "Match a binomial count’s mean and variance using the notation $N(\\mu,\\sigma^2)$.",
       "tex": "N(np,np(1-p))",
       "symbols": "$n$ is the number of trials and $p$ is the success probability.",
       "options": [
@@ -378,7 +378,7 @@
       "id": "F-L05-S07",
       "section": "L05-S07",
       "name": "Exponential survival",
-      "cue": "Find the chance a constant-rate waiting time exceeds a given duration.",
+      "cue": "For an exponential lifetime with rate $\\lambda$, find the chance of survival beyond time $t$.",
       "tex": "P(X>t)=e^{-\\lambda t}",
       "symbols": "$X$ is the lifetime, $\\lambda$ the event rate and $t$ the duration.",
       "options": [
@@ -395,7 +395,7 @@
       "id": "F-L05-S07-2",
       "section": "L05-S07",
       "name": "Exponential memorylessness",
-      "cue": "Find the chance of surviving an additional duration after reaching a fixed age.",
+      "cue": "Given an exponential lifetime with rate $\\lambda$ and survival to age $s$, find the probability of surviving another $t$ units.",
       "tex": "P(X>s+t\\mid X>s)=e^{-\\lambda t}",
       "symbols": "$s$ is elapsed time, $t$ is additional time and $\\lambda$ is the rate.",
       "options": [
@@ -412,7 +412,7 @@
       "id": "F-L06-S02",
       "section": "L06-S02",
       "name": "Probability over a continuous joint region",
-      "cue": "Find the chance a paired outcome belongs to a specified two-dimensional region.",
+      "cue": "Given a joint density without assuming independence, find the probability of a region in the plane.",
       "tex": "P((X,Y)\\in A)=\\iint_A f_{XY}(x,y)\\,dx\\,dy",
       "symbols": "$A$ is the event region and $f_{XY}$ the joint density.",
       "options": [
@@ -480,7 +480,7 @@
       "id": "F-L06-S06",
       "section": "L06-S06",
       "name": "Multinomial count probability",
-      "cue": "Find the probability of a vector of category counts in fixed independent categorical trials.",
+      "cue": "Find the probability of category counts totaling $n$ in $n$ independent trials with the same category probabilities.",
       "tex": "P(\\boldsymbol X=\\boldsymbol x)=\\frac{n!}{\\prod_i x_i!}\\prod_i p_i^{x_i}",
       "symbols": "$x_i,p_i$ are the count and probability for category $i$ and $n$ is the total trials.",
       "options": [
@@ -497,7 +497,7 @@
       "id": "F-L07-S02",
       "section": "L07-S02",
       "name": "Unbiased sample variance",
-      "cue": "Estimate a population variance from the centered squared observations.",
+      "cue": "Find the unbiased estimator of population variance from squared deviations about the sample mean in an iid sample of size at least two.",
       "tex": "S^2=\\frac{\\sum_i(X_i-\\bar X)^2}{n-1}",
       "symbols": "$n$ is sample size and $\\bar X$ is sample mean.",
       "options": [
@@ -548,7 +548,7 @@
       "id": "F-L07-S07",
       "section": "L07-S07",
       "name": "Log-likelihood of independent observations",
-      "cue": "Write the objective that maximizes the same parameter as a product likelihood.",
+      "cue": "Write the log-likelihood that has the same maximizer as a positive product likelihood for independent observations.",
       "tex": "\\ln L(\\theta)=\\sum_i\\ln f(x_i;\\theta)",
       "symbols": "$L$ is likelihood and $f(x_i;\\theta)$ is the mass or density for observation $i$.",
       "options": [
@@ -582,7 +582,7 @@
       "id": "F-L08-S03",
       "section": "L08-S03",
       "name": "Unknown-variance mean interval",
-      "cue": "Estimate a normal population mean with an unknown population standard deviation.",
+      "cue": "Give a two-sided $100(1-\\alpha)\\%$ confidence interval for a normal mean from an independent sample with unknown population SD.",
       "tex": "\\bar x\\pm t_{\\alpha/2,n-1}\\frac{s}{\\sqrt n}",
       "symbols": "$\\bar x,s$ are the sample mean and SD; $t_{\\alpha/2,n-1}$ is an upper-tail t critical value for sample size $n$.",
       "options": [
@@ -616,7 +616,7 @@
       "id": "F-L08-S05",
       "section": "L08-S05",
       "name": "Large-sample proportion interval",
-      "cue": "Estimate a population proportion when both sample outcome counts support a normal approximation.",
+      "cue": "Give the two-sided $100(1-\\alpha)\\%$ Wald interval for a proportion from independent trials with enough observed successes and failures.",
       "tex": "\\hat p\\pm z_{\\alpha/2}\\sqrt{\\frac{\\hat p(1-\\hat p)}n}",
       "symbols": "$\\hat p$ is the sample proportion, $n$ sample size and $z_{\\alpha/2}$ an upper-tail cutoff.",
       "options": [
@@ -667,7 +667,7 @@
       "id": "F-L08-S07-2",
       "section": "L08-S07",
       "name": "Finite population correction",
-      "cue": "Adjust the standard error for a substantial fraction sampled without replacement.",
+      "cue": "For a simple random sample without replacement, adjust the standard error based on population variance defined with divisor $N$.",
       "tex": "FPC=\\sqrt{\\frac{N-n}{N-1}}",
       "symbols": "$N$ is the population size and $n$ the sample size.",
       "options": [
@@ -677,7 +677,7 @@
         "FPC=\\sqrt{\\frac{N-n}{N-1}}"
       ],
       "correct": 3,
-      "why": "Hệ số là căn của tỷ lệ giảm phương sai do lấy mẫu không hoàn lại.",
+      "why": "Hệ số này là căn bậc hai của tỉ số giữa phương sai khi lấy mẫu không hoàn lại và phương sai khi lấy mẫu có hoàn lại.",
       "trap": "Nhân hệ số này với sai số chuẩn, không đảo tỷ số."
     },
     {
@@ -694,7 +694,7 @@
         "\\operatorname{power}(\\theta_1)=\\alpha+\\beta(\\theta_1)"
       ],
       "correct": 0,
-      "why": "Power là phần bù của xác suất bỏ sót tại đối thuyết đã cho.",
+      "why": "Lực kiểm định bằng một trừ xác suất mắc sai lầm loại II tại giá trị cụ thể của đối thuyết.",
       "trap": "Đừng nhầm với một trừ mức ý nghĩa."
     },
     {
@@ -718,7 +718,7 @@
       "id": "F-L09-S04",
       "section": "L09-S04",
       "name": "Known-variance mean test statistic",
-      "cue": "Standardize the sample mean relative to its null value using known population scale.",
+      "cue": "With known population SD, standardize the sample mean minus the null mean so positive values favor an increase.",
       "tex": "Z_0=\\frac{\\bar X-\\mu_0}{\\sigma/\\sqrt n}",
       "symbols": "$\\bar X$ is sample mean, $\\mu_0$ null mean, $\\sigma$ population SD and $n$ sample size.",
       "options": [
@@ -746,13 +746,13 @@
       ],
       "correct": 3,
       "why": "Cộng hai phân vị, chia cho độ dịch chuyển đã chuẩn hóa, rồi bình phương.",
-      "trap": "Kiểm định một phía dùng alpha nguyên, không chia đôi."
+      "trap": "Kiểm định một phía dùng toàn bộ mức ý nghĩa ở một đuôi."
     },
     {
       "id": "F-L09-S05",
       "section": "L09-S05",
       "name": "One-sample mean t statistic",
-      "cue": "Compare a normal mean against its null value when population SD is unknown.",
+      "cue": "For an independent normal sample with unknown population SD, form the t statistic from the sample mean minus the null mean.",
       "tex": "T_0=\\frac{\\bar X-\\mu_0}{S/\\sqrt n}",
       "symbols": "$\\bar X,S$ are the sample mean and SD, $\\mu_0$ is the null mean and $n$ is sample size.",
       "options": [
@@ -769,7 +769,7 @@
       "id": "F-L09-S06",
       "section": "L09-S06",
       "name": "Normal variance test statistic",
-      "cue": "Compare a sample variance against the null population variance.",
+      "cue": "For an independent normal sample, form the chi-square statistic for testing a specified population variance.",
       "tex": "\\chi_0^2=\\frac{(n-1)s^2}{\\sigma_0^2}",
       "symbols": "$s^2$ is sample variance, $\\sigma_0^2$ null variance and $n$ sample size.",
       "options": [
@@ -786,7 +786,7 @@
       "id": "F-L09-S07",
       "section": "L09-S07",
       "name": "One-proportion z statistic",
-      "cue": "Compare an observed binary fraction with a null proportion using a normal approximation.",
+      "cue": "For independent Bernoulli trials with large expected counts under the null, standardize the sample proportion using the null standard error.",
       "tex": "Z_0=\\frac{\\hat p-p_0}{\\sqrt{p_0(1-p_0)/n}}",
       "symbols": "$\\hat p$ is sample proportion, $p_0$ the null proportion and $n$ sample size.",
       "options": [
@@ -820,7 +820,7 @@
       "id": "F-L10-S03",
       "section": "L10-S03",
       "name": "Pooled variance",
-      "cue": "Estimate the common variance from two independent groups assumed to have equal variance.",
+      "cue": "Find the conventional degrees-of-freedom-weighted estimate of the common variance of two independent samples.",
       "tex": "s_p^2=\\frac{(n_1-1)s_1^2+(n_2-1)s_2^2}{n_1+n_2-2}",
       "symbols": "$s_i^2,n_i$ are each sample variance and size.",
       "options": [
@@ -831,13 +831,13 @@
       ],
       "correct": 0,
       "why": "Gộp các tổng bình phương trong nhóm rồi chia tổng bậc tự do.",
-      "trap": "Trung bình đơn giản không dùng được khi hai nhóm khác cỡ mẫu."
+      "trap": "Khi cỡ mẫu khác nhau, công thức gộp theo bậc tự do cho hai phương sai mẫu trọng số khác nhau."
     },
     {
       "id": "F-L10-S04",
       "section": "L10-S04",
       "name": "Welch degrees of freedom",
-      "cue": "Approximate the degrees of freedom using separate independent mean-variance contributions.",
+      "cue": "For two independent samples with unequal variances, use $a=s_1^2/n_1$ and $b=s_2^2/n_2$ to approximate Welch’s degrees of freedom.",
       "tex": "\\nu=\\frac{(a+b)^2}{a^2/(n_1-1)+b^2/(n_2-1)}",
       "symbols": "$a=s_1^2/n_1$ and $b=s_2^2/n_2$ are the two estimated mean variances.",
       "options": [
@@ -847,14 +847,14 @@
         "\\nu=n_1+n_2-2"
       ],
       "correct": 1,
-      "why": "Bình phương từng đóng góp ở mẫu rồi chia bậc tự do riêng.",
+      "why": "Ở mẫu số, bình phương từng thành phần rồi chia cho số bậc tự do tương ứng trước khi cộng.",
       "trap": "Không lấy bậc tự do của pooled t cho Welch."
     },
     {
       "id": "F-L10-S06",
       "section": "L10-S06",
       "name": "Paired t statistic",
-      "cue": "Test the mean of independent within-pair differences against a hypothesized difference.",
+      "cue": "Form the paired t statistic for independent, approximately normal differences with unknown variance and specified null mean.",
       "tex": "T_0=\\frac{\\bar d-\\Delta_0}{s_d/\\sqrt n}",
       "symbols": "$\\bar d,s_d$ are the mean and SD of differences, $\\Delta_0$ the null difference and $n$ the number of pairs.",
       "options": [
@@ -922,7 +922,7 @@
       "id": "F-L11-S03-2",
       "section": "L11-S03",
       "name": "Residual mean square",
-      "cue": "Estimate the error variance from the residual sum of squares in a fitted line with intercept.",
+      "cue": "Find the unbiased residual mean square in a simple linear regression with intercept and common error variance.",
       "tex": "\\MSRes=\\frac{\\SSRes}{n-2}",
       "symbols": "$\\SSRes$ is residual sum of squares, $\\MSRes$ residual mean square and $n$ sample size.",
       "options": [
@@ -949,7 +949,7 @@
         "V(\\hat\\beta_1)=\\frac{\\sigma^2}{S_{xx}}"
       ],
       "correct": 3,
-      "why": "Phương sai góc dốc giảm khi độ phân tán của x tăng.",
+      "why": "Khi phương sai sai số cố định, độ phân tán của biến giải thích càng lớn thì phương sai của ước lượng hệ số góc càng nhỏ.",
       "trap": "Tử số là phương sai của sai số, không phải độ lệch chuẩn."
     },
     {
@@ -973,9 +973,9 @@
       "id": "F-L11-S06",
       "section": "L11-S06",
       "name": "Mean-response interval",
-      "cue": "Estimate the mean response at a specified predictor value in simple regression.",
+      "cue": "Construct a two-sided confidence interval for the mean response at a given predictor value under the normal simple linear regression model.",
       "tex": "\\hat y_0\\pm t_{\\alpha/2,n-2}\\sqrt{\\MSRes h_0}",
-      "symbols": "$\\hat y_0$ is fitted mean, $h_0$ its predictor-based leverage, $\\MSRes$ residual mean square and $n$ sample size.",
+      "symbols": "$\\hat y_0$ is the fitted mean, $h_0=1/n+(x_0-\\bar x)^2/S_{xx}$ is leverage, $MS_{\\mathrm{Res}}$ is the residual mean square, $n$ is sample size and $t_{\\alpha/2,n-2}$ is the upper-tail critical value.",
       "options": [
         "\\hat y_0\\pm t_{\\alpha/2,n-2}\\sqrt{\\MSRes(1+h_0)}",
         "\\hat y_0\\pm t_{\\alpha/2,n-2}\\sqrt{\\MSRes h_0}",
@@ -990,9 +990,9 @@
       "id": "F-L11-S06-2",
       "section": "L11-S06",
       "name": "Prediction interval",
-      "cue": "Predict one new response at a specified predictor value in simple regression.",
+      "cue": "Construct a two-sided prediction interval for one new independent response at a given predictor value under the normal simple linear regression model.",
       "tex": "\\hat y_0\\pm t_{\\alpha/2,n-2}\\sqrt{\\MSRes(1+h_0)}",
-      "symbols": "$\\hat y_0$ is fitted mean, $h_0$ its predictor-based leverage, $\\MSRes$ residual mean square and $n$ sample size.",
+      "symbols": "$\\hat y_0$ is the fitted mean, $h_0=1/n+(x_0-\\bar x)^2/S_{xx}$ is leverage, $MS_{\\mathrm{Res}}$ is the residual mean square, $n$ is sample size and $t_{\\alpha/2,n-2}$ is the upper-tail critical value.",
       "options": [
         "\\hat y_0\\pm t_{\\alpha/2,n-2}\\sqrt{\\MSRes h_0}",
         "\\hat y_0\\pm t_{\\alpha/2,n-1}\\sqrt{\\MSRes(1+h_0)}",
@@ -1051,7 +1051,7 @@
         "H_0:\\mu_1=\\mu_a"
       ],
       "correct": 1,
-      "why": "Giả thuyết không nói về mọi trung bình tổng thể.",
+      "why": "Giả thuyết $H_0$ phát biểu rằng tất cả các trung bình tổng thể đều bằng nhau.",
       "trap": "Phương sai bằng nhau là giả thiết mô hình, không phải mục tiêu kiểm định này."
     },
     {
@@ -1075,7 +1075,7 @@
       "id": "F-L12-S05",
       "section": "L12-S05",
       "name": "One-way ANOVA test statistic",
-      "cue": "Compare treatment and error mean squares to test equality of population means.",
+      "cue": "Form the upper-tail one-way ANOVA statistic comparing treatment and error mean squares.",
       "tex": "F_0=\\frac{\\MSTr}{MS_E}",
       "symbols": "$\\MSTr$ is treatment mean square, $MS_E$ error mean square, and $SS$ denotes an unscaled sum of squares.",
       "options": [
@@ -1085,7 +1085,7 @@
         "F_0=\\frac{\\MSTr}{MS_E}"
       ],
       "correct": 3,
-      "why": "Hiệu ứng giữa nhóm làm tăng tử số; dùng trung bình bình phương cho cả hai.",
+      "why": "Khi các trung bình tổng thể khác nhau, trung bình bình phương giữa các nhóm có xu hướng tăng so với trung bình bình phương sai số.",
       "trap": "Không dùng tổng bình phương chưa chia bậc tự do."
     }
   ],
@@ -1199,7 +1199,7 @@
         "The joint probability must equal the sum of the individual probabilities."
       ],
       "correct": 0,
-      "why": "Độc lập là biết biến cố này không đổi xác suất biến cố kia.",
+      "why": "Khi hai biến cố độc lập, việc biết một biến cố đã xảy ra không làm thay đổi xác suất của biến cố kia.",
       "model": "Conditioning on either event leaves the probability of the other event unchanged. Equivalently, their joint probability is the product of their probabilities."
     },
     {
@@ -1223,12 +1223,12 @@
       "options": [
         "Every numerical value represents exactly one outcome in the experiment.",
         "A discrete variable has the same probability for every possible value.",
-        "Distinct outcomes mapping to the same value contribute their masses.",
+        "The outcomes mapped to one value form an event with its own probability.",
         "The variable assigns one probability to every numerical value in the real line."
       ],
       "correct": 2,
       "why": "Một giá trị của biến có thể ứng với nhiều kết quả khác nhau.",
-      "model": "A random variable maps outcomes to numbers. When distinct outcomes map to the same value, their probabilities add to give that value's mass."
+      "model": "A random variable maps outcomes to numbers. Its mass at a value is the probability of the entire event mapped to that value. For a countable sample space, add the probabilities of those individual outcomes."
     },
     {
       "id": "E-L04-S02",
@@ -1325,7 +1325,7 @@
         "The product gives the expected time until the next event."
       ],
       "correct": 1,
-      "why": "Đổi rate về đúng khoảng thời gian trước khi tính số sự kiện kỳ vọng.",
+      "why": "Nhân tốc độ trung bình với độ dài khoảng thời gian để tính số sự kiện kỳ vọng.",
       "model": "The rate measures the expected count per unit time. Multiplying by the interval length gives the Poisson mean for that interval."
     },
     {
@@ -1354,7 +1354,7 @@
       ],
       "correct": 3,
       "why": "Lấy xác suất tích lũy tại cận trên trừ tại cận dưới.",
-      "model": "The CDF at the upper cutoff includes all mass up to that cutoff. Subtracting the CDF at the lower cutoff leaves the probability in between."
+      "model": "For $a<b$, $F(b)-F(a)=P(a<X\\le b)$ because the mass at or below $a$ is removed. With a continuous distribution the endpoints have zero probability."
     },
     {
       "id": "E-L05-S03",
@@ -1362,7 +1362,7 @@
       "prompt": "Why does the expectation integral weight each value by its density?",
       "options": [
         "The density determines how much probability its neighborhood contributes.",
-        "All points receive equal probability regardless of the shape of the density.",
+        "Every interval of the same length has the same probability for any continuous density.",
         "The density is already the expected value of the variable at that point.",
         "The integral measures the spread around zero instead of the mean."
       ],
@@ -1418,7 +1418,7 @@
       "prompt": "What does the memoryless property of an exponential lifetime mean?",
       "options": [
         "The remaining lifetime law is unchanged given survival to a fixed age.",
-        "The lifetime already elapsed predicts the same number of hours remaining.",
+        "The expected remaining lifetime decreases by one hour for each additional hour survived.",
         "The conditional chance of surviving longer must decline each hour already survived.",
         "The mean remaining lifetime equals the elapsed lifetime at every age."
       ],
@@ -1443,7 +1443,7 @@
     {
       "id": "E-L06-S02",
       "section": "L06-S02",
-      "prompt": "Why must we intersect an event region with the support when integrating a joint density?",
+      "prompt": "Why can we restrict a joint-density integral to the intersection of the event and the support?",
       "options": [
         "Every point in the bounding rectangle contributes the same nonzero density.",
         "The intersection replaces the joint density with the product of its marginals.",
@@ -1480,7 +1480,7 @@
       ],
       "correct": 0,
       "why": "Mẫu số là xác suất của biến cố được cho, không phải biến đang hỏi.",
-      "model": "Once the conditioning event is given, only outcomes inside it remain eligible. Dividing the appropriate joint mass by its marginal mass rescales probabilities within that set."
+      "model": "Given an event with positive marginal probability, restrict the sample space to that event. Divide each joint mass by the conditioning probability so the conditional masses sum to one."
     },
     {
       "id": "E-L06-S05",
@@ -1493,7 +1493,7 @@
         "Zero covariance requires that one of the variables have constant variance zero."
       ],
       "correct": 1,
-      "why": "Hiệp phương sai bằng không chỉ loại trừ liên hệ tuyến tính theo nghĩa này.",
+      "why": "Hiệp phương sai bằng không vẫn có thể đi kèm với một mối liên hệ phi tuyến.",
       "model": "Covariance summarizes the expected product of centered deviations. A nonlinear relationship can make positive and negative contributions cancel even when the variables depend on each other."
     },
     {
@@ -1535,13 +1535,13 @@
         "The estimate must equal the population parameter whenever it is computed correctly."
       ],
       "correct": 0,
-      "why": "Estimator là quy tắc; estimate là con số thu được từ mẫu cụ thể.",
+      "why": "Ước lượng điểm là một quy tắc. Áp dụng quy tắc đó cho một mẫu cụ thể cho ta giá trị ước lượng.",
       "model": "A point estimator is a statistic used to estimate a parameter. Applying it to one observed sample gives a numerical estimate."
     },
     {
       "id": "E-L07-S03",
       "section": "L07-S03",
-      "prompt": "Why can a large sample mean be approximately normal for skewed observations?",
+      "prompt": "Why can the mean of a large iid sample from a skewed population with finite positive variance be approximately normal?",
       "options": [
         "The CLT makes the individual observations approximately normal as the sample grows.",
         "The CLT concerns the distribution of means over repeated samples.",
@@ -1619,7 +1619,7 @@
         "The t distribution is chosen only because the sample mean is always biased."
       ],
       "correct": 2,
-      "why": "Dùng s thay sigma làm mẫu số ngẫu nhiên nên pivot theo t.",
+      "why": "Thay độ lệch chuẩn tổng thể bằng độ lệch chuẩn mẫu làm mẫu số trở thành đại lượng ngẫu nhiên. Với mẫu chuẩn độc lập, thống kê thu được có phân phối t.",
       "model": "The standard error is estimated with the sample standard deviation. Under normal sampling the resulting standardized pivot has a t distribution with one fewer degree of freedom than the sample size."
     },
     {
@@ -1648,7 +1648,7 @@
       ],
       "correct": 0,
       "why": "Mẫu lớn vẫn có thể quá ít thành công hoặc quá ít thất bại.",
-      "model": "The normal approximation can be poor when either outcome is rare in the sample. Checking both counts helps detect that case and prompts an adjusted method if needed."
+      "model": "Check both $n\\hat p$ and $n(1-\\hat p)$ because either small count can make the sampling distribution too skewed for a Wald interval. Under the course rule, use the plus-four approximation for a 95% interval if either count is below five."
     },
     {
       "id": "E-L08-S06",
@@ -1676,7 +1676,7 @@
       ],
       "correct": 2,
       "why": "Lấy phần đáng kể của tổng thể không hoàn lại làm sai số chuẩn giảm.",
-      "model": "Sampling without replacement from a finite population reduces uncertainty as the sample covers more of it. The finite-population multiplier adjusts the standard error downward."
+      "model": "Under simple random sampling without replacement, distinct draws have negative covariance when the population varies. Thus the standard error based on $\\sigma/\\sqrt n$ is multiplied by $\\sqrt{(N-n)/(N-1)}$, narrowing the interval for a fixed critical value."
     },
     {
       "id": "E-L09-S01",
@@ -1788,7 +1788,7 @@
       ],
       "correct": 2,
       "why": "Dữ liệu nhị phân và chỉ có một tỷ lệ tổng thể cần kiểm định.",
-      "model": "The parameter is a single population failure proportion. Large expected counts under the null justify a normal approximation with the null-based standard error."
+      "model": "Use a one-proportion z test for the binary failure outcome. Under $H_0:p=p_0$, large $np_0$ and $n(1-p_0)$ justify a normal approximation with standard error $\\sqrt{p_0(1-p_0)/n}$."
     },
     {
       "id": "E-L10-S01",
@@ -1872,7 +1872,7 @@
       ],
       "correct": 0,
       "why": "Tính độ lệch chuẩn từ d của từng cặp, không gộp hai cột gốc.",
-      "model": "Each independent pair gives one difference. A one-sample t procedure on those differences estimates its standard error using their sample standard deviation."
+      "model": "Each independent pair provides one difference. The standard error of the mean of $n$ differences is estimated by $s_d/\\sqrt n$, which accounts for the pairing."
     },
     {
       "id": "E-L10-S07",
@@ -1922,7 +1922,7 @@
       "prompt": "Why does least squares use squared residuals?",
       "options": [
         "Squaring prevents positive and negative residuals from canceling in the criterion.",
-        "Squaring gives each nonzero residual the same weight regardless of size.",
+        "Squaring makes every nonzero residual contribute the same amount to the sum.",
         "Squaring ensures every fitted response exactly equals its observed response.",
         "Squaring eliminates the influence of unusually large deviations on the fitted line."
       ],
@@ -1941,7 +1941,7 @@
         "Greater predictor spread changes the true slope to better explain the responses."
       ],
       "correct": 1,
-      "why": "Khi sai số giữ nguyên, Sxx lớn hơn làm phương sai của hệ số góc nhỏ hơn.",
+      "why": "Khi phương sai sai số không đổi, tổng bình phương độ lệch của biến giải thích càng lớn thì phương sai của ước lượng hệ số góc càng nhỏ.",
       "model": "The variance of the least-squares slope is inversely proportional to the centered predictor sum of squares. Spreading the predictor increases that sum and reduces slope variance."
     },
     {
@@ -1961,7 +1961,7 @@
     {
       "id": "E-L11-S06",
       "section": "L11-S06",
-      "prompt": "Why is a prediction interval wider than a mean-response interval at the same predictor value?",
+      "prompt": "Why is a prediction interval for one new independent response wider than a mean-response interval from the same regression at the same predictor value and confidence level?",
       "options": [
         "It uses fewer degrees of freedom because an individual is being predicted.",
         "It replaces the estimated error variance with the spread of predictor values.",
@@ -1998,7 +1998,7 @@
       ],
       "correct": 1,
       "why": "Tương quan nhỏ không loại trừ dạng liên hệ phi tuyến.",
-      "model": "Correlation measures standardized linear association. A value near zero can coexist with a strong nonlinear pattern."
+      "model": "A sample correlation near zero indicates little linear association. A strong nonlinear pattern can still be present."
     },
     {
       "id": "E-L12-S01",
@@ -2053,7 +2053,7 @@
         "The weights are used only to make the treatment and error sums equal."
       ],
       "correct": 1,
-      "why": "Mỗi trung bình nhóm đại diện cho số quan sát khác nhau.",
+      "why": "Nhân mỗi trung bình nhóm với cỡ nhóm để từng quan sát có trọng số như nhau khi tính trung bình chung.",
       "model": "The grand mean is the average of all observations. Multiplying each group mean by its group size recovers its total contribution to the pooled sum."
     },
     {
@@ -2082,7 +2082,7 @@
       ],
       "correct": 3,
       "why": "Kết luận chung không chỉ ra cặp khác biệt cụ thể.",
-      "model": "The omnibus test evaluates whether the means are all equal. Finding evidence against that claim does not identify a particular pair."
+      "model": "The omnibus F statistic combines all between-group deviations into one sum of squares. Rejection gives evidence that some means differ. Identifying specific pairs requires follow-up comparisons with suitable multiplicity control."
     }
   ]
 }

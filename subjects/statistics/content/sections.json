@@ -434,7 +434,7 @@
     "tip": [
       {
         "t": "p",
-        "x": "Phân biệt xác suất mô hình, tần suất quan sát và số lượng kỳ vọng. Không viết ``chắc chắn có $np$ lỗi''."
+        "x": "Phân biệt xác suất mô hình, tần suất quan sát và số lượng kỳ vọng. Không viết “chắc chắn có $np$ lỗi”."
       }
     ],
     "question": [
@@ -1639,7 +1639,7 @@
     "tip": [
       {
         "t": "p",
-        "x": "Gạch chân ``fixed $n$'', “independent” và ``same $p$''. “At least two” nên lấy $1-P(0)-P(1)$ nếu ngắn hơn cộng đuôi dài."
+        "x": "Gạch chân “fixed $n$”, “independent” và “same $p$”. “At least two” nên lấy $1-P(0)-P(1)$ nếu ngắn hơn cộng đuôi dài."
       }
     ],
     "question": [
@@ -4788,7 +4788,7 @@
     "tip": [
       {
         "t": "p",
-        "x": "Trước khi nhìn số liệu, viết ``target: $\\mu$, $\\sigma^2$ hay $p$''. Một bộ số liệu có thể dùng cho nhiều câu hỏi với các công thức khác nhau."
+        "x": "Trước khi nhìn số liệu, viết “target: $\\mu$, $\\sigma^2$ hay $p$”. Một bộ số liệu có thể dùng cho nhiều câu hỏi với các công thức khác nhau."
       }
     ],
     "question": [
@@ -5204,13 +5204,13 @@
     "concept": [
       {
         "t": "p",
-        "x": "A P-value is the probability, calculated under $H_0$, of a test statistic at least as extreme as the observed one in the direction(s) specified by $H_1$. It is not the probability that $H_0$ is true. Choose $\\alpha$ beforehand; reject $H_0$ if the P-value is $<\\alpha$. It is the smallest significance level at which $H_0$ would be rejected. State a contextual conclusion and avoid ``accept $H_0$''."
+        "x": "A P-value is the probability, calculated under $H_0$, of a test statistic at least as extreme as the observed one in the direction(s) specified by $H_1$. It is not the probability that $H_0$ is true. Choose $\\alpha$ beforehand; reject $H_0$ if the P-value is $<\\alpha$. With this strict rule, reject $H_0$ at any significance level greater than the P-value. State a contextual conclusion and avoid “accept $H_0$”."
       }
     ],
     "formula": [
       {
         "t": "p",
-        "x": "For a symmetric continuous null cdf $G$ and observed statistic $w$:"
+        "x": "For a continuous null distribution symmetric about zero with CDF $G$ and observed statistic $w$:"
       },
       {
         "t": "math",
@@ -6773,7 +6773,7 @@
     "quick": [
       {
         "t": "p",
-        "x": "Means $(3.5,4.5)$; sums $(17.5,16.5,17.5)$; line $1.2+(33/35)x$; $\\SSRes{}$ $68/35$, $\\MSRes{}$ $17/35$."
+        "x": "Means $(3.5,4.5)$; sums $(17.5,16.5,17.5)$; line $1.2+(33/35)x$; $\\SSRes{}=68/35$, $\\MSRes{}=17/35$."
       }
     ],
     "solution": [
@@ -7047,7 +7047,7 @@
     "example": [
       {
         "t": "p",
-        "x": "With $n=10,\\bar x=5$, $\\MSRes{}$ 1.25, line $4.5+1.5x$, at $x_0=5$ the prediction is 12 and $h_0=0.1$. Using $t_{0.025,8}=2.306$, mean CI is $12\\pm0.815$ while a new-value PI is $12\\pm2.704$. The extra 1 inside the PI variance accounts for individual scatter."
+        "x": "With $n=10,\\bar x=5$, $\\MSRes{}=1.25$, line $4.5+1.5x$, at $x_0=5$ the prediction is 12 and $h_0=0.1$. Using $t_{0.025,8}=2.306$, mean CI is $12\\pm0.815$ while a new-value PI is $12\\pm2.704$. The extra 1 inside the PI variance accounts for individual scatter."
       }
     ],
     "tip": [
@@ -7059,7 +7059,7 @@
     "question": [
       {
         "t": "p",
-        "x": "Use the L11-S03 data and predict at $x_0=3.5$. Find a 95% CI for the mean response and a 95% PI for one new independent response, using $\\MSRes{}$ $17/35$ and $t_{0.025,4}=2.776$. Explain the width difference."
+        "x": "Use the L11-S03 data and predict at $x_0=3.5$. Find a 95% CI for the mean response and a 95% PI for one new independent response, using $\\MSRes{}=17/35$ and $t_{0.025,4}=2.776$. Explain the width difference."
       }
     ],
     "quick": [
@@ -7161,7 +7161,7 @@
     "question": [
       {
         "t": "p",
-        "x": "For L11-S03, compute $R^2$ from $SS_T=17.5$ and $\\SSRes{}$ $68/35$. In a separate fitted model, residuals are positive at both low and high fitted values and negative in the middle. Identify the threatened assumption. Would residuals increasing in spread with fitted value threaten the same assumption?"
+        "x": "For L11-S03, compute $R^2$ from $SS_T=17.5$ and $\\SSRes{}=68/35$. In a separate fitted model, residuals are positive at both low and high fitted values and negative in the middle. Identify the threatened assumption. Would residuals increasing in spread with fitted value threaten the same assumption?"
       }
     ],
     "quick": [

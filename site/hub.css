@@ -110,12 +110,6 @@ select {
   .equation-mobile { display: block; }
   .equation-mobile .katex { font-size: 1em; }
   .equation-mobile .katex-display > .katex { min-width: max-content; }
-  main .katex:not(.katex-display > .katex) {
-    display: inline-block;
-    max-width: 100%;
-    overflow-x: auto;
-    vertical-align: middle;
-  }
 }
 figure:has(.fences) svg { max-height: none; max-width: 540px; display: block; }
 .fences { stroke: var(--mistake); stroke-dasharray: 4 3; }

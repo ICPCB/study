@@ -88,6 +88,7 @@ test('generated Statistics HTML and recall data pass content checks', async (t) 
   for (const path of paths) {
     const data = await readFile(join(dir, path), 'utf8');
     for (const pattern of [forbidden, sealedID, /katex-error/]) assert.doesNotMatch(data, pattern, path);
+    assert.doesNotMatch(data, /``|(?:'|&#39;){2}/, path);
     if (path.endsWith('.html')) scan(data, path);
     else {
       const rendered = JSON.parse(data);
