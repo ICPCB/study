@@ -41,7 +41,10 @@ The site build generates the overview, lecture pages, Recall, Names and Calculat
 npm ci && npm run build
 npm test
 python3 subjects/statistics/verify.py
+npm run check:formulas
 ```
+
+The formula browser check needs Chrome and WebKit (`npx playwright install chromium webkit` once). It checks all lecture displays at 1365px and 390px: shared formulas must fit, while a single long expression may scroll. Desktop formulas reflow only when their full line exceeds the available column width.
 
 The tests check content coverage and the generated pages. The legacy verifier checks `study.json` and recalculates 83 quiz keys from independent formulas. Review conceptual keys and written interpretations as well as numerical results when editing content.
 

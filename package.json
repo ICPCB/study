@@ -1,6 +1,15 @@
 {
   "private": true,
   "type": "module",
-  "scripts": {"build": "node build.mjs", "test": "node --test"},
-  "dependencies": {"katex": "0.19.1"}
+  "scripts": {
+    "build": "node build.mjs",
+    "test": "node --test",
+    "check:formulas": "node subjects/statistics/check-formulas.mjs"
+  },
+  "dependencies": {
+    "katex": "0.19.1"
+  },
+  "devDependencies": {
+    "playwright": "^1.66.1"
+  }
 }

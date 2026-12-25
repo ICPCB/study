@@ -1,3 +1,16 @@
+const multipartEquations = [...document.querySelectorAll('[data-multipart-equation]')];
+if (multipartEquations.length) {
+  const fitEquations = () => {
+    for (const equation of multipartEquations) {
+      const full = equation.querySelector('.equation-desktop > .wide');
+      equation.classList.toggle('equation-reflow', full.clientWidth > 0 && full.scrollWidth > full.clientWidth + 1);
+    }
+  };
+  const observer = new ResizeObserver(fitEquations);
+  for (const equation of multipartEquations) observer.observe(equation);
+  document.fonts.ready.then(fitEquations);
+}
+
 const key = 'study-hub:v2:statistics';
 const emptyProgress = () => ({ sections: {}, recall: {}, last: '' });
 const invalid = (items, values) => !items || Object.getPrototypeOf(items) !== Object.prototype ||

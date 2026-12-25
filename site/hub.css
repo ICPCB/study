@@ -106,6 +106,10 @@ select {
 .check:focus-within { outline: 3px solid var(--teal); outline-offset: 3px; }
 .check input { width: 18px; height: 18px; margin: 0; accent-color: var(--teal); }
 .equation-mobile { display: none; }
+@media (min-width: 700px) {
+  .equation-reflow > .equation-desktop { height: 0; overflow: hidden; visibility: hidden; }
+  .equation-reflow > .equation-mobile { display: block; }
+}
 @media (max-width: 699px) {
   .equation-desktop { display: none; }
   .equation-mobile { display: block; }
