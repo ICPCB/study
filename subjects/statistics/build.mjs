@@ -209,7 +209,8 @@ function page(title, content, className = '') {
   <script type="module" src="/statistics.js"></script>
 </head>
 <body>
-  <header><div class="shell header">
+  <header><div class="header header-bar">
+    <a class="home-link" href="/">← Home</a>
     <a class="brand" href="/"><img src="/mark.svg" alt="" width="30" height="30"> Study Hub</a>
     <nav class="stats-nav" aria-label="Statistics"><a href="${base}">Overview</a><a href="${base}recall/">Recall</a><a href="${base}names/">Names</a><a href="${base}calculator/">Calculator</a></nav>
   </div></header>

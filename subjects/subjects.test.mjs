@@ -77,3 +77,22 @@ test('every internal link and asset in the built HTML resolves', async () => {
     }
   }
 });
+
+test('every page except the home page has exactly one header Home button', async () => {
+  const pages = (await readdir(dist, { recursive: true })).filter((path) => path.endsWith('.html'));
+  const homeButton = /<a class="home-link" href="\/">← Home<\/a>/g;
+  for (const path of pages) {
+    const content = await html(new URL(path, dist));
+    const count = [...content.matchAll(homeButton)].length;
+    if (path === 'index.html') {
+      assert.equal(count, 0, 'home page should not have a Home button');
+      assert.ok(content.includes('<header><div class="shell header">'), 'home page keeps its header');
+      continue;
+    }
+    assert.equal(count, 1, `${path} should have exactly one Home button`);
+    const header = content.match(/<header>([\s\S]*?)<\/header>/)?.[1] ?? '';
+    assert.ok(header.indexOf('class="home-link"') > -1 && header.indexOf('class="home-link"') < header.indexOf('class="brand"'),
+      `${path} Home button should precede brand in header`);
+    assert.ok(!content.includes('← All subjects'), `${path} should not keep duplicate All subjects link`);
+  }
+});
