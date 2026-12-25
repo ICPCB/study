@@ -26,7 +26,9 @@ export function overview({base, titles, sections, decks, lectureURL, recallURL, 
     const lecture = i + 2;
     const ids = sections.filter((s) => s.lecture === lecture).map((s) => s.id);
     return '<a class="stats-card" href="' + lectureURL(lecture) + '"><div class="stats-drawing">' +
-      svg('0 0 74 56', title, '<path d="' + sketches[i] + '"/>') +
+      svg('0 0 74 56', title, '<path d="' + sketches[i].replace(/ M(\d+) (\d+)h1/g, '') + '"/>' +
+        [...sketches[i].matchAll(/ M(\d+) (\d+)h1/g)].map(([, x, y]) =>
+          '<circle cx="' + x + '" cy="' + y + '" r="2.4" fill="currentColor" stroke="none"/>').join('')) +
       '</div><div class="stats-card-copy"><strong>Lecture ' + lecture + ' · ' + title + '</strong><span>' +
       descriptions[i] + '</span><span class="stats-progress"><span data-lecture-progress="' +
       ids.join(' ') + '">0 of ' + ids.length + ' done</span><progress max="' + ids.length +
@@ -45,7 +47,7 @@ export function overview({base, titles, sections, decks, lectureURL, recallURL, 
 
 export function namesPage({titles, options, formulas, symbols, phrases, escape, equation, tex}) {
   const row = (content) => '<li data-name-entry>' + content + '</li>';
-  const list = (title, entries) => entries.length ? '<h3>' + title + '</h3><ul class="name-list">' +
+  const list = (title, entries, id = '') => entries.length ? '<h3' + (id ? ' id="' + id + '"' : '') + '>' + title + '</h3><ul class="name-list">' +
     entries.join('') + '</ul>' : '';
   const groups = titles.map((title, index) => {
     const lecture = index + 2;
@@ -53,30 +55,64 @@ export function namesPage({titles, options, formulas, symbols, phrases, escape, 
     return '<section data-name-group="' + lecture + '"><h2>Lecture ' + lecture + ' · ' + title + '</h2>' +
       list('Formulas', own(formulas).map((item) => row('<strong>' + escape(item.name) +
         '</strong><div lang="vi">' + escape(item.vi) + '</div>' + equation(item.tex) +
-        '<p lang="vi">' + escape(item.use) + '</p>'))) +
-      list('Symbols', own(symbols).map((item) => row('<strong>' + tex(item.tex) + '</strong> · ' +
-        escape(item.say) + '<div>' + escape(item.en) + '</div><div lang="vi">' + escape(item.vi) + '</div>'))) +
-      list('Exam phrases', own(phrases).map((item) => row('<strong>' + escape(item.en) +
-        '</strong><div lang="vi">' + escape(item.vi) + '</div>'))) + '</section>';
+        '<p lang="vi">' + escape(item.use) + '</p>')), lecture === 2 ? 'formulas' : '') +
+      '<h3' + (lecture === 2 ? ' id="symbols"' : '') + '>Symbols</h3><table class="symbol-table"><thead><tr><th>Symbol</th><th>How to say it</th><th>English</th><th lang="vi">Tiếng Việt</th></tr></thead><tbody>' +
+      own(symbols).map((item) => '<tr data-name-entry><td>' + tex(item.tex) + '</td><td>' +
+        escape(item.say) + '</td><td>' + escape(item.en) + '</td><td lang="vi">' + escape(item.vi) + '</td></tr>').join('') + '</tbody></table>' +
+      '<h3' + (lecture === 2 ? ' id="phrases"' : '') + '>Exam phrases</h3><table class="phrase-table"><thead><tr><th>English</th><th lang="vi">Tiếng Việt</th></tr></thead><tbody>' +
+      own(phrases).map((item) => '<tr data-name-entry><td>' + escape(item.en) +
+        '</td><td lang="vi">' + escape(item.vi) + '</td></tr>').join('') + '</tbody></table></section>';
   });
+  const lookalikes = [
+    ['\\sigma', 's', 'Độ lệch chuẩn tổng thể; độ lệch chuẩn mẫu.'],
+    ['\\sigma^2', 's^2', 'Phương sai tổng thể; phương sai mẫu.'],
+    ['\\mu', '\\bar x', 'Trung bình tổng thể; trung bình mẫu.'],
+    ['p', '\\hat p', 'Tỷ lệ tổng thể; tỷ lệ mẫu.'],
+    ['\\alpha', '1-\\alpha', 'Mức ý nghĩa; mức tin cậy.'],
+    ['\\hat y_0', 'y_0', 'Giá trị dự báo; quan sát thực tế mới.'],
+  ];
   return '<h1>Names and symbols</h1><div id="name-controls" class="actions" hidden>' +
     '<label for="name-search">Search <input type="search" id="name-search"></label>' +
     '<label for="name-lecture">Lecture <select id="name-lecture"><option value="">All lectures</option>' +
-    options + '</select></label></div><p id="name-empty" hidden role="status">No matches.</p>' + groups.join('');
+    options + '</select></label></div><p id="name-empty" hidden role="status">No matches.</p>' +
+    '<nav class="contents" aria-label="Reference sections">' +
+    '<a href="#formulas">Formulas</a><a href="#symbols">Symbols</a><a href="#look-alikes">Look-alikes</a><a href="#phrases">Phrases</a></nav>' +
+    '<section id="look-alikes"><h2>Look-alikes</h2><div class="lookalike-grid">' +
+    lookalikes.map(([a, b, note]) => '<article><div class="lookalike-pair">' + tex(a) + '<span> / </span>' + tex(b) +
+      '</div><p lang="vi">' + note + '</p></article>').join('') + '</div></section>' +
+    '<p>Formulas, symbols and phrases are grouped by lecture below.</p>' + groups.join('');
 }
 
 export function calculatorPage({tasks, lectureURL, rich, escape}) {
   const keys = (line) => line.split(/(\[[^\]$]+\])/g).map((part, i) =>
     i % 2 ? '<kbd>' + escape(part.slice(1, -1)) + '</kbd>' : rich(part)).join('');
+  const groups = [
+    ['Dữ liệu và thống kê', ['stat', 'freq', 'regression', 'anova']],
+    ['Đếm và xác suất', ['count', 'pmf', 'waiting', 'hypergeo']],
+    ['Phân phối', ['binomial', 'poisson', 'normal', 'inverse', 'integration']],
+    ['Tính và lưu số', ['memory']],
+  ];
+  const screens = {
+    binomial: [['x', '2'], ['N', '8'], ['p', '0.10']],
+    poisson: [['x', '2'], ['λ', '1.5']],
+    normal: [['Lower', '47'], ['Upper', '56'], ['σ', '3'], ['μ', '50']],
+    inverse: [['Area', '0.90'], ['σ', '3'], ['μ', '50']],
+  };
   return '<div lang="vi"><h1>Casio fx-580VN X</h1><p>Máy không có phân phối ' +
     rich('$t$, $\\chi^2$ hay $F$. Tra bảng để lấy các giá trị tới hạn. Khi làm bài thi, vẫn phải viết công thức, thế số và kết luận.') +
-    '</p><nav class="calculator-nav" aria-label="Các thao tác">' + tasks.map((task) =>
-      '<a href="#' + task.id + '">' + escape(task.title) + '</a>').join('') + '</nav>' +
-    tasks.map((task) => '<section class="topic" id="' + task.id + '"><h2>' + escape(task.title) +
-      '</h2><p>' + rich(task.when) + '</p><ol>' + task.steps.map((step) => '<li>' + keys(step) + '</li>').join('') +
+    '</p><nav class="calculator-nav" aria-label="Các nhóm thao tác">' + groups.map(([name], i) =>
+      '<a href="#calculator-group-' + i + '">' + name + '</a>').join('') + '</nav>' +
+    groups.map(([name, ids], i) => '<section id="calculator-group-' + i + '"><h2>' + name +
+      '</h2><div class="calculator-grid">' + tasks.filter((task) => ids.includes(task.id)).map((task) =>
+      '<article class="calculator-card" id="' + task.id + '"><h3>' + escape(task.title) +
+      '</h3><h4>Khi nào dùng</h4><p>' + rich(task.when) + '</p><h4>Bấm máy</h4>' +
+      (screens[task.id] ? '<table class="calculator-screen"><caption>Màn hình nhập ví dụ đầu tiên</caption><tbody>' +
+        screens[task.id].map(([field, value]) => '<tr><th scope="row">' + field + '</th><td>' + value + '</td></tr>').join('') +
+        '</tbody></table>' : '') +
+      '<ol>' + task.steps.map((step) => '<li>' + keys(step) + '</li>').join('') +
       '</ol><p><strong>Kết quả trên máy</strong> ' + rich(task.expected) +
-      '</p><p><strong>Trình bày trong bài thi</strong> ' + rich(task.exam) +
+      '</p><p><strong>Ghi vào bài thi</strong> ' + rich(task.exam) +
       '</p><aside><strong>Dễ nhầm</strong> ' + rich(task.slip) +
       '</aside><a href="' + lectureURL(Number(task.section.slice(1, 3))) + '#' + task.section +
-      '">Xem ví dụ ' + task.section + '</a></section>').join('') + '</div>';
+      '">Xem ví dụ ' + task.section + '</a></article>').join('') + '</div></section>').join('') + '</div>';
 }

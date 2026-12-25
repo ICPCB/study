@@ -101,12 +101,17 @@ if (nameControls) {
     for (const {group, entries} of groups) {
       const lectureMatches = !lecture.value || lecture.value === group.dataset.nameGroup;
       for (const [entry, words] of entries) entry.hidden = !lectureMatches || !words.includes(query);
-      for (const list of group.querySelectorAll('.name-list')) {
-        list.hidden = [...list.children].every((entry) => entry.hidden);
+      for (const list of group.querySelectorAll('.name-list, .symbol-table, .phrase-table')) {
+        list.hidden = [...list.querySelectorAll('[data-name-entry]')].every((entry) => entry.hidden);
         list.previousElementSibling.hidden = list.hidden;
       }
       group.hidden = entries.every(([entry]) => entry.hidden);
       if (!group.hidden) total++;
+    }
+    for (const [id, selector] of [['formulas', '.name-list'], ['symbols', '.symbol-table'], ['phrases', '.phrase-table']]) {
+      document.getElementById(id)?.removeAttribute('id');
+      const first = document.querySelector('[data-name-group]:not([hidden]) ' + selector + ':not([hidden])');
+      if (first) first.previousElementSibling.id = id;
     }
     document.querySelector('#name-empty').hidden = total > 0;
   }

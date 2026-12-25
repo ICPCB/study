@@ -38,7 +38,7 @@ function rich(source) {
   source = source.replace(/([A-Za-z]+)\$(\^(?:\{[^{}]+\}|\d))\$/g,
     (_, unit, power) => '$\\text{' + unit + '}' + power + '$');
   return source.split(/(?<!\\)\$(.*?)(?<!\\)\$/g).map((part, i) => i % 2 ? inlineTex(part) :
-    escape(part)
+    /[^\u0000-\u007f]/.test(part) ? '<span lang="vi">' + escape(part) + '</span>' : escape(part)
   ).join('').replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>').replace(/\*([^*]+)\*/g, '<em>$1</em>');
 }
 
@@ -367,8 +367,8 @@ export async function buildStatistics(target) {
     await writeFile(join(target, dir, 'index.html'), html);
   };
   await writePage('', page('Statistics', overview({base, titles, sections, decks, lectureURL, recallURL, label, svg}), 'stats-overview'));
-  await writePage('names', page('Names and symbols', namesPage({titles, options, formulas, symbols, phrases, escape, equation, tex})));
-  await writePage('calculator', page('Calculator', calculatorPage({tasks, lectureURL, rich, escape})));
+  await writePage('names', page('Names and symbols', namesPage({titles, options, formulas, symbols, phrases, escape, equation, tex}), 'reference-shell'));
+  await writePage('calculator', page('Calculator', calculatorPage({tasks, lectureURL, rich, escape}), 'reference-shell'));
   for (const [i, title] of titles.entries()) {
     const lecture = i + 2;
     const items = sections.filter((s) => s.lecture === lecture);
