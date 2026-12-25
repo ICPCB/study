@@ -26,9 +26,55 @@ function tex(source, displayMode = false) {
 }
 
 function rich(source) {
+  source = source.replace(/([A-Za-z]+)\$(\^(?:\{[^{}]+\}|\d))\$/g,
+    (_, unit, power) => '$\\text{' + unit + '}' + power + '$');
   return source.split(/(?<!\\)\$(.*?)(?<!\\)\$/g).map((part, i) => i % 2 ? tex(part) :
     escape(part).replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>').replace(/\*([^*]+)\*/g, '<em>$1</em>')
   ).join('');
+}
+
+export function splitDisplay(source) {
+  let braces = 0;
+  let environments = 0;
+  let delimiters = 0;
+  let start = 0;
+  const pieces = [];
+  for (const token of source.matchAll(/\\[a-zA-Z]+|\\[^a-zA-Z]|[{}]/g)) {
+    switch (token[0]) {
+      case '{': braces++; break;
+      case '}': braces--; break;
+      case '\\begin': environments++; break;
+      case '\\end': environments--; break;
+      case '\\left': delimiters++; break;
+      case '\\right': delimiters--; break;
+      case '\\quad': case '\\qquad':
+        if (!braces && !environments && !delimiters) {
+          pieces.push({ text: source.slice(start, token.index).trim(), space: token[0] });
+          start = token.index + token[0].length;
+        }
+        break;
+    }
+  }
+  pieces.push({ text: source.slice(start).trim() });
+
+  const lines = [];
+  // Keep support restrictions, accompanying phrases and alternatives with their formula.
+  const qualifier = /^(?:\\text\{(?!Consequences:)|\\longleftarrow|\(\\tau_|\\sum_i [xp]_i=|\\nu=|f_X\(x\)>0|x\\ge0|x=0,|-\s*\\infty<x|\\max\(0,)/;
+  for (const [index, { text }] of pieces.entries()) {
+    const previous = pieces[index - 1];
+    const joins = previous && (qualifier.test(text) || /\\text\{or\}$|\\longleftarrow$|\\text\{Consequences:\}$/.test(previous.text));
+    if (joins) lines[lines.length - 1] += previous.space + ' ' + text;
+    else lines.push(text);
+  }
+  return lines;
+}
+
+function equation(source) {
+  const line = (value) => '<div class="wide" tabindex="0" role="group" aria-label="Equation">' + tex(value, true) + '</div>';
+  const mobile = splitDisplay(source);
+  if (mobile.length === 1) return line(source);
+  return '<div class="equation-desktop">' + line(source) + '</div><div class="equation-mobile">' +
+    mobile.map(line).join('') + '</div>';
 }
 
 export function boxSummary(data) {
@@ -48,19 +94,31 @@ const svg = (viewBox, title, body) => '<svg role="img" viewBox="' + viewBox + '"
   escape(title) + '</title>' + body + '</svg>';
 function boxPlot(data, unit) {
   const { q1, q2, q3, low, high, outliers } = boxSummary(data);
-  const min = Math.min(...data), max = Math.max(...data);
-  const x = (v) => 35 + 530 * (v - min) / (max - min);
+  const iqr = q3 - q1;
+  const fences = [q1 - 1.5 * iqr, q3 + 1.5 * iqr];
+  const min = Math.min(...data, ...fences), max = Math.max(...data, ...fences);
+  const step = [1, 2, 5, 10, 20].find((tick) => (max - min) / tick <= 8);
+  const first = Math.floor(min / step) * step, last = Math.ceil(max / step) * step;
+  const x = (value) => 22 + 316 * (value - first) / (last - first);
   const line = (a, b, y1, y2) => '<line x1="' + a + '" x2="' + b + '" y1="' + y1 + '" y2="' + y2 + '"/>';
-  const text = (value, y) => '<text x="' + x(value) + '" y="' + y + '">' + value + '</text>';
-  const body = '<g class="plot-lines">' + line(x(low), x(high), 51, 51) +
-    line(x(low), x(low), 36, 66) + line(x(high), x(high), 36, 66) +
-    '<rect x="' + x(q1) + '" y="29" width="' + (x(q3) - x(q1)) + '" height="44"/>' +
-    line(x(q2), x(q2), 29, 73) + line(35, 565, 126, 126) + '</g>' +
-    text(low, 101) + text(high, 101) + text(q1, 23) + text(q2, 86) + text(q3, 23) +
-    outliers.map((o) => '<circle class="outlier" cx="' + x(o) + '" cy="51" r="5"/>' + text(o, 101)).join('') +
-    '<text x="300" y="151">' + unit + '</text>';
-  return svg('0 0 600 160', 'Box plot. Quartiles ' + [q1, q2, q3] + '. Whiskers ' +
-    low + ' and ' + high + '. Outliers ' + (outliers.join(', ') || 'none') + '.', body);
+  const text = (value, at, y) => '<text x="' + at + '" y="' + y + '">' + value + '</text>';
+  const ticks = Array.from({ length: (last - first) / step + 1 }, (_, i) => first + step * i);
+  const body = '<g class="fences">' + fences.map((value) => line(x(value), x(value), 36, 112)).join('') + '</g>' +
+    fences.map((value, i) => text((i === 0 ? 'Lower fence ' : 'Upper fence ') + value,
+      Math.max(66, Math.min(294, x(value))), 23)).join('') +
+    '<g class="plot-lines">' + line(x(low), x(high), 70, 70) +
+    line(x(low), x(low), 57, 83) + line(x(high), x(high), 57, 83) +
+    '<rect x="' + x(q1) + '" y="49" width="' + (x(q3) - x(q1)) + '" height="42"/>' +
+    line(x(q2), x(q2), 49, 91) + '</g>' +
+    '<g class="axes">' + line(x(first), x(last), 112, 112) +
+    ticks.map((value) => line(x(value), x(value), 112, 119)).join('') + '</g>' +
+    ticks.map((value) => text(value, x(value), 135)).join('') +
+    outliers.map((value) => '<circle class="outlier" cx="' + x(value) + '" cy="70" r="4"/>').join('') +
+    text(unit, 180, 158);
+  return svg('0 0 360 168', 'Box plot. Quartiles ' + [q1, q2, q3] + '. Whiskers ' +
+    low + ' and ' + high + '. Outliers ' + (outliers.join(', ') || 'none') + '.', body) +
+    '<figcaption>Quartiles ' + [q1, q2, q3].join(', ') + ' · Whiskers ' + low + ' and ' + high +
+    ' · Outliers ' + (outliers.join(', ') || 'none') + '</figcaption>';
 }
 
 function figure(id) {
@@ -99,7 +157,7 @@ function renderBlocks(blocks) {
   return blocks.map((b) => {
     switch (b.t) {
       case 'p': return '<p>' + rich(b.x) + '</p>';
-      case 'math': return '<div class="wide" tabindex="0" role="group" aria-label="Equation">' + tex(b.x, true) + '</div>';
+      case 'math': return equation(b.x);
       case 'part': return '<h5>' + rich([b.label, b.x].filter(Boolean).join(' ')) + '</h5>';
       case 'list': return '<ol>' + b.items.map((x) => '<li>' + rich(x) + '</li>').join('') + '</ol>';
       case 'fig': return '<figure>' + figure(b.id) + '</figure>';
@@ -210,7 +268,7 @@ export async function buildStatistics(target) {
       ? [{ id: 'C-L' + two(chapter) + '-Q' + two(i + 1), lecture: chapter, prompt: rich(prompt),
         options: answers.map(rich), answer: answers[correct ?? 0], correct, why: rich(why) }] : []));
   await writeFile(join(target, 'recall.json'), JSON.stringify({
-    formulas: formulas.map((item) => ({ ...associate(item), tex: tex(item.tex), options: item.options.map((opt) => tex(opt)),
+    formulas: formulas.map((item) => ({ ...associate(item), tex: tex(item.tex, true), options: item.options.map((opt) => tex(opt, true)),
       cue: rich(item.cue), symbols: rich(item.symbols), why: rich(item.why), trap: rich(item.trap) })),
     explain: explain.map((item) => ({ ...associate(item), prompt: rich(item.prompt), options: item.options.map(rich),
       model: rich(item.model), why: rich(item.why) })),

@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { readFile, readdir } from 'node:fs/promises';
 import test from 'node:test';
-import { boxSummary, buildStatistics } from './build.mjs';
+import { boxSummary, buildStatistics, splitDisplay } from './build.mjs';
 import { mkdtemp, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
@@ -45,9 +45,27 @@ test('public sections and recall content cover the specified course sections', (
     }
     assert.ok(positions.every((count) => count <= deck.length * .4));
   }
-  assert.ok(explain.filter(({ options, correct }) =>
-    options[correct].length === Math.max(...options.map((option) => option.length))).length <= 25);
+  let shortest = 0;
+  let longest = 0;
+  for (const { id, options, correct } of explain) {
+    const lengths = options.map((option) => option.length);
+    const mean = lengths.reduce((sum, length) => sum + length, 0) / lengths.length;
+    assert.ok(lengths.every((length) => length >= .75 * mean && length <= 1.25 * mean), id);
+    shortest += Number(lengths[correct] === Math.min(...lengths));
+    longest += Number(lengths[correct] === Math.max(...lengths));
+  }
+  assert.ok(shortest <= 25, 'Correct option is shortest in ' + shortest + ' items');
+  assert.ok(longest <= 25, 'Correct option is longest in ' + longest + ' items');
   assert.ok(explain.every(({ prompt }) => /^(Explain why|Why|What does .+ mean|Which method .+ and why)/.test(prompt)));
+});
+
+test('mobile equation splits preserve nested TeX and conditions', () => {
+  const nested = '\\frac{a\\quad b}{c}\\quad \\left(x\\qquad y\\right)\\qquad z';
+  assert.deepEqual(splitDisplay(nested), ['\\frac{a\\quad b}{c}', '\\left(x\\qquad y\\right)', 'z']);
+  const aligned = '\\begin{align*} a&=b\\quad c\\end{align*}';
+  assert.deepEqual(splitDisplay(aligned), [aligned]);
+  const withCondition = 'F(x)=1-e^{-x},\\quad x\\ge0';
+  assert.deepEqual(splitDisplay(withCondition + '\\qquad E(X)=1'), [withCondition, 'E(X)=1']);
 });
 
 test('box plots retain observed endpoints and the point exactly on a fence', () => {

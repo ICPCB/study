@@ -1096,7 +1096,7 @@
       "prompt": "Why can a box plot's upper whisker end below the sample maximum?",
       "options": [
         "The upper whisker ends at the upper quartile by definition.",
-        "The maximum may fall outside the upper fence.",
+        "A maximum beyond the upper fence is plotted as an outlier.",
         "The largest value is omitted whenever the sample size is even.",
         "The upper whisker ends at the mean of the largest observations."
       ],
@@ -1126,7 +1126,7 @@
         "The union occurs only when both outcomes occur together.",
         "The union stops being possible if either event is uncertain.",
         "The union represents the outcomes that belong to exactly one event.",
-        "The union occurs if at least one of the events occurs."
+        "Either event is enough to put an outcome in the union."
       ],
       "correct": 3,
       "why": "Chỉ cần một biến cố xảy ra là hợp đã xảy ra.",
@@ -1137,7 +1137,7 @@
       "section": "L03-S03",
       "prompt": "Why do we divide by the factorial of the selection size when counting combinations?",
       "options": [
-        "Each unordered selection occurs once for every ordering of its members.",
+        "An unordered group appears once for each permutation of its selected members.",
         "The division removes every selection containing an outcome with zero probability.",
         "The division adjusts for the choices of objects that remain unselected.",
         "Each ordered selection includes one extra ordering of every unselected object."
@@ -1167,7 +1167,7 @@
       "options": [
         "The intersection contains outcomes that belong to neither event.",
         "The intersection accounts for uncertainty in the size of the sample space.",
-        "The addition counts outcomes in the intersection twice.",
+        "Both probabilities include the overlap, so it is counted twice.",
         "The addition leaves out outcomes that belong to both events."
       ],
       "correct": 2,
@@ -1182,7 +1182,7 @@
         "Every case is equally likely after conditioning on the target event.",
         "The case probabilities correct the conditional probabilities for independence.",
         "The conditional terms have the same denominator regardless of their case.",
-        "Each case contributes its joint probability with the target event."
+        "The case probability weights its conditional share of the event."
       ],
       "correct": 3,
       "why": "Cần nhân với xác suất của từng trường hợp rồi cộng các phần rời nhau.",
@@ -1223,7 +1223,7 @@
       "options": [
         "Every numerical value represents exactly one outcome in the experiment.",
         "A discrete variable has the same probability for every possible value.",
-        "The random variable may assign the same value to distinct outcomes.",
+        "Distinct outcomes mapping to the same value contribute their masses.",
         "The variable assigns one probability to every numerical value in the real line."
       ],
       "correct": 2,
@@ -1249,7 +1249,7 @@
       "section": "L04-S03",
       "prompt": "Why does adding a constant to a discrete variable leave its variance unchanged?",
       "options": [
-        "Every deviation from the mean is preserved after the shift.",
+        "The values and mean shift together, leaving their deviations unchanged.",
         "The shift makes each possible value equal to its expected value.",
         "The second moment always stays the same when a constant is added.",
         "The shift divides all probabilities by the same possible value."
@@ -1292,9 +1292,9 @@
       "prompt": "Why is the final trial fixed as a success in a negative binomial waiting-time calculation?",
       "options": [
         "The count stops immediately before the specified success is reached.",
-        "The final trial is predetermined by sampling without replacement from a finite population.",
+        "The count ends after a fixed sample drawn without replacement.",
         "The count gives the number of successes in a fixed set of trials.",
-        "The count stops exactly when the specified success is reached."
+        "The required success must occur on the last trial to end the count."
       ],
       "correct": 3,
       "why": "Nếu lần cuối thất bại thì chưa thể đạt số thành công yêu cầu ở lần đó.",
@@ -1305,7 +1305,7 @@
       "section": "L04-S07",
       "prompt": "Why is a hypergeometric model appropriate for counting marked objects sampled without replacement?",
       "options": [
-        "A draw changes the composition of the remaining population.",
+        "Each draw changes the remaining marked fraction available for future draws.",
         "The marked fraction resets to its original value after each draw.",
         "The number of draws is random and ends upon the first marked object.",
         "Every draw represents an independent event with a constant success probability."
@@ -1320,7 +1320,7 @@
       "prompt": "Why multiply the Poisson rate by the exposure time?",
       "options": [
         "The rate already gives the expected count over any exposure length.",
-        "The rate is an expected count per unit of exposure.",
+        "Expected counts grow in proportion to the length of exposure.",
         "The product estimates the probability of an event at exactly one time.",
         "The product gives the expected time until the next event."
       ],
@@ -1391,7 +1391,7 @@
       "options": [
         "The centered value must be divided by variance to retain its original units.",
         "The mean and variance must be multiplied to make the observation dimensionless.",
-        "The centered value is expressed in standard-deviation units.",
+        "The centered observation is measured in units of standard deviation.",
         "The denominator scales with sample size even for a single observation."
       ],
       "correct": 2,
@@ -1473,7 +1473,7 @@
       "section": "L06-S04",
       "prompt": "Why divide a joint mass by the conditioning marginal mass to obtain a conditional mass?",
       "options": [
-        "The conditioning event defines the new reference set for probabilities.",
+        "The marginal mass normalizes the joint mass over the conditioning outcomes.",
         "The marginal subtracts the contribution of all outcomes shared by both variables.",
         "The division makes the conditional mass equal to the unconditional one in every case.",
         "The marginal converts a conditional distribution into a covariance between the variables."
@@ -1488,7 +1488,7 @@
       "prompt": "Why can zero covariance coexist with dependence?",
       "options": [
         "Covariance measures the probability that two variables have exactly the same value.",
-        "Covariance measures linear association and can miss nonlinear relationships.",
+        "Nonlinear dependence can make positive and negative covariance terms cancel.",
         "Zero covariance requires both variables to have all outcomes equally likely.",
         "Zero covariance requires that one of the variables have constant variance zero."
       ],
@@ -1503,7 +1503,7 @@
       "options": [
         "Each category is allowed to count every trial regardless of outcome.",
         "The number of trials changes whenever a category reaches its specified count.",
-        "Every trial contributes exactly one count to the fixed total.",
+        "Each trial adds to one category, so all category counts share a fixed total.",
         "All counts must be identical because their category probabilities sum to one."
       ],
       "correct": 2,
@@ -1517,8 +1517,8 @@
       "options": [
         "It is the precise population value before any sampling takes place.",
         "It is the probability assigned to every possible population parameter.",
-        "It is a constant fixed across all samples of the same size.",
-        "It is a quantity computed from the random sample."
+        "It is a probability assigned to each possible population parameter.",
+        "It is a function of the sample and can vary from sample to sample."
       ],
       "correct": 3,
       "why": "Thống kê lấy từ mẫu nên có thể đổi khi lấy mẫu khác.",
@@ -1529,7 +1529,7 @@
       "section": "L07-S02",
       "prompt": "Why distinguish a point estimator from its observed estimate?",
       "options": [
-        "The estimator is a rule whose value varies across samples.",
+        "An estimator is the rule that produces a possibly different value for each sample.",
         "The estimate is random across samples while the estimator is its fixed output.",
         "The estimator reports every possible value of the parameter with equal weight.",
         "The estimate must equal the population parameter whenever it is computed correctly."
@@ -1544,7 +1544,7 @@
       "prompt": "Why can a large sample mean be approximately normal for skewed observations?",
       "options": [
         "The CLT makes the individual observations approximately normal as the sample grows.",
-        "The CLT concerns the sampling distribution of the mean.",
+        "The CLT concerns the distribution of means over repeated samples.",
         "The mean removes all skewness exactly whenever the observations are independent.",
         "The variance of the population changes as more observations are averaged."
       ],
@@ -1559,7 +1559,7 @@
       "options": [
         "They must differ in their expected values whenever their variances differ.",
         "The smaller variance guarantees that an estimator always equals the parameter.",
-        "They can have different variances around the same expected value.",
+        "Equal expectations allow different spreads across repeated samples.",
         "Unbiasedness fixes both the center and spread of the sampling distribution."
       ],
       "correct": 2,
@@ -1574,7 +1574,7 @@
         "The logarithm makes the parameter independent of the observed sample.",
         "Taking a logarithm changes all negative likelihood values to positive ones.",
         "Taking a logarithm forces every likelihood to have a unique stationary point.",
-        "The logarithm preserves the maximizer and turns products into sums."
+        "The increasing log changes the product to a sum and keeps its maximizer."
       ],
       "correct": 3,
       "why": "Log tăng nghiêm ngặt và biến tích các mật độ hoặc xác suất thành tổng.",
@@ -1585,7 +1585,7 @@
       "section": "L08-S01",
       "prompt": "What does a confidence level mean for a repeated-sampling interval procedure?",
       "options": [
-        "It is the long-run fraction of intervals that cover the parameter.",
+        "It describes how often intervals from repeated samples include the fixed parameter.",
         "It is the fraction of sample observations that fall in the observed interval.",
         "It is the chance that a fixed parameter changes into the observed interval.",
         "It is the fraction of future individual observations guaranteed to be covered."
@@ -1600,7 +1600,7 @@
       "prompt": "Why does a known population standard deviation lead to a z interval for a normal mean?",
       "options": [
         "The standardized sample mean uses a sample scale with a chi-square distribution.",
-        "The standardized sample mean uses a known scale and is standard normal.",
+        "A normal sample mean standardized by a known SE gives a normal pivot.",
         "The known standard deviation eliminates all sampling variability in the mean.",
         "The known standard deviation implies that sample size cannot affect precision."
       ],
@@ -1615,7 +1615,7 @@
       "options": [
         "The t distribution accounts for uncertainty in the known population mean only.",
         "Estimating the standard deviation makes the sample mean itself t distributed.",
-        "Replacing the population scale by a sample estimate changes the pivot.",
+        "The estimated scale is random, giving the standardized normal mean a t pivot.",
         "The t distribution is chosen only because the sample mean is always biased."
       ],
       "correct": 2,
@@ -1630,7 +1630,7 @@
         "The chi-square distribution reverses the labels of its two tails automatically.",
         "The sample variance is negative whenever the lower endpoint is calculated.",
         "The number of degrees of freedom differs between the two interval endpoints.",
-        "The pivot places the population variance in its denominator."
+        "Taking reciprocals reverses the pivot bounds because variance is in the denominator."
       ],
       "correct": 3,
       "why": "Khi đảo bất đẳng thức dương, cận lớn của pivot thành cận nhỏ của phương sai.",
@@ -1641,7 +1641,7 @@
       "section": "L08-S05",
       "prompt": "Why check the success and failure counts before using an ordinary normal proportion interval?",
       "options": [
-        "Both categories need adequate counts for the normal approximation.",
+        "A rare outcome can make the sampling distribution too skewed for z.",
         "The check guarantees that the sample proportion equals the true proportion.",
         "Only the total sample size affects whether the binomial estimate is skewed.",
         "The category counts determine whether a chi-square interval for variance is valid."
@@ -1656,7 +1656,7 @@
       "prompt": "Which method estimates the mean and why for a small independent normal sample with unknown population standard deviation?",
       "options": [
         "A z interval treats the estimated sample scale as the known population scale.",
-        "A one-sample t interval allows for estimation of the population scale.",
+        "A one-sample t interval accounts for estimating the scale from the normal sample.",
         "A chi-square interval estimates the mean directly from the sample variance.",
         "A normal proportion interval uses the counts above and below the sample mean."
       ],
@@ -1671,8 +1671,8 @@
       "options": [
         "A finite population always has lower variance than an infinite population.",
         "Taking a large fraction of the population increases the appropriate critical value.",
-        "A substantial sampling fraction reduces sampling variability of the mean.",
-        "Sampling without replacement increases the number of independent values beyond the sample size."
+        "Sampling much of the population without replacement makes sample means less variable.",
+        "Sampling without replacement increases the number of independent observations."
       ],
       "correct": 2,
       "why": "Lấy phần đáng kể của tổng thể không hoàn lại làm sai số chuẩn giảm.",
@@ -1697,7 +1697,7 @@
       "section": "L09-S02",
       "prompt": "What does a Type II error mean?",
       "options": [
-        "The test fails to reject a false null hypothesis.",
+        "The test fails to reject even though the null hypothesis is false.",
         "The test rejects the null when the null is actually true.",
         "The test correctly rejects a false null at the specified alternative.",
         "The test changes its significance level after collecting the observations."
@@ -1712,7 +1712,7 @@
       "prompt": "What does a P-value mean under a fixed null model?",
       "options": [
         "It is the probability that the null hypothesis is true given the observed value of the statistic.",
-        "It is the probability of a statistic at least as extreme in the specified tail or tails.",
+        "It is the null probability of a result at least as extreme in the chosen tail or tails.",
         "It is the probability that the alternative is false after the test has rejected the null hypothesis.",
         "It is the probability that a second independent sample exactly reproduces the statistic of the current sample."
       ],
@@ -1727,7 +1727,7 @@
       "options": [
         "It increases the standard error so observations more often cross the rejection threshold.",
         "It increases the significance level automatically even when the design keeps that level fixed.",
-        "It reduces the standard error and separates the null and alternative more clearly.",
+        "A smaller standard error makes the fixed shift larger in standardized units.",
         "It moves the alternative population mean away from its fixed value toward the null value."
       ],
       "correct": 2,
@@ -1742,7 +1742,7 @@
         "Any nonzero sample difference automatically places the statistic in the rejection region.",
         "The null value is rounded to the sample mean before the test statistic is calculated.",
         "A nonsignificant result establishes an exact equality between the population and null means.",
-        "The difference may be small relative to the estimated standard error."
+        "The difference may be too small relative to its estimated standard error to reject."
       ],
       "correct": 3,
       "why": "So sánh độ chênh với sai số chuẩn; không đủ bằng chứng chưa phải bằng nhau.",
@@ -1753,7 +1753,7 @@
       "section": "L09-S06",
       "prompt": "Why is a chi-square variance test sensitive to departures from normality?",
       "options": [
-        "Its null distribution for the scaled sample variance relies on normal sampling.",
+        "The scaled sample variance follows the reference chi-square law under normal sampling.",
         "The sample variance cannot be computed when the population is even slightly skewed.",
         "The method assumes the sample variance is always exactly equal to the null variance.",
         "The significance level for the method must be adjusted whenever the sample size is odd."
@@ -1768,9 +1768,9 @@
       "prompt": "Why use the null proportion in the standard error for a one-proportion z test?",
       "options": [
         "The null proportion is always closer to the truth than the sample proportion.",
-        "The statistic is calibrated under the null model.",
-        "The null proportion makes the standardized statistic equal to the observed success count.",
-        "The sample proportion is used only for tests of population means with normal observations."
+        "The null proportion determines binomial variability when the null is true.",
+        "The null proportion converts the statistic directly into the success count.",
+        "The sample proportion applies only to tests of normally distributed means."
       ],
       "correct": 1,
       "why": "Đang tính phân phối của thống kê dưới giả thuyết không nên dùng tỷ lệ giả định.",
@@ -1782,9 +1782,9 @@
       "prompt": "Which method tests an advertised failure fraction and why when the data are independent pass/fail observations with large null counts?",
       "options": [
         "A one-mean t test compares the numeric measurements of failed components only.",
-        "A chi-square variance test compares a sample variance of component lifetimes with a specified value.",
-        "A one-proportion z test uses the binary outcomes and the null proportion.",
-        "A two-sample pooled t test treats failures and successes as unrelated groups of measured outcomes."
+        "A one-mean t test uses numeric measurements from failed components only.",
+        "A one-proportion z test compares a binary fraction to its null with adequate counts.",
+        "A pooled t test compares the failures and successes as independent groups."
       ],
       "correct": 2,
       "why": "Dữ liệu nhị phân và chỉ có một tỷ lệ tổng thể cần kiểm định.",
@@ -1798,7 +1798,7 @@
         "Each difference converts paired measurements into twice as many independent units.",
         "Pairing requires observations from the two groups to be randomly reassigned before analysis.",
         "The design makes all measurements from different units perfectly correlated after subtracting.",
-        "Each difference preserves the comparison within one independent unit."
+        "Each difference keeps the within-unit comparison and yields one observation per unit."
       ],
       "correct": 3,
       "why": "Đơn vị độc lập là cặp; lấy hiệu đúng thứ tự trước khi phân tích.",
@@ -1809,7 +1809,7 @@
       "section": "L10-S02",
       "prompt": "Why add the two variance contributions when comparing independent sample means?",
       "options": [
-        "Independence makes the covariance between the means zero.",
+        "Independence makes covariance zero, leaving the sum of the two sampling variances.",
         "The subtraction of means always causes the larger variance to dominate the smaller one.",
         "The variance of the difference equals the square of the sum of standard errors.",
         "Subtracting one sample mean from the other doubles the first variance only."
@@ -1824,7 +1824,7 @@
       "prompt": "Why weight each sample variance by its degrees of freedom when pooling?",
       "options": [
         "The common variance is an unweighted average because both population variances are equal.",
-        "Each variance estimate contributes its corresponding residual sum of squares.",
+        "Weighting by degrees of freedom recovers the two residual sums of squares for pooling.",
         "The degrees of freedom correct only the difference between the two population means.",
         "The larger sample variance must receive more weight even if its group is smaller."
       ],
@@ -1839,7 +1839,7 @@
       "options": [
         "It assumes both population variances equal the larger observed sample variance.",
         "It uses the same pooled estimate and degrees of freedom as the pooled test.",
-        "It estimates the standard error with separate variance contributions.",
+        "Separate variance estimates let Welch estimate the difference's SE without pooling.",
         "It removes the need for independent samples and approximate normality of their means."
       ],
       "correct": 2,
@@ -1854,7 +1854,7 @@
         "Pooled t is justified because both groups have approximately normal observations.",
         "A paired t test treats the two unpaired samples as repeated observations of shared units.",
         "A variance F test directly answers whether the two population means differ.",
-        "Welch's t uses separate estimates for the two population variances."
+        "Welch's t estimates the two variances separately instead of assuming a common value."
       ],
       "correct": 3,
       "why": "Chuẩn xấp xỉ không đồng nghĩa phương sai bằng nhau; chọn Welch khi chưa có cơ sở gộp.",
@@ -1865,7 +1865,7 @@
       "section": "L10-S06",
       "prompt": "Why does a paired t statistic use the standard deviation of the differences?",
       "options": [
-        "The paired design yields one difference per independent pair.",
+        "Each pair yields one difference, so the SE comes from variability across those differences.",
         "The paired design makes the raw observations within each pair independent.",
         "The differences eliminate all variation before the test is calculated.",
         "The standard error needs two separate sample variances even after differencing."
@@ -1880,7 +1880,7 @@
       "prompt": "Why assign average ranks to tied observations in the rank-sum test?",
       "options": [
         "Tied observations must be excluded from the pooled sample before assigning ranks.",
-        "Equal values share the ranks they occupy in the pooled ordering.",
+        "Equal values receive the average of their occupied ranks to preserve their rank total.",
         "Every tied value receives the largest rank in the entire combined sample.",
         "Ties make group membership irrelevant, so the two rank totals must be equal."
       ],
@@ -1895,7 +1895,7 @@
       "options": [
         "It is the difference between each observed response and its own fitted mean.",
         "It is the average predictor value when the observed response equals zero.",
-        "It is the change in mean response per unit increase in the predictor.",
+        "It is the change in expected response associated with a one-unit increase in the predictor.",
         "It is the proportion of variation that the model explains for every predictor value."
       ],
       "correct": 2,
@@ -1910,7 +1910,7 @@
         "It is the difference between the fitted and true slope coefficients.",
         "It is the true random model error known before fitting the data.",
         "It is the difference between a predictor value and its mean for the sample.",
-        "It is the observed response minus the fitted response."
+        "It is the vertical deviation of an observed response from its fitted value."
       ],
       "correct": 3,
       "why": "Phần dư tính từ đường đã khớp; sai số thật không quan sát trực tiếp.",
@@ -1936,7 +1936,7 @@
       "prompt": "Why does wider spread in the predictor improve slope precision at fixed error variance?",
       "options": [
         "Greater predictor spread directly decreases the number of observations in the model.",
-        "Greater predictor spread increases the denominator of the slope variance.",
+        "A larger centered predictor sum of squares reduces the slope's sampling variance.",
         "Greater predictor spread removes all correlation between the fitted slope and the errors.",
         "Greater predictor spread changes the true slope to better explain the responses."
       ],
@@ -1951,7 +1951,7 @@
       "options": [
         "The response variable is treated as two independent responses per observation.",
         "The two tails of the test each require one separate degree of freedom.",
-        "The line fits both an intercept and a slope.",
+        "Estimating the intercept and slope uses two degrees of freedom.",
         "The regression slope is always computed from exactly two chosen observations."
       ],
       "correct": 2,
@@ -1966,7 +1966,7 @@
         "It uses fewer degrees of freedom because an individual is being predicted.",
         "It replaces the estimated error variance with the spread of predictor values.",
         "It accounts only for the fitted line and ignores individual random variation.",
-        "It includes the random error of a new individual response."
+        "It includes the variation of an individual outcome around the fit."
       ],
       "correct": 3,
       "why": "Dự đoán cá thể cộng thêm biến động của quan sát mới.",
@@ -1977,7 +1977,7 @@
       "section": "L11-S07",
       "prompt": "Why can a curved residual pattern be a concern even when the coefficient of determination is high?",
       "options": [
-        "It suggests that the linear mean model misses systematic structure.",
+        "A curved residual pattern points to systematic structure left out of the fitted mean.",
         "It proves the individual observations were recorded in an incorrect order.",
         "It shows the total sum of squares must exceed its regression decomposition.",
         "It is required whenever a straight line successfully predicts the mean response."
@@ -1992,7 +1992,7 @@
       "prompt": "What does a correlation close to zero mean?",
       "options": [
         "It establishes that the two variables have no relationship of any kind.",
-        "It indicates little linear association in the observed data.",
+        "It indicates little linear association, even if the data follow a nonlinear pattern.",
         "It means the two variables must be measured with very different units.",
         "It implies that observations form a perfect straight line of negative slope."
       ],
@@ -2007,7 +2007,7 @@
       "options": [
         "Separate unadjusted pairwise tests control the overall false-positive rate automatically.",
         "ANOVA tests all pairwise contrasts and identifies each significant difference immediately.",
-        "A single omnibus test addresses the joint equality hypothesis.",
+        "One omnibus test checks joint equality without running multiple unadjusted pairwise tests.",
         "Comparing several groups requires using the largest single pairwise P-value only."
       ],
       "correct": 2,
@@ -2022,7 +2022,7 @@
         "It ensures that every treatment response equals its population mean exactly.",
         "It removes the need to protect against systematic differences between experimental units.",
         "It replaces the treatment comparisons with one pooled mean for all units.",
-        "It provides information about variability within each treatment level."
+        "Independent replicates reveal within-treatment variability for comparison with mean differences."
       ],
       "correct": 3,
       "why": "Lặp độc lập giúp đo biến động giữa các đơn vị cùng mức xử lý.",
@@ -2033,8 +2033,8 @@
       "section": "L12-S03",
       "prompt": "What does the alternative hypothesis in one-way ANOVA mean?",
       "options": [
-        "At least one pair of population means differs.",
-        "Every population mean differs from every other population mean.",
+        "The joint equality fails if at least one pair of population means differs.",
+        "All population means must differ from one another for the alternative to hold.",
         "At least one within-group population variance differs even if the means agree.",
         "The largest sample mean identifies the most effective treatment in the population."
       ],
@@ -2047,8 +2047,8 @@
       "section": "L12-S04",
       "prompt": "Why weight treatment means by group sizes when computing the grand mean?",
       "options": [
-        "The grand mean gives every group equal weight whatever its size.",
-        "The grand mean gives every observation the same weight.",
+        "The grand mean gives every group equal weight regardless of how large each is.",
+        "Weights give every observation the same influence even when the group sizes differ.",
         "The weights measure variability within the groups and replace the group means.",
         "The weights are used only to make the treatment and error sums equal."
       ],
@@ -2078,7 +2078,7 @@
         "A significant F statistic identifies every pair with different population means.",
         "The ANOVA degrees of freedom specify which treatment has the largest effect.",
         "An omnibus rejection establishes that the largest observed mean exceeds every other mean.",
-        "The omnibus statistic pools evidence across treatment mean differences."
+        "The omnibus statistic combines departures from joint equality without locating specific pairs."
       ],
       "correct": 3,
       "why": "Kết luận chung không chỉ ra cặp khác biệt cụ thể.",

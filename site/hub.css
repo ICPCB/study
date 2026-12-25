@@ -94,3 +94,29 @@ svg text { font: 15px var(--sans); text-anchor: middle; fill: var(--ink); }
   .lecture { display: block; }
   .shell { width: 100%; }
 }
+
+select {
+  appearance: none;
+  height: 44px;
+  padding-right: 34px;
+  background: var(--page) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='m1 1 5 5 5-5' fill='none' stroke='%230b6e75' stroke-width='2'/%3E%3C/svg%3E") no-repeat right 12px center;
+}
+.check { padding: 0 8px; }
+.check:focus-within { outline: 3px solid var(--teal); outline-offset: 3px; }
+.check input { width: 18px; height: 18px; margin: 0; accent-color: var(--teal); }
+.equation-mobile { display: none; }
+@media (max-width: 699px) {
+  .equation-desktop { display: none; }
+  .equation-mobile { display: block; }
+  .equation-mobile .katex { font-size: 1em; }
+  .equation-mobile .katex-display > .katex { min-width: max-content; }
+  main .katex:not(.katex-display > .katex) {
+    display: inline-block;
+    max-width: 100%;
+    overflow-x: auto;
+    vertical-align: middle;
+  }
+}
+figure:has(.fences) svg { max-height: none; max-width: 540px; display: block; }
+.fences { stroke: var(--mistake); stroke-dasharray: 4 3; }
+figcaption { color: var(--muted); font: .91rem/1.5 var(--sans); }
