@@ -172,7 +172,10 @@ figcaption { color: var(--muted); font: .91rem/1.5 var(--sans); }
 .stats-progress progress::-webkit-progress-value { background: var(--teal); }
 .stats-progress progress::-moz-progress-bar { background: var(--teal); }
 .full-lesson { margin-block: 26px; }
-.full-lesson figure img { display: block; max-width: 100%; height: auto; margin-inline: auto; }
+.full-lesson figure img { display: block; width: min(100%, 540px); height: auto; margin-inline: auto; }
+.calculator-links { margin-block: 18px; }
+.calculator-links strong { display: block; }
+.calculator-links a { display: inline; }
 .full-lesson .lesson-example, .lesson-step { margin-block: 16px; }
 .lesson-step { padding-inline-start: 12px; border-inline-start: 1px solid var(--rule); }
 .lesson-step h5, .lesson-step p { margin-block: .3em; }

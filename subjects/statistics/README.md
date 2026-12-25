@@ -12,7 +12,7 @@
 ## What's included
 
 - 11 lecture pages with 75 written problems and worked solutions.
-- Full lessons for Lectures 7 and 8. The lesson examples follow the course topics.
+- Full lessons for Lectures 2–12. The lesson examples follow the course topics.
 - 64 formula cards, 71 explanation questions, and 84 calculation questions in Recall.
 - English and Vietnamese formula names, notation and exam phrases, plus 14 calculator guides.
 - A 26-page revision PDF with lecture summaries, a method guide, and worked problems.

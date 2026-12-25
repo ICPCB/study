@@ -21,8 +21,24 @@ const focusIDs = sections.filter((section) => section.formula.length).map(({ id 
 
 test('full lessons and the bilingual reference cover the release scope', async () => {
   const lessons = await source('lessons.json');
-  const required = sections.filter(({ lecture }) => lecture === 7 || lecture === 8);
+  const required = sections.filter(({ id }) => /^L\d{2}-S\d{2}$/.test(id));
+  assert.equal(Object.keys(lessons).length, required.length);
   for (const { id } of required) assert.ok(lessons[id]?.length, id);
+  const flatten = (blocks) => blocks.flatMap((block) => [
+    block, ...flatten(block.blocks ?? []), ...flatten(block.answerBlocks ?? []),
+  ]);
+  const lessonBlocks = flatten(Object.values(lessons).flat());
+  const variants = lessonBlocks.filter(({ t }) => t === 'variant');
+  assert.equal(variants.length, 59);
+  assert.ok(variants.every(({ prompt, answerBlocks }) => prompt && answerBlocks.length));
+  assert.equal(lessonBlocks.filter(({ t }) => t === 'drawing').length, 22);
+  for (const [source, target] of Object.entries({
+    'L11-S02': 'L11-S01', 'L11-S05': 'L11-S04', 'L11-S08': 'L11-S07',
+    'L12-S02': 'L12-S01', 'L12-S04': 'L12-S03',
+  })) {
+    assert.deepEqual(lessons[source], [{ t: 'lesson-link', id: target }]);
+    assert.ok(lessons[target].some(({ t }) => t !== 'lesson-link'), target);
+  }
   const formulaNames = await source('formula-names.json');
   assert.deepEqual(Object.keys(formulaNames).sort(), formulas.map(({ id }) => id).sort());
   for (const { id, name } of formulas) {
@@ -36,6 +52,14 @@ test('full lessons and the bilingual reference cover the release scope', async (
     assert.ok(Number(lecture) >= 2 && Number(lecture) <= 12, row);
     assert.equal(fields.length, 4, row);
     assert.ok(fields.every((field) => field.trim()), row);
+  }
+  for (const lecture of Array.from({ length: 11 }, (_, index) => index + 2)) {
+    assert.ok(symbols.some((row) => row.startsWith(lecture + '|')), 'Symbols for Lecture ' + lecture);
+  }
+  const notation = symbols.map((row) => row.split('|')[1]).join(',');
+  for (const key of ['\\sigma', '\\sigma^2', 's^2', '\\bar x', '\\bar X', '\\mu', '\\Phi(z)',
+    '\\hat p', 'P-value', '\\hat\\theta', '\\hat\\Theta', '\\alpha', '\\beta', '\\mathrm{SD}', '\\mathrm{SE}']) {
+    assert.ok(notation.includes(key), key);
   }
   const tasks = await source('calculator.json');
   assert.equal(tasks.length, 14);
@@ -121,7 +145,13 @@ test('generated Statistics HTML and recall data pass content checks', async (t) 
     const data = await readFile(join(dir, path), 'utf8');
     for (const pattern of [forbidden, sealedID, /katex-error/]) assert.doesNotMatch(data, pattern, path);
     assert.doesNotMatch(data, /``|(?:'|&#39;){2}/, path);
-    if (path.endsWith('.html')) scan(data, path);
+    if (path.endsWith('.html')) {
+      scan(data, path);
+      if (/^lecture-\d{2}\/index\.html$/.test(path)) {
+        assert.match(data, /class="full-lesson"/, path);
+        assert.match(data, /href="\/subjects\/statistics\/calculator\/#/, path);
+      }
+    } else if (path.endsWith('.svg')) assert.match(data, /<title>[^<]+<\/title>/, path);
     else if (path === 'recall.json') {
       const rendered = JSON.parse(data);
       assert.deepEqual(Object.values(rendered).map((deck) => deck.length), [64, 71, 84]);
