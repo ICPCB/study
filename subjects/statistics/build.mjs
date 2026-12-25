@@ -122,8 +122,8 @@ function equation(source) {
   const line = (value) => '<div class="wide" tabindex="0" role="group" aria-label="Equation">' + tex(value, true) + '</div>';
   const mobile = splitDisplay(source);
   if (mobile.length === 1) return line(source);
-  return '<div class="equation-desktop">' + line(source) + '</div><div class="equation-mobile">' +
-    mobile.map(line).join('') + '</div>';
+  return '<div data-multipart-equation><div class="equation-desktop">' + line(source) +
+    '</div><div class="equation-mobile">' + mobile.map(line).join('') + '</div></div>';
 }
 
 export function boxSummary(data) {
