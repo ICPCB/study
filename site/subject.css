@@ -1,0 +1,104 @@
+.course .shell { width: min(100% - 32px, 1080px); }
+.course .brand { min-height: 44px; }
+.course main > nav:first-child { margin-bottom: 12px; }
+.course-intro { margin: 0 0 24px; }
+.course-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; }
+.course-card {
+  min-width: 0;
+  border: 1px solid var(--rule);
+  border-radius: 6px;
+  background: var(--page);
+  overflow-wrap: anywhere;
+}
+.course-card:hover, .course-card:focus-within { border-color: var(--teal); }
+.card-link { display: flex; flex-direction: column; color: var(--ink); text-decoration: none; }
+.card-link:is(:hover, :focus-visible) h3 { color: var(--teal); }
+.course-drawing {
+  display: grid;
+  place-items: center;
+  min-height: 74px;
+  background: var(--tint);
+  border-radius: 5px 5px 0 0;
+}
+.course-drawing svg {
+  display: block;
+  width: 160px;
+  max-width: 100%;
+  fill: var(--tint);
+  stroke: var(--ink);
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.course-drawing .accent { stroke: var(--teal); }
+.course-copy { display: flex; flex-direction: column; padding: 16px; }
+.course-copy h3 { margin: 0; }
+.course-copy p { margin: 6px 0 0; }
+.course-copy .actions { margin-top: auto; padding-top: 12px; }
+.course-meta, .chapter-progress, .source, .practice-meta, .quiz-count, .flip-hint {
+  color: var(--muted);
+  font: .9rem/1.45 var(--sans);
+}
+.chapter-progress { margin-top: 8px; }
+.answer-key, .mock-card h3 a { display: inline-flex; align-items: center; min-height: 44px; }
+.answer-key { align-self: flex-start; margin-top: 6px; font: .9rem/1.4 var(--sans); }
+.mock-card .answer-key + p { margin-top: 0; }
+.practice-nav, .chapter-filter, .practice-top, .practice-foot { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; }
+.practice-nav { margin-bottom: 16px; }
+.chapter-filter { margin-bottom: 16px; }
+.practice-panel { width: min(100%, 760px); padding: clamp(14px, 3vw, 24px); }
+.practice-top, .practice-foot { justify-content: space-between; }
+.practice-foot { margin-top: 16px; }
+.flashcard {
+  display: grid;
+  gap: 10px;
+  place-content: center;
+  width: 100%;
+  min-height: 170px;
+  padding: 16px;
+  border-color: var(--rule);
+  border-radius: 6px;
+  background: var(--tint);
+  overflow-wrap: anywhere;
+}
+.flashcard:is(:hover, :focus-visible) { border-color: var(--teal); }
+.card-kicker { color: var(--teal); }
+.card-text { font: 700 1.2rem/1.4 var(--sans); }
+.card-note, .deck-progress { font-family: inherit; }
+.source { display: block; }
+.practice-panel progress { width: 100%; accent-color: var(--teal); }
+.practice-panel h3 { margin-top: 12px; }
+.option-list .option {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 4px 12px;
+  border-color: var(--rule);
+  overflow-wrap: anywhere;
+}
+.option:not(:disabled):hover, .option:focus-visible, .option-list .option-correct { border-color: var(--teal); }
+.option-list .option-wrong { border-color: var(--mistake); }
+.option-state { grid-column: 2; font-size: .85rem; }
+.option-correct, .feedback.correct { background: var(--tint); }
+.option-wrong, .feedback.incorrect { color: var(--mistake); }
+.feedback, .wrong-item { padding: 12px; border: 1px solid var(--rule); border-radius: 6px; margin-top: 12px; }
+.feedback h4, .wrong-item h4 { margin-top: 0; }
+.fill-form label { display: block; margin-bottom: 6px; }
+.fill-form input { width: min(100%, 320px); }
+.essay.course-card { margin-bottom: 8px; }
+.essay summary { padding: 10px 14px; font-weight: 600; }
+.essay-content { max-width: 760px; padding: 0 14px 14px; }
+.essay-content ol { padding-left: 24px; }
+.essay-content li + li { margin-top: 6px; }
+
+@media (min-width: 600px) {
+  .course-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (min-width: 960px) {
+  .course-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (max-width: 599px) {
+  .card-link:has(.course-drawing) { display: grid; grid-template-columns: 76px minmax(0, 1fr); }
+  .course-drawing { border-radius: 5px 0 0 5px; padding: 4px; }
+  .course-copy { padding: 12px; }
+  .course-grid { gap: 10px; }
+}

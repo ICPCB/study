@@ -29,10 +29,31 @@ for (const subject of await readdir(join(root, 'subjects'), { withFileTypes: tru
   }
   await copyFile(join(source, 'index.html'), join(target, 'index.html'));
   if (subject.name === 'software-engineering-1') {
-    await copyFile(join(source, 'TONG-HOP.pdf'), join(target, 'pdf', 'TONG-HOP.pdf'));
+    const pdfs = [
+      ['day-1.pdf', 'use-cases.pdf'],
+      ['day-2.pdf', 'sequence-diagram.pdf'],
+      ['day-3.pdf', 'activity-diagram.pdf'],
+      ['day-4.pdf', 'statechart.pdf'],
+      ['day-5.pdf', 'requirements-and-class-diagrams.pdf'],
+      ['day-6.pdf', 'testing-and-software-process.pdf'],
+      ['day-8.pdf', 'final-review-and-error-correction.pdf'],
+      ['day-7.pdf', 'mock-1-soundcommons.pdf'],
+      ['day-7-answers.pdf', 'mock-1-soundcommons-answers.pdf'],
+      ['day-8-mock-2.pdf', 'mock-2-skysessions.pdf'],
+      ['day-8-answers.pdf', 'mock-2-skysessions-answers.pdf'],
+      ['TONG-HOP.pdf', 'TONG-HOP.pdf'],
+      ['software-engineering-review.pdf', 'software-engineering-review.pdf'],
+    ];
+    for (const [file, name] of pdfs) {
+      await copyFile(join(source, file), join(target, 'pdf', name));
+    }
     continue;
   }
 
+  for (const route of ['flashcards', 'quiz', 'essays']) {
+    await mkdir(join(target, route), { recursive: true });
+    await copyFile(join(source, route, 'index.html'), join(target, route, 'index.html'));
+  }
   await copyFile(join(source, 'study.json'), join(target, 'study.json'));
   const pdfs = join(source, 'docs', 'on-thi');
   for (const file of await readdir(pdfs, { withFileTypes: true })) {

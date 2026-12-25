@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Flashcards · Computer Network 1 · Study Hub</title>
+  <link rel="icon" href="/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/hub.css">
+  <link rel="stylesheet" href="/subject.css">
+</head>
+<body class="course">
+  <header><div class="shell header"><a class="brand" href="/"><img src="/mark.svg" alt="" width="30" height="30"> Study Hub</a></div></header>
+  <main class="shell">
+    <nav aria-label="Breadcrumb"><a href="/subjects/computer-network-1/">← Computer Network 1</a></nav>
+    <h1>Flashcards</h1>
+    <p class="course-intro">Recall each answer, flip the card and mark your progress.</p>
+    <nav class="practice-nav" aria-label="Practice">
+      <a href="../flashcards/" aria-current="page">Flashcards</a>
+      <a href="../quiz/">Quiz</a>
+      <a href="../essays/">Essays</a>
+    </nav>
+    <div class="chapter-filter" id="chapter-filter" hidden>
+      <label for="chapter">Chapter</label>
+      <select id="chapter">
+        <option value="">All chapters</option>
+        <option value="1">1. Introduction</option>
+        <option value="2">2. Application Layer</option>
+        <option value="3">3. Transport Layer &amp; Congestion Control</option>
+        <option value="4">4. Data Plane &amp; IP Addressing</option>
+        <option value="5">5. Control Plane</option>
+        <option value="6">6. Link Layer &amp; LANs</option>
+      </select>
+    </div>
+    <div class="practice-panel course-card" id="deck" hidden></div>
+    <noscript><p>Enable JavaScript to use flashcards.</p></noscript>
+  </main>
+  <footer class="shell">Study Hub · VGU CSE</footer>
+  <script type="module" src="/study.js"></script>
+</body>
+</html>
