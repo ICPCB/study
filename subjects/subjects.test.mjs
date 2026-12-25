@@ -28,7 +28,7 @@ test('Computer Network 1 publishes all study material and chapter counts', async
   }
 });
 
-test('Software Engineering 1 publishes and links all thirteen indexed PDFs', async () => {
+test('Software Engineering 1 publishes and links all fifteen indexed PDFs', async () => {
   const index = await html(new URL('software-engineering-1/00-MUC-LUC.md', import.meta.url));
   const expected = new Set([...index.matchAll(/\]\(([^()]+\.pdf)\)/g)].map((match) => match[1]));
   const overview = await html(new URL('index.html', engineering));
@@ -42,13 +42,15 @@ test('Software Engineering 1 publishes and links all thirteen indexed PDFs', asy
     ['day-8.pdf', 'final-review-and-error-correction.pdf'],
     ['day-7.pdf', 'mock-1-soundcommons.pdf'],
     ['day-7-answers.pdf', 'mock-1-soundcommons-answers.pdf'],
+    ['day-7-extra.pdf', 'short-test-petpoint.pdf'],
+    ['day-7-extra-answers.pdf', 'short-test-petpoint-answers.pdf'],
     ['day-8-mock-2.pdf', 'mock-2-skysessions.pdf'],
     ['day-8-answers.pdf', 'mock-2-skysessions-answers.pdf'],
     ['TONG-HOP.pdf', 'TONG-HOP.pdf'],
     ['software-engineering-review.pdf', 'software-engineering-review.pdf'],
   ]);
   const links = new Set([...overview.matchAll(/href="pdf\/([^"]+\.pdf)"/g)].map((match) => match[1]));
-  assert.equal(expected.size, 13);
+  assert.equal(expected.size, 15);
   assert.deepEqual(new Set(published.keys()), expected);
   assert.deepEqual(links, new Set(published.values()));
   assert.deepEqual(new Set(await readdir(new URL('pdf/', engineering))), links);

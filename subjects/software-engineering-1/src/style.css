@@ -1,0 +1,51 @@
+
+@page { size:A4; margin:0 }
+* { box-sizing:border-box }
+html { font:16px/1.55 'Helvetica Neue',Arial,sans-serif; color:#1b2532; -webkit-print-color-adjust:exact; print-color-adjust:exact }
+body { margin:0 }
+.sheet { --accent:#174a7d; position:relative; width:210mm; height:297mm; break-after:page; padding:16mm 18mm 19mm }
+.sheet:last-child { break-after:auto }
+h1 { font-size:33px; line-height:1.15; letter-spacing:-.35px; margin:0 0 19px }
+h2 { font-size:18px; line-height:1.25; margin:19px 0 7px; color:var(--accent) }
+p,ul,ol,figure { margin:8px 0 13px }
+ul,ol { padding-left:25px } li+li { margin-top:4px }
+a { color:#174a7d; text-decoration:underline; text-underline-offset:3px }
+.eyebrow { color:var(--accent); font-size:13px; font-weight:700; margin:0 0 7px }
+.intro { font-size:17px }
+.problem,.solution,aside { margin:15px 0; padding:12px 17px; border-left:4px solid var(--accent); background:#f1f5fa; border-radius:3px }
+.problem,.solution { font-family:Georgia,serif; font-size:16px; line-height:1.52 }
+.solution { background:#eff6f2 }
+.problem > :first-child,.solution > :first-child { margin-top:0 }
+.problem > :last-child,.solution > :last-child { margin-bottom:0 }
+aside { background:#fff5dc; border-color:#a67112; font-size:14px }
+table { border-collapse:collapse; width:100%; font-size:14px; line-height:1.42; margin:10px 0 15px }
+th,td { padding:8px 10px; text-align:left; vertical-align:top; border-bottom:1px solid #cad4df }
+th { font-weight:700; color:#fff; background:#233a50 }
+td:first-child { min-width:103px; font-weight:600 }
+td ol { margin:0; padding-left:20px }
+figure { text-align:center }
+figure svg { display:block; max-width:100%; height:auto; margin:auto }
+figure svg text { font-family:'Helvetica Neue',Arial,sans-serif }
+figcaption { color:#475668; font-size:13px; margin-top:7px }
+nav { margin:17px 0 0; font-size:13px }
+nav a+a { margin-left:18px }
+footer { position:absolute; display:flex; justify-content:space-between; bottom:9mm; left:18mm; right:18mm; border-top:1px solid #d9e1e8; padding-top:5px; font-size:11px; color:#465669 }
+.toc { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:13px 16px; margin-top:19px }
+.toc>div { border:1px solid #d9e1e8; padding:9px 11px; border-radius:5px }
+.toc h2 { font-size:15px; margin:0 0 7px }
+.toc h2 span { display:block; font-size:12px; margin-bottom:2px; color:#475668 }
+.toc a { display:flex; justify-content:space-between; gap:8px; font-size:13px; line-height:1.35; padding:4px 0 }
+
+ .toc { display:block; margin-top:12px } .toc a { padding:2px 0; border-bottom:1px solid #e3eaf1 }
+ .words { font:13px/1.5 'Helvetica Neue',Arial,sans-serif; color:#455d70 } .wordlist { margin:8px 0 }
+ .sheet[data-kind="review"] h1 { margin-bottom:14px } .compact td,.compact th { padding:4px 8px }
+ .blank { table-layout:fixed } .blank td { height:52px } .blank th { border-right:1px solid #405a70 }
+ .blank td + td { border-left:1px solid #cad4df }
+ #review-chooser .blank th:first-child { width:40% }
+ #review-chooser .blank th:nth-child(2) { width:25% }
+ #review-mistakes .blank td { height:68px }
+ #review-start table { margin:5px 0 } #review-start p { margin:7px 0 } #review-start h1 { margin:0 0 8px }
+ .sheet[data-kind="solution"] p,.sheet[data-kind="solution"] ul,.sheet[data-kind="solution"] ol { margin-bottom:9px }
+pre { font:13px/1.45 Menlo,Consolas,monospace; background:#f3f5f8; border:1px solid #d9e1e8; border-radius:4px; padding:10px 14px; margin:10px 0 13px; white-space:pre-wrap }
+code { font:13px Menlo,Consolas,monospace }
+h2 a { color:inherit }

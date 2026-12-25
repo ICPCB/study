@@ -39,6 +39,8 @@ for (const subject of await readdir(join(root, 'subjects'), { withFileTypes: tru
       ['day-8.pdf', 'final-review-and-error-correction.pdf'],
       ['day-7.pdf', 'mock-1-soundcommons.pdf'],
       ['day-7-answers.pdf', 'mock-1-soundcommons-answers.pdf'],
+      ['day-7-extra.pdf', 'short-test-petpoint.pdf'],
+      ['day-7-extra-answers.pdf', 'short-test-petpoint-answers.pdf'],
       ['day-8-mock-2.pdf', 'mock-2-skysessions.pdf'],
       ['day-8-answers.pdf', 'mock-2-skysessions-answers.pdf'],
       ['TONG-HOP.pdf', 'TONG-HOP.pdf'],
