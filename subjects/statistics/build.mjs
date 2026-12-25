@@ -22,6 +22,8 @@ function tex(source, displayMode = false) {
       '\\SE': '\\mathrm{SE}', '\\IQR': '\\mathrm{IQR}', '\\LF': '\\mathrm{LF}', '\\UF': '\\mathrm{UF}',
       '\\SSRes': 'SS_{\\mathrm{Res}}', '\\MSRes': 'MS_{\\mathrm{Res}}',
       '\\SSTr': 'SS_{\\mathrm{Tr}}', '\\MSTr': 'MS_{\\mathrm{Tr}}', '\\units': '\\ \\text{#1}',
+      '\\wmin': 'w_{\\min}', '\\wmax': 'w_{\\max}', '\\Bin': '\\operatorname{Bin}',
+      '\\NegBin': '\\operatorname{NegBin}', '\\Poi': '\\operatorname{Poisson}',
     },
   });
 }
@@ -35,12 +37,52 @@ function inlineTex(source) {
 function rich(source) {
   source = source.replace(/([A-Za-z]+)\$(\^(?:\{[^{}]+\}|\d))\$/g,
     (_, unit, power) => '$\\text{' + unit + '}' + power + '$');
-  return source.split(/(?<!\\)\$(.*?)(?<!\\)\$/g).map((part, i) => i % 2 ? inlineTex(part) :
-    escape(part)
-  ).join('').replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>').replace(/\*([^*]+)\*/g, '<em>$1</em>');
+  const vietnamese = /[ÀÁÂÃÈÉÊÌÍÒÓÔÕÙÚÝàáâãèéêìíòóôõùúýĂăĐđĨĩŨũƠơƯư\u1ea0-\u1ef9]/;
+  let help = false;
+  const prose = (part) => {
+    const marker = 'Vietnamese help: ';
+    const at = part.indexOf(marker);
+    if (at !== -1) {
+      const before = prose(part.slice(0, at));
+      help = true;
+      return before + marker + '<span lang="vi">' + escape(part.slice(at + marker.length)) + '</span>';
+    }
+    if (help) return '<span lang="vi">' + escape(part) + '</span>';
+    return part.split(/(\([^()]*\))/g).map((phrase, i) =>
+      i % 2 && vietnamese.test(phrase) ? '<span lang="vi">' + escape(phrase) + '</span>' : escape(phrase)).join('');
+  };
+  return source.split(/(?<!\\)\$(.*?)(?<!\\)\$/g).map((part, i) => i % 2 ? inlineTex(part) : prose(part))
+    .join('').replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>').replace(/\*([^*]+)\*/g, '<em>$1</em>');
+}
+
+function splitMath(source, separator) {
+  let braces = 0, environments = 0, start = 0;
+  const parts = [];
+  for (const token of source.matchAll(/\\begin\b|\\end\b|\\[a-zA-Z]+|\\.|[{}&]/g)) {
+    if (token[0] === '{') braces++;
+    else if (token[0] === '}') braces--;
+    else if (token[0] === '\\begin') environments++;
+    else if (token[0] === '\\end') environments--;
+    else if (!braces && !environments && token[0] === separator) {
+      parts.push(source.slice(start, token.index));
+      start = token.index + token[0].length;
+    }
+  }
+  return [...parts, source.slice(start)];
 }
 
 export function splitDisplay(source) {
+  const alignment = source.match(/^\\begin\{(align(?:at)?\*|gather\*)\}(?:\{(\d+)\})?([\s\S]*)\\end\{\1\}$/);
+  if (alignment) {
+    const rows = splitMath(alignment[3], '\\\\').map((row) =>
+      splitMath(row.replace(/^\s*\[[^\]]*\]/, ''), '&'));
+    const columns = Number(alignment[2] || 1);
+    return Array.from({ length: columns }, (_, column) => rows.flatMap((cells) => {
+      const value = (columns > 1 ? cells.slice(column * 2, column * 2 + 2) : cells).join('').trim()
+        .replace(/^\\hspace\{[^}]*\}\s*/, '');
+      return value ? splitDisplay(value) : [];
+    })).flat();
+  }
   let braces = 0;
   let environments = 0;
   let delimiters = 0;
@@ -66,14 +108,14 @@ export function splitDisplay(source) {
 
   const lines = [];
   // Keep support restrictions, accompanying phrases and alternatives with their formula.
-  const qualifier = /^(?:\\text\{(?!Consequences:)|\\longleftarrow|\(\\tau_|\\sum_i [xp]_i=|\\nu=|f_X\(x\)>0|x\\ge0|x=0,|-\s*\\infty<x|\\max\(0,)/;
+  const qualifier = /^(?:\\text\{(?:if\b|for\b|under\b|when\b|where\b|or\}|and\})|\\longleftarrow|\(\\tau_|\\sum_i [xp]_i=|f_X\(x\)>0|x\\ge0|x=0,|-\s*\\infty<x|\\max\(0,)/;
   for (const [index, { text }] of pieces.entries()) {
     const previous = pieces[index - 1];
     const joins = previous && (qualifier.test(text) || /\\text\{or\}$|\\longleftarrow$|\\text\{Consequences:\}$/.test(previous.text));
     if (joins) lines[lines.length - 1] += previous.space + ' ' + text;
     else lines.push(text);
   }
-  return lines;
+  return lines.filter(Boolean);
 }
 
 function equation(source) {
@@ -164,12 +206,13 @@ function figure(id) {
 function renderBlocks(blocks) {
   return blocks.map((b) => {
     switch (b.t) {
-      case 'p': return '<p>' + rich(b.x) + '</p>';
+      case 'p': return '<p>' + b.x.split('\n').map(rich).join('<br>') + '</p>';
       case 'math': return equation(b.x);
       case 'part': return '<h5>' + rich([b.label, b.x].filter(Boolean).join(' ')) + '</h5>';
       case 'list': return '<ol>' + b.items.map((x) => '<li>' + rich(x) + '</li>').join('') + '</ol>';
       case 'bullets': return '<ul>' + b.items.map((x) => '<li>' + rich(x) + '</li>').join('') + '</ul>';
       case 'head': return '<h4>' + rich(b.x) + '</h4>';
+      case 'lesson-link': return '<p>This topic is taught in the <a href="#' + b.id + '-lesson">' + b.id + ' lesson</a>.</p>';
       case 'eng': return '<p class="lesson-gloss">' + rich(b.x) + '</p>';
       case 'concl': return '<p><strong>Conclusion</strong> ' + rich(b.x) + '</p>';
       case 'trap': return '<aside><strong>Dễ nhầm</strong> ' + rich(b.x) + '</aside>';
@@ -181,11 +224,11 @@ function renderBlocks(blocks) {
           '<details><summary>Optional worked example</summary>' + contents + '</details>';
       }
       case 'step': return '<div class="lesson-step"><h5>' + rich(b.title) + '</h5><p>' + rich(b.reason) +
-        '</p><div class="step-working">' + b.working.split('\n').map((line) => '<div>' + rich(line.trim()) +
-          '</div>').join('') + '</div></div>';
+        '</p><div class="step-working">' + (b.blocks ? renderBlocks(b.blocks) :
+          b.working.split('\n').map((line) => '<div>' + rich(line.trim()) + '</div>').join('')) + '</div></div>';
       case 'variant': return '<div class="lesson-variant"><p><strong>Change one condition</strong> ' +
         rich(b.prompt) + '</p><details><summary>Answer</summary><p><strong>' + rich(b.title) +
-        '</strong></p>' + b.answer.split('\n').map((line) => '<p>' + rich(line.trim()) + '</p>').join('') + '</details></div>';
+        '</strong></p>' + renderBlocks(b.answerBlocks) + '</details></div>';
       case 'fig': return '<figure>' + figure(b.id) + '</figure>';
       case 'table': return '<div class="wide" tabindex="0" role="group" aria-label="Reference table"><table><thead><tr>' +
         b.head.map((x) => '<th scope="col">' + rich(x) + '</th>').join('') + '</tr></thead><tbody>' +
@@ -223,7 +266,7 @@ function page(title, content, className = '') {
 </html>`;
 }
 
-function sectionHTML(s, lesson, names, calculator) {
+function sectionHTML(s, lesson, names, calculator = []) {
   const render = (key) => {
     try { return renderBlocks(s[key]); }
     catch (error) { throw new Error(s.id + ' ' + key + ': ' + error.message, { cause: error }); }
@@ -234,12 +277,13 @@ function sectionHTML(s, lesson, names, calculator) {
     '</strong><br><span lang="vi">' + escape(item.vi) + '</span></p>').join('');
   return '<section class="topic" id="' + s.id + '" data-section="' + s.id + '"><h2><span>' + s.id + '</span> ' + escape(s.title) +
     '</h2>' + (focus ? '<h3>In short</h3>' + render('concept') +
-    (lesson ? '<div class="full-lesson"><h3>Lesson</h3>' + renderBlocks(lesson) + '</div>' : '') +
+    (lesson ? '<div class="full-lesson" id="' + s.id + '-lesson"><h3>Lesson</h3>' + renderBlocks(lesson) + '</div>' : '') +
     (formula.length || namesHTML ? '<div class="formula"><h3>Formulas</h3>' + renderBlocks(formula) + namesHTML + '</div>' : '') +
     (s.example.length ? '<h3>Worked example</h3>' + render('example') : '') +
     (s.tip.length ? '<aside lang="vi"><strong>Dễ nhầm</strong>' + render('tip') + '</aside>' : '') : '') +
-    (calculator ? '<p lang="vi">' + calculator.map((id) => '<a href="' + base + 'calculator/#' + id +
-      '">Bấm máy fx-580VN X</a>').join(' · ') + '</p>' : '') +
+    (calculator.length ? '<nav class="calculator-links" lang="vi" aria-label="Bấm máy fx-580VN X">' +
+      '<strong>Bấm máy fx-580VN X</strong> ' + calculator.map(({id, title}) =>
+        '<a href="' + base + 'calculator/#' + id + '">' + escape(title) + '</a>').join(' · ') + '</nav>' : '') +
     '<h3>Your turn</h3>' + render('question') + '<p>Write the full solution on paper first.</p>' +
     (s.quick.length ? '<details><summary>Quick answer</summary>' + render('quick') + '</details>' : '') +
     '<details><summary>Full solution</summary>' + render('solution') + '</details>' +
@@ -249,6 +293,29 @@ function sectionHTML(s, lesson, names, calculator) {
 
 // These displays already appear in the full lesson. Keep the remaining formulas in the panel.
 const recurringFormulas = {
+  'L02-S04': [],
+  'L03-S01': [],
+  'L03-S05': [],
+  'L03-S06': [],
+  'L03-S07': [],
+  'L03-S08': [],
+  'L04-S02': [],
+  'L04-S03': [{ t: 'math', x: 'E[h(X)]=\\sum_x h(x)f(x)' }],
+  'L04-S04': [],
+  'L04-S05': [],
+  'L04-S06': [],
+  'L04-S07': [{ t: 'math', x: '\\max(0,n-N+K)\\le x\\le\\min(n,K)' }],
+  'L04-S08': [],
+  'L05-S01': [],
+  'L05-S03': [{ t: 'math', x: 'E[h(X)]=\\int_{-\\infty}^{\\infty}h(x)f(x)\\,dx' }],
+  'L05-S04': [],
+  'L05-S05': [{ t: 'math', x: 'P(a<X<b)=\\Phi\\!\\left(\\frac{b-\\mu}{\\sigma}\\right)-\\Phi\\!\\left(\\frac{a-\\mu}{\\sigma}\\right)' }],
+  'L05-S07': [],
+  'L06-S02': [{ t: 'math', x: 'P((X,Y)\\in A)=\\sum_{(x,y)\\in A}f_{XY}(x,y)\\quad\\text{for discrete }X,Y' }],
+  'L06-S03': [],
+  'L06-S04': [],
+  'L06-S05': [],
+  'L06-S06': [{ t: 'math', x: '\\sum_i x_i=n,\\quad\\sum_i p_i=1' }],
   'L07-S02': [],
   'L07-S03': [],
   'L07-S04': [],
@@ -260,6 +327,31 @@ const recurringFormulas = {
   'L08-S04': [],
   'L08-S05': [],
   'L08-S07': [],
+  'L09-S04': [{ t: 'math', x: '\\beta(\\mu_1)=\\Phi\\!\\left(\\frac{c-\\mu_1}{\\sigma/\\sqrt n}\\right)' }],
+  'L09-S05': [],
+  'L09-S06': [{ t: 'math', x: '\\begin{array}{ll}\\sigma^2\\ne\\sigma_0^2:&\\chi_0^2>\\chi^2_{\\alpha/2,n-1}\\text{ or }\\chi_0^2<\\chi^2_{1-\\alpha/2,n-1},\\\\\\sigma^2>\\sigma_0^2:&\\chi_0^2>\\chi^2_{\\alpha,n-1},\\\\\\sigma^2<\\sigma_0^2:&\\chi_0^2<\\chi^2_{1-\\alpha,n-1}.\\end{array}' }],
+  'L09-S07': [],
+  'L10-S01': [],
+  'L10-S02': [],
+  'L10-S03': [],
+  'L10-S04': [],
+  'L10-S05': [{ t: 'math', x: 'F_0\\sim F_{n_1-1,n_2-1}\\quad\\text{under }H_0:\\sigma_1^2=\\sigma_2^2' }],
+  'L10-S06': [{ t: 'math', x: 's_d^2=\\frac{\\sum_i(d_i-\\bar d)^2}{n-1},\\quad H_0:\\mu_d=\\Delta_0' }],
+  'L10-S07': [],
+  'L11-S01': [],
+  'L11-S02': [{ t: 'math', x: '\\varepsilon_i\\stackrel{\\rm iid}{\\sim}N(0,\\sigma^2)' }],
+  'L11-S03': [],
+  'L11-S04': [{ t: 'math', x: '\\operatorname{Cov}(\\hat\\beta_0,\\hat\\beta_1)=-\\frac{\\bar x\\sigma^2}{S_{xx}}' }],
+  'L11-S05': [{ t: 'math', x: 'SS_R=\\hat\\beta_1S_{xy},\\quad F_0=\\frac{SS_R/1}{\\SSRes/(n-2)}\\sim F_{1,n-2}' },
+    { t: 'math', x: 'F_0=T_0^2\\quad\\text{when }\\beta_{1,0}=0' }],
+  'L11-S06': [],
+  'L11-S07': [],
+  'L11-S08': [{ t: 'math', x: '\\hat\\beta_1=r\\sqrt{\\frac{S_{yy}}{S_{xx}}}' }],
+  'L12-S01': [],
+  'L12-S03': [{ t: 'math', x: '\\varepsilon_{ij}\\stackrel{\\rm iid}{\\sim}N(0,\\sigma^2)' }],
+  'L12-S04': [{ t: 'math', x: '\\bar y_{..}=\\frac{\\sum_i n_i\\bar y_{i.}}{N}' }],
+  'L12-S05': [{ t: 'math', x: 'F_0=\\frac{\\MSTr}{MS_E}' }],
+  'L12-S06': [{ t: 'math', x: 'N-1=(a-1)+(N-a)' }],
 };
 
 const load = async (path) => JSON.parse(await readFile(new URL(path, import.meta.url), 'utf8'));
@@ -290,18 +382,24 @@ export async function buildStatistics(target) {
   const phrases = await tsv('phrases', ['lecture', 'en', 'vi']);
   const tasks = await load('./content/calculator.json');
   const calculatorLinks = {
-    'L02-S04': ['stat'], 'WRITE-01': ['stat'], 'L03-S03': ['count'],
+    'L02-S04': ['stat'], 'BOX-02': ['stat'], 'BOX-03': ['stat'], 'WRITE-01': ['stat'], 'L03-S03': ['count'],
     'L04-S03': ['pmf'], 'L04-S05': ['binomial'], 'L04-S06': ['waiting'],
     'L04-S07': ['hypergeo'], 'L04-S08': ['poisson'], 'L05-S02': ['integration'],
-    'L05-S03': ['integration', 'memory'], 'L05-S05': ['normal', 'inverse'], 'L05-S06': ['normal'],
-    'L06-S02': ['integration'], 'L06-S06': ['count', 'normal'],
+    'L05-S03': ['integration', 'memory'], 'L05-S04': ['integration'], 'L05-S05': ['normal', 'inverse'],
+    'L05-S06': ['normal', 'binomial', 'poisson'], 'WRITE-02': ['binomial'],
+    'L06-S02': ['integration'], 'L06-S03': ['pmf', 'integration'], 'L06-S04': ['pmf'],
+    'L06-S05': ['pmf'], 'L06-S06': ['count', 'normal'],
     'L07-S02': ['stat'], 'L07-S03': ['normal'], 'L07-S04': ['stat'], 'L07-S07': ['freq'],
     'L08-S02': ['inverse', 'freq'], 'L08-S03': ['stat'], 'L08-S04': ['stat'],
     'L08-S05': ['inverse'], 'L08-S06': ['inverse', 'stat'], 'L08-S07': ['normal'],
-    'L09-S03': ['normal'], 'L09-S04': ['normal', 'inverse'], 'L09-S07': ['normal'],
-    'L10-S02': ['normal'], 'L10-S06': ['stat'], 'L11-S03': ['regression'],
+    'L09-S03': ['normal'], 'L09-S04': ['normal', 'inverse'], 'L09-S05': ['stat'],
+    'L09-S06': ['stat'], 'L09-S07': ['normal'],
+    'L10-S02': ['normal'], 'L10-S03': ['stat', 'memory'], 'L10-S04': ['stat', 'memory'],
+    'L10-S05': ['stat'], 'L10-S06': ['stat'], 'L10-S07': ['count'],
+    'L11-S02': ['regression'], 'L11-S03': ['regression'],
     'L11-S04': ['regression'], 'L11-S05': ['regression'], 'L11-S06': ['regression'],
-    'L11-S07': ['regression'], 'L11-S08': ['regression'], 'L12-S04': ['anova'], 'L12-S05': ['anova'],
+    'L11-S07': ['regression'], 'L11-S08': ['regression'], 'L12-S01': ['count'],
+    'L12-S04': ['anova'], 'L12-S05': ['anova'], 'L12-S06': ['anova', 'memory'],
   };
   await cp(new URL('./content/figures/', import.meta.url), join(target, 'figures'), { recursive: true });
   const writePage = async (dir, html) => {
@@ -309,8 +407,8 @@ export async function buildStatistics(target) {
     await writeFile(join(target, dir, 'index.html'), html);
   };
   await writePage('', page('Statistics', overview({base, titles, sections, decks, lectureURL, recallURL, label, svg}), 'stats-overview'));
-  await writePage('names', page('Names and symbols', namesPage({titles, options, formulas, symbols, phrases, escape, equation, tex})));
-  await writePage('calculator', page('Calculator', calculatorPage({tasks, lectureURL, rich, escape})));
+  await writePage('names', page('Names and symbols', namesPage({titles, options, formulas, symbols, phrases, escape, equation, tex, rich}), 'reference-shell'));
+  await writePage('calculator', page('Calculator', calculatorPage({tasks, lectureURL, rich, escape}), 'reference-shell'));
   for (const [i, title] of titles.entries()) {
     const lecture = i + 2;
     const items = sections.filter((s) => s.lecture === lecture);
@@ -321,7 +419,8 @@ export async function buildStatistics(target) {
       '</p><label class="jump" hidden>Jump to section <select id="jump"><option value="">Choose a section</option>' +
       items.map((s) => '<option value="' + s.id + '">' + s.id + ' ' + escape(s.title) + '</option>').join('') +
       '</select></label>' + items.map((s) => sectionHTML(s, lessons[s.id],
-        formulas.filter((item) => item.section === s.id), calculatorLinks[s.id])).join('') +
+        formulas.filter((item) => item.section === s.id),
+        calculatorLinks[s.id]?.map((id) => tasks.find((task) => task.id === id)))).join('') +
       '<nav class="actions" aria-label="Recall for this lecture">' + recallLinks(lecture) + '</nav><nav class="actions" aria-label="Lectures">' +
       (lecture > 2 ? '<a href="' + lectureURL(lecture - 1) + '">Previous lecture</a>' : '') +
       (lecture < 12 ? '<a href="' + lectureURL(lecture + 1) + '">Next lecture</a>' : '') + '</nav></div></div>', 'lecture-shell'));

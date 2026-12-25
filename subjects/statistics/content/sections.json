@@ -3171,7 +3171,7 @@
       },
       {
         "t": "p",
-        "x": "If factorization fails for even one pair, $X$ and $Y$ are dependent. A rectangular support is necessary for independence but not sufficient. The conditional mean is $E(Y\\mid X=x)=\\sum_y y f_{Y|x}(y)$, or its integral counterpart."
+        "x": "For a joint pmf, one cell that fails the product test proves dependence. For a joint pdf, compare the formulas over the whole region, not at one isolated point. A rectangular support is necessary for independence but not sufficient. The conditional mean is $E(Y\\mid X=x)=\\sum_y y f_{Y|x}(y)$, or its integral counterpart."
       }
     ],
     "example": [
@@ -5093,7 +5093,7 @@
     "concept": [
       {
         "t": "p",
-        "x": "Type I error rejects a true null and has probability $\\alpha$. Type II error fails to reject a false null and has probability $\\beta(\\theta_1)$ at a specified alternative. Power is $1-\\beta$. A test is a prechosen decision rule controlling Type I error; lower $\\alpha$ at fixed $n$ increases $\\beta$. Only a larger $n$ reduces both. For example, convicting an innocent defendant is Type I; acquitting a guilty one is Type II."
+        "x": "Type I error rejects a true null and has probability $\\alpha$. Type II error fails to reject a false null and has probability $\\beta(\\theta_1)$ at a specified alternative. Power is $1-\\beta$. A test is a prechosen decision rule controlling Type I error; lower $\\alpha$ at fixed $n$ increases $\\beta$. With the alternative and $\\sigma$ held fixed, a larger $n$ lets both be smaller. For example, convicting an innocent defendant is Type I; acquitting a guilty one is Type II."
       }
     ],
     "formula": [
@@ -5517,7 +5517,7 @@
     "concept": [
       {
         "t": "p",
-        "x": "A one-sample variance test uses a chi-square statistic and requires a normal population. Decide whether the claim concerns increased, decreased or changed variance; an SD claim must be squared before substituting. The null distribution is asymmetric, so use the correct chi-square tails and df."
+        "x": "A one-sample variance test uses a chi-square statistic and requires independent observations from a normal population. Decide whether the claim concerns increased, decreased or changed variance; an SD claim must be squared before substituting. The null distribution is asymmetric, so use the correct chi-square tails and df."
       }
     ],
     "formula": [
@@ -7478,7 +7478,7 @@
     "concept": [
       {
         "t": "p",
-        "x": "The fixed-effects one-way model expresses a group mean as a grand mean plus a treatment effect. Errors are independent with common variance; normality supplies the exact ANOVA F distribution. Under the usual unweighted constraint $\\sum\\tau_i=0$, $\\mu$ is the unweighted mean of the treatment means; it equals the observation-weighted population mean only in a balanced design."
+        "x": "The fixed-effects one-way model expresses a group mean as a grand mean plus a treatment effect. Errors are independent with common variance; normality supplies the exact ANOVA F distribution. Under the usual unweighted constraint $\\sum\\tau_i=0$, $\\mu$ is the unweighted mean of the treatment means. It equals the observation-weighted population mean in a balanced design; in an unbalanced design they may differ."
       }
     ],
     "formula": [

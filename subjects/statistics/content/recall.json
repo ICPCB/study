@@ -984,7 +984,7 @@
       ],
       "correct": 1,
       "why": "Khoảng cho trung bình chỉ tính bất định của đường khớp.",
-      "trap": "Số một cộng thêm thuộc khoảng dự đoán cá thể."
+      "trap": "Số một cộng thêm thuộc khoảng dự báo cá thể."
     },
     {
       "id": "F-L11-S06-2",
