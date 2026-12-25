@@ -114,3 +114,41 @@ select {
 figure:has(.fences) svg { max-height: none; max-width: 540px; display: block; }
 .fences { stroke: var(--mistake); stroke-dasharray: 4 3; }
 figcaption { color: var(--muted); font: .91rem/1.5 var(--sans); }
+
+.home .shell { width: min(100% - 32px, 1080px); }
+.home main > p { margin: 0 0 26px; }
+.home .subject-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px; }
+.home .subject-card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  border: 1px solid var(--rule);
+  border-radius: 6px;
+  background: var(--page);
+  color: var(--ink);
+  text-decoration: none;
+}
+.home .subject-card:hover, .home .subject-card:focus { border-color: var(--teal); }
+.home .subject-drawing {
+  display: grid;
+  place-items: center;
+  height: 150px;
+  border-radius: 5px 5px 0 0;
+  background: var(--tint);
+}
+.home .subject-drawing svg { display: block; width: min(100% - 24px, 320px); height: 100%; }
+.home .subject-drawing svg :is(path, rect, circle) { vector-effect: non-scaling-stroke; }
+.home .subject-copy { display: flex; flex: 1; flex-direction: column; padding: 20px; }
+.home .subject-copy h2 { margin: 0; font-size: 1.4rem; }
+.home .subject-copy p { margin: 8px 0 12px; }
+.home .subject-copy ul { margin: 0 0 18px; padding: 0; list-style: none; font: .95rem/1.45 var(--sans); }
+.home .subject-copy li { padding-block: 6px; }
+.home .subject-copy li + li { border-top: 1px solid var(--rule); }
+.home .subject-open { margin-top: auto; color: var(--teal); font: 600 .95rem/1.4 var(--sans); }
+
+@media (min-width: 960px) {
+  .home .subject-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (max-width: 699px) {
+  .home .subject-drawing { height: 110px; }
+}
