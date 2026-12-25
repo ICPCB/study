@@ -8,14 +8,88 @@
 
   <link rel="stylesheet" href="/hub.css">
 </head>
-<body>
+<body class="home">
   <header><div class="shell header"><a class="brand" href="/"><img src="/mark.svg" alt="" width="30" height="30"> Study Hub</a></div></header>
   <main class="shell">
     <h1>Study Hub</h1>
     <p>Exam practice for VGU Computer Science.</p>
-    <a class="row" href="/subjects/statistics/"><span>Statistics</span><span>11 lectures · 75 written problems · formula and theory quizzes</span></a>
-    <a class="row" href="/subjects/computer-network-1/"><span>Computer Network 1</span><span>Chapters 1–6 · 200 questions · 17 essays · 3 PDFs</span></a>
-    <a class="row" href="/subjects/software-engineering-1/"><span>Software Engineering 1</span><span>Full Book PDF</span></a>
+    <div class="subject-grid">
+      <a class="subject-card" href="/subjects/statistics/" aria-labelledby="statistics-title">
+        <div class="subject-drawing">
+          <svg viewBox="0 0 320 120" aria-hidden="true" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M111 96V69C134 42 142 24 160 24S186 42 209 69V96Z" fill="#0B6E75" fill-opacity=".2"/>
+            <path d="M160 25V96" stroke="#1B2A41" stroke-dasharray="4 5"/>
+            <path d="M34 95C66 94 88 95 111 69S142 24 160 24S186 42 209 69 254 94 286 95" stroke="#0B6E75"/>
+            <path d="M28 96H292M111 96V102M160 96V102M209 96V102" stroke="#1B2A41"/>
+          </svg>
+        </div>
+        <div class="subject-copy">
+          <h2 id="statistics-title">Statistics</h2>
+          <p>Theory, worked examples and written practice, Lectures 2–12.</p>
+          <ul>
+            <li>71 theory sections with examples</li>
+            <li>75 written problems with solutions</li>
+            <li>64 formulas</li>
+            <li>71 theory questions</li>
+            <li>84 calculations</li>
+          </ul>
+          <span class="subject-open">Open Statistics</span>
+        </div>
+      </a>
+      <a class="subject-card" href="/subjects/computer-network-1/" aria-labelledby="network-title">
+        <div class="subject-drawing">
+          <svg viewBox="0 0 320 120" aria-hidden="true" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M94 68V30H226V68" stroke="#1B2A41" stroke-dasharray="4 5"/>
+            <path d="M51 70H269" stroke="#0B6E75"/>
+            <g fill="#E6F1F1" stroke="#1B2A41">
+              <rect x="19" y="56" width="32" height="24" rx="3"/>
+              <rect x="269" y="56" width="32" height="24" rx="3"/>
+              <path d="M35 80V88M26 88H44M285 80V88M276 88H294"/>
+            </g>
+            <g fill="#E6F1F1" stroke="#0B6E75">
+              <circle cx="94" cy="70" r="16"/>
+              <circle cx="160" cy="70" r="16"/>
+              <circle cx="226" cy="70" r="16"/>
+            </g>
+            <path d="M87 67H101L98 64M101 73H87L90 76M153 67H167L164 64M167 73H153L156 76M219 67H233L230 64M233 73H219L222 76" stroke="#1B2A41"/>
+          </svg>
+        </div>
+        <div class="subject-copy">
+          <h2 id="network-title">Computer Network 1</h2>
+          <p>Chapters 1–6, from HTTP and TCP to routing and LANs.</p>
+          <ul>
+            <li>200 questions</li>
+            <li>91 flashcards</li>
+            <li>17 essays</li>
+            <li>3 PDFs</li>
+          </ul>
+          <span class="subject-open">Open Computer Network 1</span>
+        </div>
+      </a>
+      <a class="subject-card" href="/subjects/software-engineering-1/" aria-labelledby="engineering-title">
+        <div class="subject-drawing">
+          <svg viewBox="0 0 320 120" aria-hidden="true" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M83 70V57H160V47M126 88H194" stroke="#0B6E75"/>
+            <path d="M154 47L160 38 166 47Z" stroke="#0B6E75" fill="#E6F1F1"/>
+            <g stroke="#1B2A41">
+              <rect x="117" y="6" width="86" height="32" rx="2"/>
+              <rect x="40" y="70" width="86" height="42" rx="2"/>
+              <rect x="194" y="70" width="86" height="42" rx="2"/>
+              <path d="M117 19H203M40 84H126M40 98H126M194 84H280M194 98H280"/>
+            </g>
+            <path d="M127 28H151M50 91H73M50 105H83M204 91H227M204 105H237" stroke="#0B6E75"/>
+          </svg>
+        </div>
+        <div class="subject-copy">
+          <h2 id="engineering-title">Software Engineering 1</h2>
+          <p>The full course book in English.</p>
+          <ul>
+            <li>1 PDF</li>
+          </ul>
+          <span class="subject-open">Open Software Engineering 1</span>
+        </div>
+      </a>
+    </div>
   </main>
   <footer class="shell">Study Hub · VGU CSE</footer>
 </body>
