@@ -1305,7 +1305,7 @@
       "section": "L04-S07",
       "prompt": "Why is a hypergeometric model appropriate for counting marked objects sampled without replacement?",
       "options": [
-        "Each draw changes the remaining marked fraction available for future draws.",
+        "Sampling without replacement can change the marked fraction on later draws.",
         "The marked fraction resets to its original value after each draw.",
         "The number of draws is random and ends upon the first marked object.",
         "Every draw represents an independent event with a constant success probability."
@@ -1419,7 +1419,7 @@
       "options": [
         "The remaining lifetime law is unchanged given survival to a fixed age.",
         "The expected remaining lifetime decreases by one hour for each additional hour survived.",
-        "The conditional chance of surviving longer must decline each hour already survived.",
+        "The chance of surviving another hour is the same for all exponential rates.",
         "The mean remaining lifetime equals the elapsed lifetime at every age."
       ],
       "correct": 0,
@@ -1517,7 +1517,7 @@
       "options": [
         "It is the precise population value before any sampling takes place.",
         "It is the probability assigned to every possible population parameter.",
-        "It is a probability assigned to each possible population parameter.",
+        "It is the smallest sample size that makes an inference valid.",
         "It is a function of the sample and can vary from sample to sample."
       ],
       "correct": 3,
@@ -1713,7 +1713,7 @@
       "options": [
         "It is the probability that the null hypothesis is true given the observed value of the statistic.",
         "It is the null probability of a result at least as extreme in the chosen tail or tails.",
-        "It is the probability that the alternative is false after the test has rejected the null hypothesis.",
+        "It is the long-run probability of rejecting a true null at the fixed significance level.",
         "It is the probability that a second independent sample exactly reproduces the statistic of the current sample."
       ],
       "correct": 1,
@@ -1782,7 +1782,7 @@
       "prompt": "Which method tests an advertised failure fraction and why when the data are independent pass/fail observations with large null counts?",
       "options": [
         "A one-mean t test compares the numeric measurements of failed components only.",
-        "A one-mean t test uses numeric measurements from failed components only.",
+        "A chi-square variance test compares component lifetime variance to a target.",
         "A one-proportion z test compares a binary fraction to its null with adequate counts.",
         "A pooled t test compares the failures and successes as independent groups."
       ],
@@ -1924,7 +1924,7 @@
         "Squaring prevents positive and negative residuals from canceling in the criterion.",
         "Squaring makes every nonzero residual contribute the same amount to the sum.",
         "Squaring ensures every fitted response exactly equals its observed response.",
-        "Squaring eliminates the influence of unusually large deviations on the fitted line."
+        "Squaring lets us minimize the criterion without using any predictor values."
       ],
       "correct": 0,
       "why": "Bình phương làm các phần dư trái dấu không triệt tiêu nhau.",
