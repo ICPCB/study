@@ -1666,7 +1666,19 @@
     },
     {
       "t": "p",
-      "x": "To bracket a P-value, find the two critical values in row $\\nu$ just below and above the observed statistic. Its one-tail probability lies between the two column areas. For a two-sided test use $|t_0|$ and double both areas."
+      "x": "To bracket a P-value with a positive upper-tail $t$ table, first bracket $q=P(T_\\nu\\ge |t_0|)$ using row $\\nu$."
+    },
+    {
+      "t": "bullets",
+      "items": [
+        "Upper-tailed: $P=q$ when $t_0\\ge0$; $P=1-q$ when $t_0<0$.",
+        "Lower-tailed: $P=q$ when $t_0\\le0$; $P=1-q$ when $t_0>0$.",
+        "Two-sided: $P=2q$; double both bracket endpoints."
+      ]
+    },
+    {
+      "t": "p",
+      "x": "When bracketing $1-q$, complement both endpoints in reverse order."
     },
     {
       "t": "example",
@@ -1729,7 +1741,7 @@
     },
     {
       "t": "p",
-      "x": "When $H_0$ holds, $s^2$ should be close to $\\sigma_0^2$, so $\\chi_0^2$ is centred at $n-1$. Unusually large values suggest more variation; unusually small values suggest less. The population must be normal."
+      "x": "When $H_0$ holds, $s^2$ should be close to $\\sigma_0^2$, so $\\chi_0^2$ is centred at $n-1$. Unusually large values suggest more variation; unusually small values suggest less. The observations must be independent draws from a normal population."
     },
     {
       "t": "table",
@@ -4889,7 +4901,7 @@
         {
           "title": "3. Evaluate.",
           "reason": "$\\binom{20}{2}=\\frac{20\\cdot19}{2}=190$. Enter the full expression before rounding.",
-          "working": "$P(X=2)=190(0.0064)(0.22294)$\n $\\phantom{P(X=2)}\\approx0.2711$",
+          "working": "$P(X=2)\\approx190(0.0064)(0.22294)$\n $\\phantom{P(X=2)}\\approx0.2711$",
           "t": "step"
         },
         {
@@ -6061,7 +6073,7 @@
         {
           "title": "(a) Use the CDF.",
           "reason": "Equality at 300 changes nothing for a continuous variable.",
-          "working": "$P(X<300)=1-e^{-300/500}=0.4512$",
+          "working": "$P(X<300)=1-e^{-300/500}\\approx0.4512$",
           "t": "step"
         },
         {
@@ -6335,7 +6347,7 @@
     },
     {
       "t": "p",
-      "x": "The symbol $\\iff$ means “if and only if”. Every cell must pass the product test to show independence. A single cell that fails is enough to rule it out."
+      "x": "The symbol $\\iff$ means “if and only if”. For a joint pmf, every cell must pass the product test to show independence, and a single cell that fails is enough to rule it out. For a joint pdf, compare the formulas over the whole region."
     },
     {
       "t": "example",

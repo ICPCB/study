@@ -96,10 +96,11 @@ svg text { font: 15px var(--sans); text-anchor: middle; fill: var(--ink); }
 }
 
 select {
-  appearance: none;
+  appearance: auto;
+  -webkit-appearance: menulist;
   height: 44px;
   padding-right: 34px;
-  background: var(--page) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='m1 1 5 5 5-5' fill='none' stroke='%230b6e75' stroke-width='2'/%3E%3C/svg%3E") no-repeat right 12px center;
+  background-color: var(--page);
 }
 .check { padding: 0 8px; }
 .check:focus-within { outline: 3px solid var(--teal); outline-offset: 3px; }
@@ -208,8 +209,10 @@ body:has(.stats-overview) .header-bar { padding-inline: 0; }
 .name-list li, .lookalike-grid article, .calculator-card { border: 1px solid var(--rule); border-radius: 6px; padding: 16px; min-width: 0; }
 .symbol-table, .phrase-table { width: 100%; margin-block: 16px 28px; }
 .symbol-table td:first-child { font-size: 1.35rem; background: var(--tint); }
+.symbol-group { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; }
+.symbol-item { display: inline-block; }
 .lookalike-grid, .calculator-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
-.lookalike-pair { font-size: 1.5rem; display: flex; justify-content: space-around; align-items: center; }
+.lookalike-pair { font-size: 1.3rem; display: flex; flex-wrap: wrap; gap: 4px 10px; justify-content: space-around; align-items: center; }
 .calculator-card { scroll-margin-top: 16px; overflow-wrap: anywhere; }
 .calculator-card h3 { margin-top: 0; }
 .calculator-card ol { padding-left: 22px; }
@@ -220,10 +223,11 @@ body:has(.stats-overview) .header-bar { padding-inline: 0; }
   .name-list, .lookalike-grid, .calculator-grid { grid-template-columns: minmax(0, 1fr); }
   .symbol-table thead { display: none; }
   .symbol-table tbody { display: grid; gap: 10px; }
-  .symbol-table tr { display: grid; grid-template-columns: minmax(90px, 30%) minmax(0, 1fr); border: 1px solid var(--rule); border-radius: 5px; overflow: hidden; }
+  .symbol-table tr { display: grid; grid-template-columns: minmax(0, 1fr); border: 1px solid var(--rule); border-radius: 5px; }
   .symbol-table td { min-width: 0; border: 0; overflow-wrap: anywhere; }
-  .symbol-table td:first-child { grid-row: span 3; display: grid; place-items: center; }
-  .symbol-table td:not(:first-child) { grid-column: 2; padding-block: 3px; }
+  .symbol-table td:first-child { padding-block: 10px; text-align: center; }
+  .symbol-table .symbol-group { justify-content: center; }
+  .symbol-table td:not(:first-child) { padding-block: 3px; }
   .full-lesson figure { overflow-x: auto; }
   .full-lesson figure img { width: 540px; max-width: none; }
   .full-lesson figure img[src$="/L02-S04-1.svg"] { width: 921px; }

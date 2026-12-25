@@ -19,7 +19,7 @@
 3|P(A\mid B)|probability of A given B|conditional probability|xác suất có điều kiện
 3|n!|n factorial|factorial|giai thừa
 3|\binom nr,\ C_r^n|n choose r|combination|tổ hợp
-3|nPr|n permute r|permutation|chỉnh hợp
+3|P_r^n,nPr|n permute r|arrangements (permutations) of r objects from n; equivalent notation|chỉnh hợp chập $r$ của $n$, hai cách ký hiệu tương đương
 3|r|are|number selected or required successes|số phần tử chọn hoặc số lần thành công cần có
 4|X,Y|capital x, capital y|random variables|biến ngẫu nhiên
 4|x,y|lowercase x, lowercase y|values of random variables|giá trị của biến ngẫu nhiên
@@ -35,7 +35,7 @@
 4|a,b|ay, bee|lower and upper support endpoints in a uniform model|cận dưới và trên của miền giá trị
 4|T|capital tee|waiting time or sum, depending on the topic|thời gian chờ hoặc tổng tùy bài
 4|N,K|capital en, capital kay|population size and number of successes|kích thước tổng thể và số thành công
-4|\lambda|lambda|rate parameter|tham số tốc độ
+4|\lambda|lambda|event rate in the Poisson-process and exponential models; mean count in Poisson(lambda)|tốc độ sự kiện trong mô hình quá trình Poisson và phân phối mũ; số đếm kỳ vọng trong $\operatorname{Poisson}(\lambda)$
 4|t|tee|elapsed time or integration variable, depending on the topic|thời gian hoặc biến lấy tích phân tùy bài
 4|e|ee|base of the natural exponential|cơ số tự nhiên
 4|\le,\ge,\lt,\gt|at most, at least, less than, greater than|inequality signs|dấu bất đẳng thức
@@ -50,7 +50,7 @@
 5|\sim,\approx|is distributed as, approximately equal to|distribution and approximation signs|dấu phân phối và xấp xỉ
 5|c|see|normalizing constant|hằng số chuẩn hóa
 6|f_{XY},f_X,f_Y|f sub x y, f sub x, f sub y|joint and marginal mass or density|hàm khối xác suất hoặc mật độ đồng thời và biên
-6|f_{Y\mid x}(y)|f sub y given x of y|conditional density|mật độ có điều kiện
+6|f_{Y\mid x}(y)|f sub y given x of y|conditional probability mass function or density of Y given X=x|hàm khối xác suất hoặc mật độ có điều kiện của $Y$ khi $X=x$
 6|\iint_A|double integral over A|integral over a region|tích phân kép trên miền
 6|\operatorname{Cov}(X,Y)|covariance of X and Y|covariance|hiệp phương sai
 6|\rho_{XY}|rho sub x y|population correlation|hệ số tương quan tổng thể
@@ -119,11 +119,10 @@
 3|\Omega|capital omega|sample space|không gian mẫu
 3|A^c,\overline A|A complement|complement notation|ký hiệu biến cố đối
 3|\setminus,\subseteq|set minus, subset of|set difference and inclusion|hiệu và quan hệ bao hàm của tập hợp
-3|P_r^n|n permute r|arrangements of r objects from n|chỉnh hợp chập r của n
 4|\operatorname{Bin}(n,p)|binomial n p|binomial distribution|phân phối nhị thức
 4|\operatorname{NegBin}(r,p)|negative binomial r p|negative binomial distribution|phân phối nhị thức âm
-4|\operatorname{Poisson}(\lambda)|Poisson lambda|Poisson distribution|phân phối Poisson
-4|x^-|x minus|value immediately to the left of x|giá trị ngay bên trái x
+4|\operatorname{Poi}(\lambda),\operatorname{Pois}(\lambda),\operatorname{Poisson}(\lambda)|Poisson lambda; Poi and Pois are abbreviations|equivalent notation for the Poisson distribution|các cách ký hiệu tương đương của phân phối Poisson
+4|F(x^-)|F of x from the left|left-hand limit of the cumulative distribution function at x|giới hạn bên trái của hàm phân phối tích lũy tại $x$
 4|q|cue|failure probability in Bernoulli trials|xác suất thất bại trong phép thử Bernoulli
 5|U(a,b)|uniform a to b|continuous uniform distribution|phân phối đều liên tục
 5|Q(z)|cue of z|right-tail standard normal probability when defined that way|xác suất đuôi phải của phân phối chuẩn tắc khi được quy ước như vậy
@@ -151,7 +150,7 @@
 11|\bar y|y bar|observed sample mean of response|trung bình mẫu quan sát của đáp ứng
 11|s_y|s sub y|sample standard deviation of response|độ lệch chuẩn mẫu của đáp ứng
 11|\mathrm{PI}|P I|prediction interval|khoảng dự báo
-12|Y_{ij},y_{ij}|y sub i j|random and observed response in group i for replicate j|đáp ứng ngẫu nhiên và quan sát thứ j trong nhóm i
+12|Y_{ij},y_{ij}|capital Y sub i j, lowercase y sub i j|random and observed response in group i for replicate j|đáp ứng ngẫu nhiên và quan sát thứ $j$ trong nhóm $i$
 12|\tau_i|tau sub i|treatment effect|hiệu ứng nghiệm thức
 12|T_i,T|T sub i, capital T|group total and overall total|tổng nhóm và tổng chung
 12|\mathrm{SST},\mathrm{SSE}|S S T, S S E|total and within-group sums of squares|tổng bình phương toàn phần và trong nhóm
@@ -166,7 +165,7 @@
 4|t_1,t_2|t one, t two|elapsed and additional waiting times or counts|thời gian hoặc số lượt đã chờ và chờ thêm
 4|C|capital cee|cost in a linear transformation|chi phí trong phép biến đổi tuyến tính
 4|h(X)|h of capital X|function of a random variable|hàm của biến ngẫu nhiên
-5|f'(x)|f prime of x|derivative of a function|đạo hàm của hàm số
+5|F'(x)|capital F prime of x|derivative of the cumulative distribution function, equal to the density where the derivative exists|đạo hàm của hàm phân phối tích lũy, bằng mật độ tại nơi đạo hàm tồn tại
 5|\pi|pie|circle constant|hằng số pi
 5|z_1,z_2|z one, z two|standardized lower and upper boundaries|cận dưới và cận trên đã chuẩn hóa
 6|\sigma_{XY}|sigma sub x y|covariance|hiệp phương sai
@@ -187,3 +186,22 @@
 12|\mu_i|mu sub i|mean of treatment group i|trung bình tổng thể của nghiệm thức thứ i
 12|C|capital cee|correction term for the total|hệ số hiệu chỉnh khi tính từ tổng
 12|df_{\mathrm{Tr}},df_E,df_T|treatment, error and total degrees of freedom|ANOVA degrees of freedom|bậc tự do của nghiệm thức, phần sai số và toàn phần
+11|L|capital ell|least-squares objective to minimize, not the likelihood L(theta)|hàm mục tiêu bình phương tối thiểu cần cực tiểu hóa, không phải hàm hợp lý $L(\theta)$
+2|\lfloor x\rfloor|floor of x|greatest integer not exceeding x|số nguyên lớn nhất không vượt quá $x$
+3|\widehat P(A)|P hat of A|observed relative frequency of event A|tần suất tương đối quan sát của biến cố $A$
+4|\mathbb R,\longrightarrow|the real numbers, maps to|real-number set and function mapping arrow|tập số thực và mũi tên biểu diễn ánh xạ
+4|\Delta t|delta t|small increment of exposure time or length|độ tăng nhỏ của thời gian hoặc độ dài quan sát
+5|\ln x|natural logarithm of x|logarithm to base e|logarit tự nhiên của $x$
+6|X\perp Y|X is independent of Y|independence of random variables|hai biến ngẫu nhiên $X$ và $Y$ độc lập
+7|a_i|a sub i|weight of observation i in a linear estimator|trọng số của quan sát thứ $i$ trong hàm ước lượng tuyến tính
+7|\partial/\partial\theta|partial derivative with respect to theta|partial differentiation in a parameter|đạo hàm riêng theo tham số $\theta$
+7|r,T|lowercase are, capital tee|number of observed failures and common censoring time in a censored exponential sample|số lần hỏng quan sát được và thời điểm kiểm duyệt chung trong mẫu phân phối mũ có kiểm duyệt
+7|n_k|n sub k|number of observations with count k in grouped Poisson data|số quan sát có số đếm bằng $k$ trong dữ liệu Poisson được nhóm
+8|U,T|capital you, capital tee|auxiliary chi-square variable and Student t random variable in T=Z/sqrt(U/nu)|biến ngẫu nhiên khi bình phương phụ trợ và biến ngẫu nhiên Student trong $T=Z/\sqrt{U/\nu}$
+8|\tilde n|n tilde|plus-four adjusted sample size n+4|cỡ mẫu đã hiệu chỉnh cộng bốn $n+4$
+8|n_{\rm finite},E_{\rm finite}|n sub finite, E sub finite|finite-population corrected sample size and margin of error|cỡ mẫu và sai số biên đã hiệu chỉnh tổng thể hữu hạn
+8|\gtrsim|greater than or approximately equal to|approximate lower-bound comparison|lớn hơn hoặc xấp xỉ bằng
+10|F_{u,v}|F with u and v degrees of freedom|F distribution with numerator and denominator degrees of freedom|phân phối $F$ với bậc tự do tử số $u$ và mẫu số $v$
+12|m|lowercase em|number of simultaneous comparisons or tests|số phép so sánh hoặc kiểm định đồng thời
+12|y_{i.},y_{..}|y sub i dot, y sub dot dot|group total and grand total, without mean bars|tổng nhóm và tổng chung, không có dấu gạch ngang chỉ trung bình
+12|s_i^2|s sub i squared|sample variance within group i|phương sai mẫu trong nhóm thứ $i$

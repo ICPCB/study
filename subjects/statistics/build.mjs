@@ -37,12 +37,52 @@ function inlineTex(source) {
 function rich(source) {
   source = source.replace(/([A-Za-z]+)\$(\^(?:\{[^{}]+\}|\d))\$/g,
     (_, unit, power) => '$\\text{' + unit + '}' + power + '$');
-  return source.split(/(?<!\\)\$(.*?)(?<!\\)\$/g).map((part, i) => i % 2 ? inlineTex(part) :
-    /[^\u0000-\u007f]/.test(part) ? '<span lang="vi">' + escape(part) + '</span>' : escape(part)
-  ).join('').replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>').replace(/\*([^*]+)\*/g, '<em>$1</em>');
+  const vietnamese = /[ÀÁÂÃÈÉÊÌÍÒÓÔÕÙÚÝàáâãèéêìíòóôõùúýĂăĐđĨĩŨũƠơƯư\u1ea0-\u1ef9]/;
+  let help = false;
+  const prose = (part) => {
+    const marker = 'Vietnamese help: ';
+    const at = part.indexOf(marker);
+    if (at !== -1) {
+      const before = prose(part.slice(0, at));
+      help = true;
+      return before + marker + '<span lang="vi">' + escape(part.slice(at + marker.length)) + '</span>';
+    }
+    if (help) return '<span lang="vi">' + escape(part) + '</span>';
+    return part.split(/(\([^()]*\))/g).map((phrase, i) =>
+      i % 2 && vietnamese.test(phrase) ? '<span lang="vi">' + escape(phrase) + '</span>' : escape(phrase)).join('');
+  };
+  return source.split(/(?<!\\)\$(.*?)(?<!\\)\$/g).map((part, i) => i % 2 ? inlineTex(part) : prose(part))
+    .join('').replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>').replace(/\*([^*]+)\*/g, '<em>$1</em>');
+}
+
+function splitMath(source, separator) {
+  let braces = 0, environments = 0, start = 0;
+  const parts = [];
+  for (const token of source.matchAll(/\\begin\b|\\end\b|\\[a-zA-Z]+|\\.|[{}&]/g)) {
+    if (token[0] === '{') braces++;
+    else if (token[0] === '}') braces--;
+    else if (token[0] === '\\begin') environments++;
+    else if (token[0] === '\\end') environments--;
+    else if (!braces && !environments && token[0] === separator) {
+      parts.push(source.slice(start, token.index));
+      start = token.index + token[0].length;
+    }
+  }
+  return [...parts, source.slice(start)];
 }
 
 export function splitDisplay(source) {
+  const alignment = source.match(/^\\begin\{(align(?:at)?\*|gather\*)\}(?:\{(\d+)\})?([\s\S]*)\\end\{\1\}$/);
+  if (alignment) {
+    const rows = splitMath(alignment[3], '\\\\').map((row) =>
+      splitMath(row.replace(/^\s*\[[^\]]*\]/, ''), '&'));
+    const columns = Number(alignment[2] || 1);
+    return Array.from({ length: columns }, (_, column) => rows.flatMap((cells) => {
+      const value = (columns > 1 ? cells.slice(column * 2, column * 2 + 2) : cells).join('').trim()
+        .replace(/^\\hspace\{[^}]*\}\s*/, '');
+      return value ? splitDisplay(value) : [];
+    })).flat();
+  }
   let braces = 0;
   let environments = 0;
   let delimiters = 0;
@@ -68,14 +108,14 @@ export function splitDisplay(source) {
 
   const lines = [];
   // Keep support restrictions, accompanying phrases and alternatives with their formula.
-  const qualifier = /^(?:\\text\{(?!Consequences:)|\\longleftarrow|\(\\tau_|\\sum_i [xp]_i=|\\nu=|f_X\(x\)>0|x\\ge0|x=0,|-\s*\\infty<x|\\max\(0,)/;
+  const qualifier = /^(?:\\text\{(?:if\b|for\b|under\b|when\b|where\b|or\}|and\})|\\longleftarrow|\(\\tau_|\\sum_i [xp]_i=|f_X\(x\)>0|x\\ge0|x=0,|-\s*\\infty<x|\\max\(0,)/;
   for (const [index, { text }] of pieces.entries()) {
     const previous = pieces[index - 1];
     const joins = previous && (qualifier.test(text) || /\\text\{or\}$|\\longleftarrow$|\\text\{Consequences:\}$/.test(previous.text));
     if (joins) lines[lines.length - 1] += previous.space + ' ' + text;
     else lines.push(text);
   }
-  return lines;
+  return lines.filter(Boolean);
 }
 
 function equation(source) {
@@ -367,7 +407,7 @@ export async function buildStatistics(target) {
     await writeFile(join(target, dir, 'index.html'), html);
   };
   await writePage('', page('Statistics', overview({base, titles, sections, decks, lectureURL, recallURL, label, svg}), 'stats-overview'));
-  await writePage('names', page('Names and symbols', namesPage({titles, options, formulas, symbols, phrases, escape, equation, tex}), 'reference-shell'));
+  await writePage('names', page('Names and symbols', namesPage({titles, options, formulas, symbols, phrases, escape, equation, tex, rich}), 'reference-shell'));
   await writePage('calculator', page('Calculator', calculatorPage({tasks, lectureURL, rich, escape}), 'reference-shell'));
   for (const [i, title] of titles.entries()) {
     const lecture = i + 2;

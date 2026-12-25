@@ -119,9 +119,17 @@ test('mobile equation splits preserve nested TeX and conditions', () => {
   const nested = '\\frac{a\\quad b}{c}\\quad \\left(x\\qquad y\\right)\\qquad z';
   assert.deepEqual(splitDisplay(nested), ['\\frac{a\\quad b}{c}', '\\left(x\\qquad y\\right)', 'z']);
   const aligned = '\\begin{align*} a&=b\\quad c\\end{align*}';
-  assert.deepEqual(splitDisplay(aligned), [aligned]);
+  assert.deepEqual(splitDisplay(aligned), ['a=b', 'c']);
+  const gathered = '\\begin{gather*}\\bar x=3.5,\\qquad \\bar y=4.5\\\\ S_{xx}=17.5,\\qquad S_{xy}=16.5\\end{gather*}';
+  assert.deepEqual(splitDisplay(gathered), ['\\bar x=3.5,', '\\bar y=4.5', 'S_{xx}=17.5,', 'S_{xy}=16.5']);
   const withCondition = 'F(x)=1-e^{-x},\\quad x\\ge0';
   assert.deepEqual(splitDisplay(withCondition + '\\qquad E(X)=1'), [withCondition, 'E(X)=1']);
+  const pooled = 's_p^2=\\frac{a+b}{n_1+n_2-2},\\qquad\\, \\nu=n_1+n_2-2';
+  assert.deepEqual(splitDisplay(pooled), ['s_p^2=\\frac{a+b}{n_1+n_2-2},', '\\, \\nu=n_1+n_2-2']);
+  assert.deepEqual(splitDisplay('T=\\frac d{SE},\\qquad\\text{CI}=d\\pm cSE'),
+    ['T=\\frac d{SE},', '\\text{CI}=d\\pm cSE']);
+  const columns = '\\begin{alignat*}{2} SE &= \\sqrt{a+b} &\\hspace{1em} \\nu &= 10\\\\ &\\approx 1.1547 \\end{alignat*}';
+  assert.deepEqual(splitDisplay(columns), ['SE = \\sqrt{a+b}', '\\approx 1.1547', '\\nu = 10']);
 });
 
 test('box plots retain observed endpoints and the point exactly on a fence', () => {
@@ -135,6 +143,34 @@ test('generated Statistics HTML and recall data pass content checks', async (t) 
   const dir = await mkdtemp(join(tmpdir(), 'study-statistics-test-'));
   t.after(() => rm(dir, { recursive: true, force: true }));
   await buildStatistics(dir);
+  await t.test('English prose retains its language while Vietnamese glosses are marked', async () => {
+    const html = await readFile(join(dir, 'lecture-09/index.html'), 'utf8');
+    assert.match(html, /at any significance level greater than the P-value/);
+    assert.match(html, /is true\. Vietnamese help: <span lang="vi">Giả sử <\/span>/);
+    assert.match(html, /<span lang="vi">\(kiểm định giả thuyết\)<\/span> asks how unusual/);
+    assert.doesNotMatch(html, /<span lang="vi">[^<]*(?:at any significance|is true\.|Vietnamese help:)/);
+    assert.doesNotMatch(html, /<span lang="vi">[^<]*avoid “accept/);
+  });
+  await t.test('reviewed sampling conditions and signed-tail instructions reach the lessons', async () => {
+    const nine = await readFile(join(dir, 'lecture-09/index.html'), 'utf8');
+    assert.match(nine, /With the alternative and/);
+    assert.match(nine, /independent draws from a normal population/);
+    assert.match(nine, /requires independent observations from a normal population/);
+    assert.match(nine, /<li>Upper-tailed:/);
+    assert.match(nine, /<li>Lower-tailed:/);
+    assert.match(nine, /<li>Two-sided:/);
+    assert.match(nine, /complement both endpoints in reverse order/);
+    const six = await readFile(join(dir, 'lecture-06/index.html'), 'utf8');
+    assert.match(six, /For a joint pmf, one cell that fails/);
+    assert.match(six, /For a joint pdf, compare the formulas over the whole region/);
+    const twelve = await readFile(join(dir, 'lecture-12/index.html'), 'utf8');
+    assert.match(twelve, /in an unbalanced design they may differ/);
+    const names = await readFile(join(dir, 'names/index.html'), 'utf8');
+    assert.match(names, /left-hand limit of the cumulative distribution/);
+    assert.match(names, /least-squares objective to minimize/);
+    assert.match(names, /capital Y sub i j, lowercase y sub i j/);
+    assert.doesNotMatch(names, /lang="vi">[^<]*(?:L\(theta\)|sqrt\(U\/nu\))/);
+  });
   const paths = (await readdir(dir, { recursive: true })).filter((path) => /(?:\.html|\.svg|recall\.json)$/.test(path));
   assert.equal(paths.filter((path) => !path.endsWith('.svg')).length, 16);
   const scan = (html, path) => {

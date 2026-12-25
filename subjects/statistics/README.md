@@ -21,6 +21,18 @@
 
 The lessons, problems and PDF are study materials based on the course topics.
 
+## Reviewed site corrections
+
+Keep these corrections when importing course exports; they were made on the site and are not present in the private export source.
+
+- **L09-S02, short concept:** with the alternative and $\sigma$ held fixed, a larger $n$ lets both error rates be smaller; increasing sample size is not the only way to improve the tradeoff.
+- **L09-S05, full lesson:** bracket $q=P(T_\nu\ge|t_0|)$ first, then use the signed upper-/lower-tail rule or $2q$ for two sides. For $1-q$, complement the endpoints in reverse order.
+- **L09-S06, short concept and full lesson:** the chi-square variance test requires independent observations from a normal population.
+- **L12-S03, short concept:** balance guarantees equality of unweighted and observation-weighted population means; without balance the means may differ, but need not.
+- **L06-S04, short panel and full lesson:** a single failed pmf cell rules out independence; for a pdf compare formulas over the whole region, not at an isolated point. The displayed product formulas are unchanged.
+
+The names reference also distinguishes Poisson rates from count means, the CDF left-hand limit and derivative, conditional mass from density, and least-squares loss from likelihood. It includes the additional notation used in Lectures 2–12, equivalent Poisson/permutation names, and explicit capital/lowercase response readings. Rounded binomial and exponential results use approximation signs.
+
 ## Regenerate and verify
 
 The site build generates the overview, lecture pages, Recall, Names and Calculator with KaTeX. From the repository root, run:

@@ -45,7 +45,23 @@ export function overview({base, titles, sections, decks, lectureURL, recallURL, 
     card(base + 'pdf/Statistics_Revision_Guide.pdf', 'Statistics Revision Guide', '26-page PDF') + '</div>';
 }
 
-export function namesPage({titles, options, formulas, symbols, phrases, escape, equation, tex}) {
+export function namesPage({titles, options, formulas, symbols, phrases, escape, equation, tex, rich}) {
+  const symbolGroup = (source) => {
+    let depth = 0, start = 0;
+    const symbols = [];
+    // Break between symbols, never inside TeX arguments or function parameters.
+    for (const token of source.matchAll(/\\[a-zA-Z]+|\\.|[{}()[\],]/g)) {
+      if (['{', '(', '[', '\\{'].includes(token[0])) depth++;
+      else if (['}', ')', ']', '\\}'].includes(token[0])) depth--;
+      else if (token[0] === ',' && !depth) {
+        symbols.push(source.slice(start, token.index).trim());
+        start = token.index + 1;
+      }
+    }
+    symbols.push(source.slice(start).trim());
+    return '<div class="symbol-group">' + symbols.map((symbol, i) =>
+      '<span class="symbol-item">' + tex(symbol + (i < symbols.length - 1 ? ',' : '')) + '</span>').join('') + '</div>';
+  };
   const row = (content) => '<li data-name-entry>' + content + '</li>';
   const list = (title, entries, id = '') => entries.length ? '<h3' + (id ? ' id="' + id + '"' : '') + '>' + title + '</h3><ul class="name-list">' +
     entries.join('') + '</ul>' : '';
@@ -57,19 +73,25 @@ export function namesPage({titles, options, formulas, symbols, phrases, escape, 
         '</strong><div lang="vi">' + escape(item.vi) + '</div>' + equation(item.tex) +
         '<p lang="vi">' + escape(item.use) + '</p>')), lecture === 2 ? 'formulas' : '') +
       '<h3' + (lecture === 2 ? ' id="symbols"' : '') + '>Symbols</h3><table class="symbol-table"><thead><tr><th>Symbol</th><th>How to say it</th><th>English</th><th lang="vi">Tiếng Việt</th></tr></thead><tbody>' +
-      own(symbols).map((item) => '<tr data-name-entry><td>' + tex(item.tex) + '</td><td>' +
-        escape(item.say) + '</td><td>' + escape(item.en) + '</td><td lang="vi">' + escape(item.vi) + '</td></tr>').join('') + '</tbody></table>' +
+      own(symbols).map((item) => '<tr data-name-entry><td>' + symbolGroup(item.tex) + '</td><td>' +
+        escape(item.say) + '</td><td>' + escape(item.en) + '</td><td lang="vi">' + rich(item.vi) + '</td></tr>').join('') + '</tbody></table>' +
       '<h3' + (lecture === 2 ? ' id="phrases"' : '') + '>Exam phrases</h3><table class="phrase-table"><thead><tr><th>English</th><th lang="vi">Tiếng Việt</th></tr></thead><tbody>' +
       own(phrases).map((item) => '<tr data-name-entry><td>' + escape(item.en) +
         '</td><td lang="vi">' + escape(item.vi) + '</td></tr>').join('') + '</tbody></table></section>';
   });
   const lookalikes = [
-    ['\\sigma', 's', 'Độ lệch chuẩn tổng thể; độ lệch chuẩn mẫu.'],
-    ['\\sigma^2', 's^2', 'Phương sai tổng thể; phương sai mẫu.'],
-    ['\\mu', '\\bar x', 'Trung bình tổng thể; trung bình mẫu.'],
-    ['p', '\\hat p', 'Tỷ lệ tổng thể; tỷ lệ mẫu.'],
-    ['\\alpha', '1-\\alpha', 'Mức ý nghĩa; mức tin cậy.'],
-    ['\\hat y_0', 'y_0', 'Giá trị dự báo; quan sát thực tế mới.'],
+    [['\\sigma', 's', 'S'], 'Trong ước lượng, đề cho độ lệch chuẩn tổng thể thì dùng $\\sigma$; tính từ mẫu đã quan sát thì dùng $s$, còn $S$ là độ lệch chuẩn mẫu dạng ngẫu nhiên (trong xác suất, $S$ lại là không gian mẫu). Ví dụ, biết $\\sigma=3$ thì kiểm định trung bình dùng $z$; chỉ biết $s=3$ thì phải ước lượng sai số chuẩn và dùng $t$ khi đủ điều kiện.'],
+    [['\\sigma^2', 's^2'], 'Đề hỏi phương sai tổng thể là hỏi $\\sigma^2$; $s^2$ là số tính từ mẫu để ước lượng nó. Nếu đề cho độ lệch chuẩn mẫu $s=3$, phải bình phương thành $s^2=9$ trước khi thế vào kiểm định phương sai.'],
+    [['\\mu', '\\bar x', '\\bar X'], 'Giả thuyết và khoảng tin cậy nhắm tới trung bình tổng thể $\\mu$; $\\bar x$ là trung bình của mẫu đã có, còn $\\bar X$ thay đổi ngẫu nhiên giữa các mẫu. Chẳng hạn đề cho $\\bar x=52.3$ nhưng yêu cầu kiểm định $H_0:\\mu=50$, không phải kiểm định trung bình mẫu.'],
+    [['p', '\\hat p', '\\text{P-value}'], 'Đề hỏi tỷ lệ tổng thể là hỏi $p$; từ 15 lỗi trong 400 sản phẩm ta tính $\\hat p=15/400$, còn P-value đo mức cực đoan của thống kê khi giả sử $H_0$ đúng. P-value không phải xác suất $H_0$ đúng, và kiểm định tỷ lệ dùng $p_0$ chứ không dùng $\\hat p$ trong sai số chuẩn.'],
+    [['z', '\\Phi(z)', 'z_\\alpha'], '$z$ là giá trị đã chuẩn hóa; $\\Phi(z)$ là diện tích bên trái giá trị đó, còn $z_\\alpha$ là mốc để diện tích bên phải bằng $\\alpha$. Đề hỏi xác suất thì tính diện tích; hỏi mốc tới hạn thì tìm phân vị, ví dụ $z_{0.025}\\approx1.96$ nhưng $\\Phi(1.96)\\approx0.975$.'],
+    [['\\theta', '\\hat\\theta', '\\hat\\Theta'], '$\\theta$ là tham số cố định chưa biết mà đề muốn ước lượng; $\\hat\\Theta$ là quy tắc ước lượng ngẫu nhiên, còn $\\hat\\theta$ là kết quả của quy tắc ấy trên mẫu đã quan sát. Chứng minh không chệch thì xét $E(\\hat\\Theta)=\\theta$; tính một giá trị ước lượng thì dùng dữ liệu để tìm $\\hat\\theta$.'],
+    [['\\alpha', '\\beta', '1-\\beta'], '$\\alpha$ là xác suất bác bỏ khi $H_0$ đúng; $\\beta$ là xác suất không bác bỏ tại một giá trị đối cụ thể, còn công suất $1-\\beta$ là xác suất phát hiện thay đổi đó. Đề cho công suất 0.90 nghĩa là $\\beta=0.10$, không phải $\\alpha=0.10$.'],
+    [['\\mathrm{SD}', '\\mathrm{SE}'], 'SD đo độ phân tán của các quan sát, còn SE đo độ biến động của một thống kê giữa các mẫu. Đề cho $s=12$ và $n=64$ rồi hỏi sai số chuẩn của trung bình thì tính $s/\\sqrt n=1.5$, không trả lời 12.'],
+    [['f(x)', 'F(x)'], '$f(x)$ cho khối xác suất ở một giá trị rời rạc hoặc mật độ liên tục; $F(x)$ luôn cộng xác suất đến và gồm cả $x$. Đề hỏi tích lũy thì dùng $F$; với biến liên tục, $f(x)$ là độ cao chứ không phải xác suất tại đúng một điểm.'],
+    [['P(X=x)', 'P(X\\le x)'], 'Đề nói “đúng” một giá trị thì tính $P(X=x)$; nói “không quá” thì cộng mọi giá trị đến $x$ để tính $P(X\\le x)$. Ví dụ, với biến rời rạc nhận 0, 1, 2, xác suất không quá 2 là tổng cả ba khối, không chỉ khối tại 2.'],
+    [['P(X<x)', 'P(X\\le x)'], 'Với biến rời rạc, dấu $\\le$ giữ thêm khối tại $x$: $P(X<x)=F(x)-P(X=x)$; nếu đếm số nguyên thì $P(X<3)=P(X\\le2)$. Với biến liên tục, xác suất tại một điểm bằng 0 nên hai dấu cho cùng xác suất; đọc đúng loại biến trước khi đổi cận.'],
+    [['\\mathrm{CI}', '\\mathrm{PI}'], 'Trong hồi quy, CI cho trung bình đáp ứng chỉ tính bất định của đường khớp; PI cho một quan sát mới còn tính nhiễu riêng của quan sát đó. Đề hỏi một vật mới thì dùng SE chứa $1+h_0$ thay vì $h_0$, nên PI rộng hơn CI tại cùng điểm khi phương sai sai số dương.'],
   ];
   return '<h1>Names and symbols</h1><div id="name-controls" class="actions" hidden>' +
     '<label for="name-search">Search <input type="search" id="name-search"></label>' +
@@ -78,8 +100,9 @@ export function namesPage({titles, options, formulas, symbols, phrases, escape, 
     '<nav class="contents" aria-label="Reference sections">' +
     '<a href="#formulas">Formulas</a><a href="#symbols">Symbols</a><a href="#look-alikes">Look-alikes</a><a href="#phrases">Phrases</a></nav>' +
     '<section id="look-alikes"><h2>Look-alikes</h2><div class="lookalike-grid">' +
-    lookalikes.map(([a, b, note]) => '<article><div class="lookalike-pair">' + tex(a) + '<span> / </span>' + tex(b) +
-      '</div><p lang="vi">' + note + '</p></article>').join('') + '</div></section>' +
+    lookalikes.map(([symbols, note]) => '<article><div class="lookalike-pair">' +
+      symbols.map((symbol) => tex(symbol)).join('<span> / </span>') +
+      '</div><p lang="vi">' + rich(note) + '</p></article>').join('') + '</div></section>' +
     '<p>Formulas, symbols and phrases are grouped by lecture below.</p>' + groups.join('');
 }
 
