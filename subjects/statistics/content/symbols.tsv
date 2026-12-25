@@ -1,0 +1,114 @@
+2|x_i|x sub i|observation i|quan sát thứ i
+2|i|eye|index|chỉ số
+2|n|en|sample size|cỡ mẫu
+2|\bar x|x bar|observed sample mean|trung bình mẫu quan sát
+2|s|lowercase ess|sample standard deviation, observed value|độ lệch chuẩn mẫu quan sát
+2|s^2|ess squared|sample variance, observed value|phương sai mẫu quan sát
+2|Q_1,Q_2,Q_3|Q one, Q two, Q three|quartiles|các tứ phân vị
+2|\IQR|I Q R|interquartile range|khoảng tứ phân vị
+2|\LF,\UF|L F, U F|lower and upper fences|hàng rào dưới và trên
+2|\sum|sum|summation|tổng
+2|\sqrt{x}|square root of x|square root|căn bậc hai
+3|S|capital ess|sample space in probability|không gian mẫu trong xác suất
+3|A,B,E_i|A, B, E sub i|events|biến cố
+3|A'|A complement|complement|biến cố đối
+3|\cup,\cap|union, intersection|union and intersection|hợp và giao
+3|\varnothing|empty set|empty event|biến cố rỗng
+3|\in|is in|set membership|thuộc tập hợp
+3|P(A)|probability of A|event probability|xác suất biến cố
+3|P(A\mid B)|probability of A given B|conditional probability|xác suất có điều kiện
+3|n!|n factorial|factorial|giai thừa
+3|\binom nr,\ C_r^n|n choose r|combination|tổ hợp
+3|nPr|n permute r|permutation|chỉnh hợp
+3|r|are|number selected or required successes|số phần tử chọn hoặc số lần thành công cần có
+4|X,Y|capital x, capital y|random variables|biến ngẫu nhiên
+4|x,y|lowercase x, lowercase y|values of random variables|giá trị của biến ngẫu nhiên
+4|f(x)|f of x|probability mass function or density|hàm khối xác suất hoặc hàm mật độ
+4|F(x)|capital f of x|cumulative distribution function|hàm phân phối tích lũy
+4|E(X)|expected value of X|expectation|kỳ vọng
+4|V(X)|variance of X|variance|phương sai
+4|\mu|mew|population mean|trung bình tổng thể
+4|\sigma|sigma|population standard deviation, unlike observed s or random S|độ lệch chuẩn tổng thể
+4|\sigma^2|sigma squared|population variance, unlike observed sample variance|phương sai tổng thể
+4|p|pee|population success probability, unlike sample proportion or P-value|xác suất thành công của tổng thể
+4|1-p|one minus p|failure probability|xác suất thất bại
+4|a,b|ay, bee|lower and upper support endpoints in a uniform model|cận dưới và trên của miền giá trị
+4|T|capital tee|waiting time or sum, depending on the topic|thời gian chờ hoặc tổng tùy bài
+4|N,K|capital en, capital kay|population size and number of successes|kích thước tổng thể và số thành công
+4|\lambda|lambda|rate parameter|tham số tốc độ
+4|t|tee|elapsed time or integration variable, depending on the topic|thời gian hoặc biến lấy tích phân tùy bài
+4|e|ee|base of the natural exponential|cơ số tự nhiên
+4|\le,\ge,\lt,\gt|at most, at least, less than, greater than|inequality signs|dấu bất đẳng thức
+5|\int_a^b|integral from a to b|definite integral|tích phân xác định
+5|dx,dt|dee x, dee t|differential|vi phân
+5|\infty|infinity|infinite limit|vô cực
+5|N(\mu,\sigma^2)|normal with mean mu and variance sigma squared|normal model|mô hình chuẩn
+5|Z,z|capital zee, lowercase zee|standard normal random variable and standardized value|biến chuẩn tắc và giá trị chuẩn hóa
+5|\Phi(z)|phi of z|standard normal CDF, a probability|hàm phân phối tích lũy chuẩn tắc
+5|\Phi^{-1}(p)|inverse phi of p|standard normal quantile|phân vị chuẩn tắc
+5|x_p|x sub p|quantile at left-tail probability p|phân vị ứng với xác suất đuôi trái p
+5|\sim,\approx|is distributed as, approximately equal to|distribution and approximation signs|dấu phân phối và xấp xỉ
+5|c|see|normalizing constant|hằng số chuẩn hóa
+6|f_{XY},f_X,f_Y|f sub x y, f sub x, f sub y|joint and marginal mass or density|hàm khối xác suất hoặc mật độ đồng thời và biên
+6|f_{Y\mid x}(y)|f sub y given x of y|conditional density|mật độ có điều kiện
+6|\iint_A|double integral over A|integral over a region|tích phân kép trên miền
+6|\operatorname{Cov}(X,Y)|covariance of X and Y|covariance|hiệp phương sai
+6|\rho_{XY}|rho sub x y|population correlation|hệ số tương quan tổng thể
+6|\sigma_X,\sigma_Y|sigma sub x, sigma sub y|marginal standard deviations|độ lệch chuẩn biên
+6|\boldsymbol X,\boldsymbol x|bold x|count vector and its value|vectơ số đếm và giá trị của nó
+6|\prod_i|product over i|product|tích
+6|p_i|p sub i|category probability|xác suất nhóm thứ i
+7|\bar X|capital X bar|random sample mean, unlike observed x bar|biến ngẫu nhiên trung bình mẫu
+7|S,\ S^2|capital ess, capital ess squared|random sample standard deviation and variance, unlike observed s and s squared|độ lệch chuẩn và phương sai mẫu dạng biến ngẫu nhiên
+7|X_i|capital x sub i|random observation|quan sát dạng biến ngẫu nhiên
+7|\theta|theta|fixed parameter|tham số cố định
+7|\hat\theta|theta hat|observed point estimate|giá trị ước lượng điểm
+7|\hat\Theta|capital theta hat|random estimator|biến ngẫu nhiên ước lượng
+7|\hat P,\hat p|capital p hat, lowercase p hat|random sample proportion and its observed value|tỷ lệ mẫu dạng biến ngẫu nhiên và giá trị quan sát
+7|\sigma_{\bar X}|sigma sub X bar|standard deviation of the sampling distribution of the mean|độ lệch chuẩn của phân phối lấy mẫu của trung bình
+7|\mathrm{SD}|S D|standard deviation of a variable|độ lệch chuẩn của một biến
+7|\mathrm{SE},\widehat{\mathrm{SE}}|S E, estimated S E|standard deviation of an estimator and its estimate|sai số chuẩn của ước lượng và giá trị ước tính
+7|\operatorname{Bias}|bias|estimator bias|độ chệch của ước lượng
+7|L(\theta),\ln L(\theta)|L of theta, natural log of L of theta|likelihood and log-likelihood|hàm hợp lý và logarit hàm hợp lý
+7|f(x_i;\theta)|f of x i at theta|observation’s mass or density at parameter theta|xác suất hoặc mật độ của quan sát tại tham số theta
+7|\hat\lambda,\hat\mu,\hat\sigma^2,\hat\sigma|lambda hat, mu hat, sigma squared hat, sigma hat|parameter estimates|giá trị ước lượng tham số
+7|h(\theta)|h of theta|transformation of a parameter|phép biến đổi tham số
+7|d/d\lambda|derivative with respect to lambda|differentiation in the rate parameter|đạo hàm theo tham số tốc độ
+7|t_i|t sub i|failure time of unit i|thời điểm hỏng của thiết bị thứ i
+7|n_1,n_2|n one, n two|two sample sizes|cỡ của hai mẫu
+7|\mu_1,\mu_2|mu one, mu two|two population means|trung bình của hai tổng thể
+7|\sigma_1,\sigma_2|sigma one, sigma two|two population standard deviations|độ lệch chuẩn của hai tổng thể
+8|\alpha,1-\alpha|alpha, one minus alpha|total tail area and confidence level, alpha also denotes significance in tests|tổng diện tích đuôi và mức tin cậy, alpha cũng là mức ý nghĩa trong kiểm định
+8|z_\alpha,z_{\alpha/2}|z sub alpha, z sub alpha over two|upper-tail normal critical values, unlike an observed z or CDF probability|giá trị tới hạn chuẩn đuôi phải
+8|E,E_{\text{new}}|capital E, new E|margin of error and corrected margin, unlike expectation E(X)|sai số biên và sai số biên đã hiệu chỉnh
+8|\pm|plus or minus|both directions from a center|cộng hoặc trừ
+8|\nu|new|degrees of freedom|bậc tự do
+8|t_\nu,t_{\alpha/2,\nu}|t with nu degrees of freedom, t sub alpha over two and nu|Student t distribution and upper-tail critical value|phân phối Student và giá trị tới hạn đuôi phải
+8|\chi^2,\chi^2_{\alpha/2,\nu}|chi squared, chi squared sub alpha over two and nu|chi-square statistic or distribution, and upper-tail critical value|thống kê hoặc phân phối khi bình phương và giá trị tới hạn đuôi phải
+8|m_i,f_i,k|m sub i, f sub i, kay|class midpoint, frequency and number of classes|điểm giữa lớp, tần số và số lớp
+8|\tilde p|p tilde|plus-four adjusted proportion|tỷ lệ đã hiệu chỉnh cộng bốn
+8|\hat N|N hat|estimated population size|ước lượng kích thước tổng thể
+8|n_0,p_0|n naught, p naught|uncorrected sample size and planning proportion, p naught is also a null value in tests|cỡ mẫu chưa hiệu chỉnh và tỷ lệ dùng để lập kế hoạch, p₀ cũng là tỷ lệ giả định trong kiểm định
+8|\mathrm{FPC}|F P C|finite population correction|hiệu chỉnh tổng thể hữu hạn
+9|H_0,H_1|H naught, H one|null and alternative hypotheses|giả thuyết không và giả thuyết đối
+9|\beta(\theta_1)|beta at theta one|type II error probability at a specified alternative|xác suất sai lầm loại hai tại giá trị đối
+9|1-\beta|one minus beta|power, probability of rejecting under the specified alternative|lực kiểm định
+9|P_{\mathrm{right}},\text{P-value}|right-tail p-value, p-value|tail probability under the null, unlike a population or sample proportion|giá trị p
+9|G(w),w|G of w, double u|null CDF and observed test statistic|hàm phân phối tích lũy dưới giả thuyết không và thống kê quan sát
+9|\mu_0,\sigma_0^2|mu naught, sigma squared naught|null mean and null variance|trung bình và phương sai giả định
+9|Z_0,T_0,\chi_0^2|Z naught, T naught, chi squared naught|normal, t and chi-square test statistics|thống kê kiểm định chuẩn, t và khi bình phương
+9|z_\beta|z sub beta|normal critical value for planning power|giá trị tới hạn chuẩn dùng để tính lực kiểm định
+10|s_1^2,s_2^2,s_p^2|s one squared, s two squared, pooled s squared|two sample variances and pooled variance|hai phương sai mẫu và phương sai gộp
+10|a,b|ay, bee|variance contributions in Welch’s degrees of freedom|thành phần phương sai trong bậc tự do Welch
+10|\bar d,s_d,\Delta_0|d bar, s sub d, delta naught|mean and SD of paired differences, and null mean difference|trung bình và độ lệch chuẩn của hiệu từng cặp, và hiệu trung bình giả định
+10|W|capital double u|Wilcoxon rank sum|tổng hạng Wilcoxon
+10|F_0,f_{\alpha,\nu_1,\nu_2}|F naught, F critical value|F statistic and upper-tail critical value|thống kê F và giá trị tới hạn đuôi phải
+11|x_i,y_i,\hat y_i,e_i|x i, y i, y hat i, e i|predictor, observed response, fitted response, residual|biến giải thích, đáp ứng quan sát, đáp ứng dự báo, phần dư
+11|\beta_0,\beta_1,\hat\beta_0,\hat\beta_1,\beta_{1,0}|beta zero, beta one, beta zero hat, beta one hat, beta one naught|intercept, slope, their estimates, and null slope|hệ số chặn, hệ số góc, các ước lượng và hệ số góc giả định
+11|S_{xx},S_{xy},S_{yy}|S x x, S x y, S y y|centered sums of squares and cross products|tổng bình phương và tổng tích đã định tâm
+11|\SSRes,\MSRes|residual S S, residual M S|residual sum of squares and mean square|tổng bình phương và bình phương trung bình phần dư
+11|x_0,\hat y_0,h_0|x naught, y hat naught, h naught|prediction input, fitted response, and leverage term|giá trị biến giải thích, đáp ứng dự báo và hệ số đòn bẩy
+11|R^2,SS_T,r|R squared, total S S, lowercase are|coefficient of determination, total sum of squares, sample correlation|hệ số xác định, tổng bình phương toàn phần, hệ số tương quan mẫu
+12|a,n_i,N|ay, n sub i, capital en|number of treatments, group size and total sample size|số nghiệm thức, cỡ nhóm và tổng cỡ mẫu
+12|\bar y_{i.},\bar y_{..}|y bar i dot, y bar dot dot|group mean and grand mean|trung bình nhóm và trung bình chung
+12|\SSTr,\MSTr,SS_E,MS_E|treatment S S, treatment M S, error S S, error M S|treatment and error sums and mean squares|tổng bình phương và bình phương trung bình của nghiệm thức và sai số

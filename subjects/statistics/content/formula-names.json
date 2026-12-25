@@ -1,0 +1,258 @@
+{
+  "F-L02-S04": [
+    "Hàng rào trên của biểu đồ hộp",
+    "Tìm ngưỡng trên để phát hiện giá trị ngoại lệ."
+  ],
+  "F-L03-S02": [
+    "Biến cố đối của hợp",
+    "Đổi điều kiện không xảy ra biến cố nào thành giao của các biến cố đối."
+  ],
+  "F-L03-S03": [
+    "Tổ hợp chập r của n",
+    "Đếm cách chọn khi thứ tự không quan trọng."
+  ],
+  "F-L03-S04": [
+    "Xác suất biến cố đối",
+    "Tính xác suất qua biến cố đối."
+  ],
+  "F-L03-S05": [
+    "Xác suất có điều kiện",
+    "Tính xác suất khi đã biết một biến cố xảy ra."
+  ],
+  "F-L03-S06": [
+    "Công thức xác suất toàn phần",
+    "Cộng xác suất qua các trường hợp tạo thành một phân hoạch."
+  ],
+  "F-L03-S07": [
+    "Xác suất giao của hai biến cố độc lập",
+    "Nhân hai xác suất khi các biến cố độc lập."
+  ],
+  "F-L03-S08": [
+    "Định lý Bayes",
+    "Cập nhật xác suất của một trường hợp sau khi có thông tin."
+  ],
+  "F-L04-S02": [
+    "Hàm phân phối tích lũy rời rạc",
+    "Cộng các xác suất đến ngưỡng cần xét."
+  ],
+  "F-L04-S03": [
+    "Phương sai từ mômen",
+    "Tính phương sai từ kỳ vọng của biến và bình phương của biến."
+  ],
+  "F-L04-S04": [
+    "Hàm khối xác suất đều rời rạc",
+    "Tính xác suất tại mỗi giá trị nguyên đồng khả năng."
+  ],
+  "F-L04-S05": [
+    "Xác suất có ít nhất một thành công trong phân phối nhị thức",
+    "Lấy một trừ xác suất không có thành công."
+  ],
+  "F-L04-S06": [
+    "Hàm khối xác suất hình học",
+    "Tính xác suất thành công đầu tiên ở lần thử cho trước."
+  ],
+  "F-L04-S06-2": [
+    "Hàm khối xác suất nhị thức âm",
+    "Tính xác suất một lần thử cụ thể cho thành công thứ r."
+  ],
+  "F-L04-S07": [
+    "Hàm khối xác suất siêu bội",
+    "Tính xác suất của số thành công khi lấy mẫu không hoàn lại."
+  ],
+  "F-L04-S08": [
+    "Hàm khối xác suất Poisson",
+    "Tính xác suất một số lần xuất hiện trong khoảng quan sát."
+  ],
+  "F-L05-S02": [
+    "Hàm phân phối tích lũy từ mật độ",
+    "Tích phân mật độ đến ngưỡng cần xét."
+  ],
+  "F-L05-S03": [
+    "Kỳ vọng của biến ngẫu nhiên liên tục",
+    "Tích phân tích của giá trị và mật độ."
+  ],
+  "F-L05-S04": [
+    "Mật độ đều liên tục",
+    "Tính mật độ trên khoảng đều."
+  ],
+  "F-L05-S05": [
+    "Chuẩn hóa biến ngẫu nhiên chuẩn",
+    "Đổi giá trị sang số độ lệch chuẩn cách trung bình."
+  ],
+  "F-L05-S05-2": [
+    "Phân vị của phân phối chuẩn",
+    "Đổi diện tích đuôi trái thành ngưỡng."
+  ],
+  "F-L05-S06": [
+    "Xấp xỉ chuẩn cho phân phối nhị thức",
+    "Dùng phân phối chuẩn khi điều kiện xấp xỉ được đáp ứng."
+  ],
+  "F-L05-S07": [
+    "Hàm sống sót của phân phối mũ",
+    "Tính xác suất thời gian chờ vượt một ngưỡng."
+  ],
+  "F-L05-S07-2": [
+    "Tính không nhớ của phân phối mũ",
+    "Tính xác suất phải chờ thêm khi đã biết thời gian chờ hiện tại."
+  ],
+  "F-L06-S02": [
+    "Xác suất trên miền đồng thời liên tục",
+    "Tích phân mật độ đồng thời trên miền cần xét."
+  ],
+  "F-L06-S03": [
+    "Hàm khối xác suất biên rời rạc",
+    "Cộng theo các giá trị của biến còn lại."
+  ],
+  "F-L06-S04": [
+    "Mật độ có điều kiện",
+    "Chia mật độ đồng thời cho mật độ biên tương ứng."
+  ],
+  "F-L06-S05": [
+    "Hệ số tương quan từ hiệp phương sai",
+    "Chuẩn hóa hiệp phương sai bằng hai độ lệch chuẩn."
+  ],
+  "F-L06-S06": [
+    "Hàm khối xác suất đa thức",
+    "Tính xác suất một bộ số đếm trong nhiều nhóm độc lập qua các lần thử."
+  ],
+  "F-L07-S02": [
+    "Phương sai mẫu không chệch",
+    "Ước lượng phương sai tổng thể từ một mẫu."
+  ],
+  "F-L07-S03": [
+    "Chuẩn hóa trung bình mẫu",
+    "Đổi trung bình mẫu sang thang chuẩn bằng sai số chuẩn."
+  ],
+  "F-L07-S04": [
+    "Độ chệch của ước lượng",
+    "So sánh kỳ vọng của ước lượng với tham số."
+  ],
+  "F-L07-S07": [
+    "Logarit hàm hợp lý của các quan sát độc lập",
+    "Biến tích trong hàm hợp lý thành tổng để tìm cực đại."
+  ],
+  "F-L08-S02": [
+    "Khoảng tin cậy cho trung bình khi biết phương sai",
+    "Dùng giá trị tới hạn chuẩn khi biết độ lệch chuẩn tổng thể."
+  ],
+  "F-L08-S03": [
+    "Khoảng tin cậy cho trung bình khi chưa biết phương sai",
+    "Dùng giá trị tới hạn t và độ lệch chuẩn mẫu."
+  ],
+  "F-L08-S04": [
+    "Thống kê khi bình phương cho phương sai của tổng thể chuẩn",
+    "Lập khoảng tin cậy cho phương sai bằng phân phối khi bình phương."
+  ],
+  "F-L08-S05": [
+    "Khoảng tin cậy mẫu lớn cho tỷ lệ",
+    "Ước lượng tỷ lệ khi đủ số thành công và thất bại."
+  ],
+  "F-L08-S05-2": [
+    "Cỡ mẫu cho ước lượng tỷ lệ",
+    "Chọn cỡ mẫu để đạt sai số biên yêu cầu."
+  ],
+  "F-L08-S07": [
+    "Mức tin cậy suy từ sai số biên",
+    "Đổi sai số biên thành diện tích giữa hai ngưỡng chuẩn."
+  ],
+  "F-L08-S07-2": [
+    "Hệ số hiệu chỉnh tổng thể hữu hạn",
+    "Giảm sai số chuẩn khi lấy mẫu không hoàn lại chiếm phần đáng kể của tổng thể."
+  ],
+  "F-L09-S02": [
+    "Lực kiểm định tại giá trị đối cụ thể",
+    "Tính xác suất bác bỏ giả thuyết không khi giá trị đối đã cho đúng."
+  ],
+  "F-L09-S03": [
+    "Giá trị p đuôi phải",
+    "Lấy diện tích bên phải thống kê quan sát dưới giả thuyết không."
+  ],
+  "F-L09-S04": [
+    "Thống kê kiểm định trung bình khi biết phương sai",
+    "Chuẩn hóa chênh lệch giữa trung bình mẫu và trung bình giả định."
+  ],
+  "F-L09-S04-2": [
+    "Cỡ mẫu cho lực kiểm định trung bình một phía",
+    "Chọn cỡ mẫu theo mức ý nghĩa và lực kiểm định mong muốn."
+  ],
+  "F-L09-S05": [
+    "Thống kê t kiểm định trung bình một mẫu",
+    "Kiểm định trung bình khi dùng độ lệch chuẩn mẫu."
+  ],
+  "F-L09-S06": [
+    "Thống kê kiểm định phương sai tổng thể chuẩn",
+    "So sánh phương sai mẫu với phương sai giả định."
+  ],
+  "F-L09-S07": [
+    "Thống kê z kiểm định một tỷ lệ",
+    "Chuẩn hóa tỷ lệ mẫu bằng sai số chuẩn dưới giả thuyết không."
+  ],
+  "F-L10-S02": [
+    "Sai số chuẩn của hiệu hai trung bình khi biết phương sai",
+    "Tính độ biến thiên của hiệu hai trung bình mẫu độc lập."
+  ],
+  "F-L10-S03": [
+    "Phương sai gộp",
+    "Ước lượng phương sai chung của hai tổng thể."
+  ],
+  "F-L10-S04": [
+    "Bậc tự do Welch",
+    "Tính bậc tự do khi không giả định phương sai bằng nhau."
+  ],
+  "F-L10-S06": [
+    "Thống kê t cho mẫu ghép cặp",
+    "Kiểm định trung bình của các hiệu trong từng cặp."
+  ],
+  "F-L10-S07": [
+    "Kỳ vọng tổng hạng Wilcoxon",
+    "Tìm tâm của tổng hạng dưới giả thuyết không."
+  ],
+  "F-L11-S02": [
+    "Phần dư hồi quy",
+    "Tính chênh lệch giữa đáp ứng quan sát và dự báo."
+  ],
+  "F-L11-S03": [
+    "Hệ số góc bình phương tối thiểu",
+    "Ước lượng mức đổi của đáp ứng theo biến giải thích."
+  ],
+  "F-L11-S03-2": [
+    "Bình phương trung bình phần dư",
+    "Ước lượng phương sai sai số trong hồi quy."
+  ],
+  "F-L11-S04": [
+    "Phương sai lấy mẫu của hệ số góc ước lượng",
+    "Đo độ biến thiên của hệ số góc giữa các mẫu."
+  ],
+  "F-L11-S05": [
+    "Thống kê t kiểm định hệ số góc",
+    "So sánh hệ số góc ước lượng với giá trị giả định."
+  ],
+  "F-L11-S06": [
+    "Khoảng tin cậy cho đáp ứng trung bình",
+    "Ước lượng trung bình tại một giá trị biến giải thích."
+  ],
+  "F-L11-S06-2": [
+    "Khoảng dự báo",
+    "Dự báo một quan sát mới tại một giá trị biến giải thích."
+  ],
+  "F-L11-S07": [
+    "Hệ số xác định từ tổng bình phương phần dư",
+    "Đo tỷ phần biến thiên được mô hình giải thích."
+  ],
+  "F-L11-S08": [
+    "Hệ số tương quan Pearson mẫu",
+    "Đo chiều và độ mạnh của liên hệ tuyến tính."
+  ],
+  "F-L12-S03": [
+    "Giả thuyết không trong ANOVA một yếu tố",
+    "Kiểm định xem các trung bình tổng thể có bằng nhau."
+  ],
+  "F-L12-S04": [
+    "Tổng bình phương giữa các nhóm",
+    "Đo biến thiên của trung bình nhóm quanh trung bình chung."
+  ],
+  "F-L12-S05": [
+    "Thống kê F trong ANOVA một yếu tố",
+    "So sánh bình phương trung bình giữa nhóm và trong nhóm."
+  ]
+}

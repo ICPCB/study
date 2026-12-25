@@ -1,0 +1,1302 @@
+{
+  "L07-S01": [
+    {
+      "t": "p",
+      "x": "So far the model supplied numbers such as $\\mu=10$ and $p=0.08$. In practice you usually do not know those numbers, but you can collect a sample."
+    },
+    {
+      "t": "table",
+      "head": [
+        "",
+        "**Probability (L3–L6)**",
+        "**Statistics (L7–L12)**"
+      ],
+      "rows": [
+        [
+          "Known",
+          "population",
+          "sample"
+        ],
+        [
+          "Find",
+          "probability of a data outcome",
+          "a population quantity"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "x": "The **population** (tổng thể) is the entire group. The **sample** is the part measured. A **parameter** (tham số) is a fixed number describing the population, such as $\\mu$, $\\sigma^2$ or $p$. It is often unknown."
+    }
+  ],
+  "L07-S02": [
+    {
+      "t": "p",
+      "x": "A **statistic** is any function of the sample data alone. An **estimator** $\\hat\\Theta$ is a statistic used to guess a parameter $\\theta$; it is a random variable. A **point estimate** $\\hat\\theta$ is the number obtained from one observed sample."
+    },
+    {
+      "t": "p",
+      "x": "An estimator is a rule, such as add the sample values and divide by $n$. An estimate is the number it gives for one sample. The estimator is random because different samples give different results. A hat marks an estimate. Capital $\\bar X$ is the estimator; lower-case $\\bar x$ is its observed value."
+    },
+    {
+      "t": "math",
+      "x": "\\bar X=\\frac1n\\sum_{i=1}^nX_i\\quad\\text{estimates }\\mu"
+    },
+    {
+      "t": "math",
+      "x": "S^2=\\frac1{n-1}\\sum_{i=1}^n(X_i-\\bar X)^2\\quad\\text{estimates }\\sigma^2"
+    },
+    {
+      "t": "math",
+      "x": "\\hat P=\\frac Xn\\quad\\text{estimates }p"
+    },
+    {
+      "t": "p",
+      "x": "Why divide by $n-1$? We replace the unknown population mean $\\mu$ with the sample mean $\\bar x$. The sample mean fits the observed points at least as closely as $\\mu$ does, so the sum of squared deviations is smaller on average. Dividing by $n-1$ corrects the bias. For a whole population with known mean, divide by $N$."
+    },
+    {
+      "t": "example",
+      "prompt": "Seven cycle times (s) are 21.4, 22.1, 20.8, 21.9, 22.6, 21.2, 20.5. Give point estimates of $\\mu$ and $\\sigma^2$.",
+      "blocks": [
+        {
+          "t": "p",
+          "x": "**Method.** For point estimates of $\\mu$ and $\\sigma^2$, use $\\bar x$ and $s^2$ with denominator $n-1$. **Sense check.** The values are around 21.5 and differ from it by about 1 second at most."
+        },
+        {
+          "title": "1. Find $\\bar x$.",
+          "reason": "Add the seven values and divide by 7.",
+          "working": "$\\bar x=\\dfrac{150.5}7=21.5$ s",
+          "t": "step"
+        },
+        {
+          "title": "2. Find the deviations.",
+          "reason": "Subtract $\\bar x$ from each value. The deviations must sum to 0.",
+          "working": "$-0.1,\\ 0.6,\\ -0.7,\\ 0.4,\\ 1.1,\\ -0.3,\\ -1.0$",
+          "t": "step"
+        },
+        {
+          "title": "3. Square and add.",
+          "reason": "Squaring stops positive and negative deviations from cancelling.",
+          "working": "$0.01+0.36+0.49+0.16$\n $+1.21+0.09+1.00=3.32$",
+          "t": "step"
+        },
+        {
+          "title": "4. Divide by $n-1$.",
+          "reason": "The data are a sample, so divide by 6.",
+          "working": "$s^2=\\dfrac{3.32}{6}\\approx0.553\\text{ s}^2$\n $s\\approx0.744$ s",
+          "t": "step"
+        },
+        {
+          "t": "concl",
+          "x": "The point estimates are $\\bar x=21.5$ s for $\\mu$ and $s^2\\approx0.553$ s$^2$ for $\\sigma^2$."
+        },
+        {
+          "t": "variant",
+          "prompt": "In 120 circuit boards, 9 have a soldering defect. Give the point estimate of the defect proportion $p$.",
+          "answer": "$\\hat p=\\dfrac9{120}=0.075$",
+          "title": "Sample proportion"
+        }
+      ]
+    }
+  ],
+  "L07-S03": [
+    {
+      "t": "head",
+      "x": "Sampling distribution: repeat the sample"
+    },
+    {
+      "t": "p",
+      "x": "Weigh 36 boxes and calculate $\\bar x$. Weigh another 36 and the result usually changes. The distribution of these averages is the **sampling distribution** (phân phối lấy mẫu) of $\\bar X$. Observations are **iid** if they are independent and identically distributed: they do not affect one another and follow the same distribution."
+    },
+    {
+      "t": "math",
+      "x": "E(\\bar X)=\\mu\\qquad\\qquad V(\\bar X)=\\frac{\\sigma^2}n\\qquad\\qquad\\sigma_{\\bar X}=\\frac\\sigma{\\sqrt n}"
+    },
+    {
+      "t": "p",
+      "x": "The mean of the averages stays at $\\mu$. An average varies less than a single observation because high and low values partly cancel. Larger samples make the average less variable."
+    },
+    {
+      "t": "head",
+      "x": "Central Limit Theorem (CLT)"
+    },
+    {
+      "t": "math",
+      "x": "Z=\\frac{\\bar X-\\mu}{\\sigma/\\sqrt n}\\ \\approx\\ N(0,1)\\quad\\text{for large }n"
+    },
+    {
+      "t": "p",
+      "x": "Rule of thumb: $n\\ge30$. If the population is normal, the result is exact for every $n$."
+    },
+    {
+      "t": "p",
+      "x": "The Central Limit Theorem says that the mean of many independent observations from the same population with finite variance is approximately normal, even when the population itself is skewed or has several peaks. Use $n\\ge30$ as a guideline. Severe skew may need more observations. If the population is normal, the mean is normal at any sample size."
+    },
+    {
+      "t": "drawing",
+      "id": "L07-S03-1",
+      "title": "Skewed population and sampling distribution of a mean of 36 observations"
+    },
+    {
+      "t": "example",
+      "prompt": "Box weights are right-skewed with $\\mu=362$ g and $\\sigma=14$ g. A sample of $n=36$ boxes is weighed. Find $P(\\bar X>365)$.",
+      "blocks": [
+        {
+          "t": "eng",
+          "x": "Right-skewed means a long right tail. The population is not normal."
+        },
+        {
+          "t": "p",
+          "x": "**Method.** The question is about $\\bar X$, not a single box. With $n=36\\ge30$, use the CLT and $\\sigma/\\sqrt n$. **Sense check.** 365 is only 3 g above the population mean, but the average of 36 boxes varies less than one box."
+        },
+        {
+          "title": "1. Check $n$.",
+          "reason": "The population is not normal, so we need a large enough sample.",
+          "working": "$n=36\\ge30$, so the CLT applies.",
+          "t": "step"
+        },
+        {
+          "title": "2. Find the SD of $\\bar X$.",
+          "reason": "Divide by $\\sqrt n$, not by $n$.",
+          "working": "$\\sigma_{\\bar X}=\\dfrac{14}{\\sqrt{36}}=\\dfrac{14}6\\approx2.333$ g",
+          "t": "step"
+        },
+        {
+          "title": "3. Standardise.",
+          "reason": "Use $\\sigma_{\\bar X}$, not the individual SD 14.",
+          "working": "$z=\\dfrac{365-362}{2.333}\\approx1.29$",
+          "t": "step"
+        },
+        {
+          "title": "4. Read the right tail.",
+          "reason": "Subtract the table value from 1.",
+          "working": "$P(\\bar X>365)\\approx1-0.9015=0.0985$",
+          "t": "step"
+        },
+        {
+          "t": "concl",
+          "x": "There is about a 9.9% chance that 36 boxes average more than 365 g."
+        },
+        {
+          "t": "variant",
+          "prompt": "The sample size becomes $n=49$. Find $P(\\bar X>365)$.",
+          "answer": "$\\sigma_{\\bar X}=14/\\sqrt{49}=2$ g\n $z=(365-362)/2=1.5$\n $P(\\bar X>365)=1-0.9332=0.0668$. A larger sample mean is less likely to be far from the population mean.",
+          "title": "Larger sample"
+        }
+      ]
+    },
+    {
+      "t": "head",
+      "x": "Apply the same idea to sums, proportions and differences"
+    },
+    {
+      "t": "p",
+      "x": "In each case, standardise with $z=\\dfrac{\\text{value}-\\text{mean}}{\\text{standard deviation}}$. Use the mean and variance for the statistic you are asked about."
+    },
+    {
+      "t": "table",
+      "head": [
+        "**Statistic**",
+        "**Mean**",
+        "**Variance**"
+      ],
+      "rows": [
+        [
+          "Sample mean $\\bar X$",
+          "$\\mu$",
+          "$\\sigma^2/n$"
+        ],
+        [
+          "Sum $T=X_1+\\cdots+X_n$",
+          "$n\\mu$",
+          "$n\\sigma^2$"
+        ],
+        [
+          "Sample proportion $\\hat P=X/n$",
+          "$p$",
+          "$p(1-p)/n$"
+        ],
+        [
+          "Difference $\\bar X_1-\\bar X_2$ (independent samples)",
+          "$\\mu_1-\\mu_2$",
+          "$\\sigma_1^2/n_1+\\sigma_2^2/n_2$"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "x": "For a difference of independent sample means, subtract the means and add the variances. Both samples add uncertainty. The variance for $T$ uses independent observations."
+    },
+    {
+      "t": "optexample",
+      "prompt": "Line 1 has $\\mu_1=52$ s, $\\sigma_1=6$ s; line 2 has $\\mu_2=50$ s, $\\sigma_2=8$ s. Independent samples of $n_1=36$ and $n_2=64$ are timed. Find $P(\\bar X_1-\\bar X_2>4)$.",
+      "blocks": [
+        {
+          "t": "p",
+          "x": "**Method.** For two independent samples and a difference of means, add variances. **Sense check.** The mean difference is 2 seconds, so exceeding 4 seconds should be uncommon."
+        },
+        {
+          "title": "1. Find the mean difference.",
+          "reason": "Subtract the two population means.",
+          "working": "$52-50=2$ s",
+          "t": "step"
+        },
+        {
+          "title": "2. Find the variance of the difference.",
+          "reason": "For independent samples, add the variances of the two sample means.",
+          "working": "$\\dfrac{6^2}{36}+\\dfrac{8^2}{64}=1+1=2$ s$^2$",
+          "t": "step"
+        },
+        {
+          "title": "3. Standardise.",
+          "reason": "The standard deviation is $\\sqrt2\\approx1.414$.",
+          "working": "$z=\\dfrac{4-2}{\\sqrt2}\\approx1.41$",
+          "t": "step"
+        },
+        {
+          "title": "4. Read the right tail.",
+          "reason": "Subtract the area on the left from 1.",
+          "working": "$1-0.9207=0.0793$",
+          "t": "step"
+        },
+        {
+          "t": "concl",
+          "x": "There is about a 7.9% chance that line 1's sample mean exceeds line 2's by more than 4 s."
+        },
+        {
+          "t": "variant",
+          "prompt": "For the same two lines, find $P(\\bar X_1-\\bar X_2<0)$.",
+          "answer": "The difference has mean 2 and variance 2.\n $z=\\dfrac{0-2}{\\sqrt2}\\approx-1.41$\n $\\Phi(-1.41)=1-0.9207=0.0793$.",
+          "title": "Difference of means below zero"
+        }
+      ]
+    },
+    {
+      "t": "head",
+      "x": "Choose a sample size"
+    },
+    {
+      "t": "p",
+      "x": "To keep $\\bar X$ within $E$ of $\\mu$ with 95% probability under the normal model or approximation, require $1.96\\,\\sigma/\\sqrt n\\le E$. Solve for $n$:"
+    },
+    {
+      "t": "math",
+      "x": "n\\ge\\left(\\frac{1.96\\,\\sigma}{E}\\right)^2\\quad\\text{then round \\textbf{up}}"
+    },
+    {
+      "t": "p",
+      "x": "The 1.96 comes from $\\Phi(1.96)=0.975$, which leaves 2.5% in each tail. For example, if $\\sigma=3$ and $E=0.5$, then $n\\ge(11.76)^2=138.3$. Round up to $n=139$."
+    }
+  ],
+  "L07-S04": [
+    {
+      "t": "p",
+      "x": "Judge an estimator by two things: does its average hit the right value, and how much does it vary from sample to sample?"
+    },
+    {
+      "t": "math",
+      "x": "\\operatorname{Bias}(\\hat\\Theta)=E(\\hat\\Theta)-\\theta"
+    },
+    {
+      "t": "math",
+      "x": "\\hat\\Theta\\text{ is \\textbf{unbiased} if }E(\\hat\\Theta)=\\theta"
+    },
+    {
+      "t": "math",
+      "x": "SE(\\hat\\Theta)=\\sqrt{V(\\hat\\Theta)}\\qquad\\qquad SE(\\bar X)=\\frac\\sigma{\\sqrt n}"
+    },
+    {
+      "t": "p",
+      "x": "An **unbiased** estimator (ước lượng không chệch) has the true parameter as its expected value. The **standard error** (SE) is the standard deviation of the estimator. If $\\sigma$ is unknown for the mean, estimate its SE with $s/\\sqrt n$."
+    },
+    {
+      "t": "p",
+      "x": "$\\bar X$ is unbiased for $\\mu$. The sample variance $S^2$ with divisor $n-1$ is unbiased for $\\sigma^2$. With divisor $n$, its expected value is only $\\frac{n-1}n\\sigma^2$, so the bias is $-\\frac{\\sigma^2}n$."
+    },
+    {
+      "t": "example",
+      "prompt": "(a) Show that $\\hat\\Theta=\\frac12(X_1+X_2)$ is unbiased for $\\mu$, and compare its variance with that of $\\bar X$ for $n=8$. (b) For $n=64$ and $s=12$ psi, find the estimated standard error of $\\bar X$.",
+      "blocks": [
+        {
+          "t": "eng",
+          "x": "The value $n=8$ in part (a) is added practice."
+        },
+        {
+          "t": "p",
+          "x": "**Method.** For bias, calculate $E(\\hat\\Theta)$. For estimated SE of the mean, use $s/\\sqrt n$. **Sense check.** Using only 2 of 8 observations should give more variation."
+        },
+        {
+          "title": "Take the expected value.",
+          "reason": "Each $X_i$ has mean $\\mu$. Pull the constant out.",
+          "working": "$E(\\hat\\Theta)=\\frac12(\\mu+\\mu)=\\mu$, so it is unbiased.",
+          "t": "step"
+        },
+        {
+          "title": "Find the variance.",
+          "reason": "Add the independent variances and square the coefficient: $V(aX)=a^2V(X)$.",
+          "working": "$V(\\hat\\Theta)=\\frac14(\\sigma^2+\\sigma^2)=\\dfrac{\\sigma^2}2$",
+          "t": "step"
+        },
+        {
+          "title": "Compare with $\\bar X$.",
+          "reason": "The mean's variance is $\\sigma^2/n$.",
+          "working": "$\\dfrac{\\sigma^2}8<\\dfrac{\\sigma^2}2$",
+          "t": "step"
+        },
+        {
+          "title": "Estimate the SE.",
+          "reason": "Use $s$ because $\\sigma$ is unknown.",
+          "working": "$\\widehat{SE}(\\bar X)=\\dfrac{12}{\\sqrt{64}}=1.5$ psi",
+          "t": "step"
+        },
+        {
+          "t": "concl",
+          "x": "Both estimators are unbiased, but $\\bar X$ has the smaller variance, so it is better."
+        },
+        {
+          "t": "variant",
+          "prompt": "A simple estimator divides by $n$ instead of $n-1$. With $n=10$ and $\\sigma^2=25$, find its bias.",
+          "answer": "Bias $=-\\dfrac{\\sigma^2}n=-\\dfrac{25}{10}=-2.5$. On average, the estimate is too low by 2.5.",
+          "title": "Bias from dividing by $n$"
+        }
+      ]
+    },
+    {
+      "t": "p",
+      "x": "Multiplying the sample size by 4 halves the SE because of the square root. With $n=256$ it is $12/16=0.75$."
+    },
+    {
+      "t": "p",
+      "x": "**Bootstrap SE**: use this when a formula is not available, for example for the median. Draw $n$ values from the original sample with replacement. Compute the new sample median. Repeat many times and take the standard deviation of the resulting medians as the estimated SE."
+    }
+  ],
+  "L07-S07": [
+    {
+      "t": "p",
+      "x": "Suppose 12 of 50 inspected items are defective. A count of 12 is much more likely with $p=0.24$ than with $p=0.9$. **Maximum likelihood** (hợp lý cực đại) chooses the parameter that makes the observed data most likely under the model."
+    },
+    {
+      "t": "math",
+      "x": "L(\\theta)=\\prod_{i=1}^nf(x_i;\\theta)"
+    },
+    {
+      "t": "p",
+      "x": "The MLE $\\hat\\theta$ is the value of $\\theta$ that maximizes $L(\\theta)$, or equivalently $\\ln L(\\theta)$."
+    },
+    {
+      "t": "p",
+      "x": "$L(\\theta)$ is the likelihood. The product sign $\\prod$ multiplies contributions because the observations are independent. Taking $\\ln$ turns the product into a sum without moving the maximum."
+    },
+    {
+      "t": "p",
+      "x": "**Four steps when the likelihood is smooth inside the parameter range:**"
+    },
+    {
+      "t": "list",
+      "items": [
+        "Write $L(\\theta)$ as the product of the $f(x_i;\\theta)$ terms.",
+        "Take $\\ln$ and simplify.",
+        "Differentiate with respect to $\\theta$ and set the derivative to zero.",
+        "Check that your answer gives a maximum. If the parameter sets the allowed range of $x$ (such as $0\\le x\\le\\theta$), check the valid endpoints."
+      ]
+    },
+    {
+      "t": "example",
+      "prompt": "Lifetimes $X_1,\\ldots,X_n$ are exponential with $f(x;\\lambda)=\\lambda e^{-\\lambda x}$. Derive the MLE of $\\lambda$. Then estimate $\\lambda$ from lifetimes 2, 3, 5, 10 hours.",
+      "blocks": [
+        {
+          "t": "eng",
+          "x": "Derive means show how you get the result. The four observations are extra practice."
+        },
+        {
+          "t": "p",
+          "x": "**Method.** For *derive the MLE*, start from the likelihood and show each step. **Sense check.** The exponential mean is $1/\\lambda$, so expect an estimate related to $1/\\bar x$."
+        },
+        {
+          "title": "1. Write $L$.",
+          "reason": "Multiply $n$ factors. The exponents add.",
+          "working": "$L(\\lambda)=\\displaystyle\\prod_{i=1}^n\\lambda e^{-\\lambda x_i}=\\lambda^ne^{-\\lambda\\sum x_i}$",
+          "t": "step"
+        },
+        {
+          "title": "2. Take $\\ln$.",
+          "reason": "Use $\\ln\\lambda^n=n\\ln\\lambda$ and $\\ln e^a=a$.",
+          "working": "$\\ln L(\\lambda)=n\\ln\\lambda-\\lambda\\sum x_i$",
+          "t": "step"
+        },
+        {
+          "title": "3. Differentiate.",
+          "reason": "The derivative of $\\ln\\lambda$ is $\\frac1\\lambda$.",
+          "working": "$\\dfrac{d\\ln L}{d\\lambda}=\\dfrac n\\lambda-\\sum x_i=0$",
+          "t": "step"
+        },
+        {
+          "title": "4. Solve.",
+          "reason": "Rearrange and take the reciprocal of the sample mean.",
+          "working": "$\\hat\\lambda=\\dfrac n{\\sum x_i}=\\dfrac1{\\bar x}$",
+          "t": "step"
+        },
+        {
+          "title": "5. Check the maximum.",
+          "reason": "The negative second derivative confirms the peak.",
+          "working": "$-\\dfrac n{\\lambda^2}<0$",
+          "t": "step"
+        },
+        {
+          "title": "6. Substitute the data.",
+          "reason": "The total is $\\sum x_i=20$ and $n=4$.",
+          "working": "$\\hat\\lambda=\\dfrac4{20}=0.2$ per hour",
+          "t": "step"
+        },
+        {
+          "t": "concl",
+          "x": "The MLE is $\\hat\\lambda=1/\\bar x=0.2$ failures per hour."
+        },
+        {
+          "t": "variant",
+          "prompt": "Use the same four steps for a Bernoulli proportion: 12 of 50 units fail. Derive $\\hat p$ and evaluate it.",
+          "answer": "Let $x$ be the number of defective items among $n$.\n $L(p)=p^x(1-p)^{n-x}$\n $\\ln L(p)=x\\ln p+(n-x)\\ln(1-p)$\n $\\dfrac{d\\ln L}{dp}=\\dfrac xp-\\dfrac{n-x}{1-p}=0$\n $x(1-p)=(n-x)p\\ \\Rightarrow\\ x=np\\ \\Rightarrow\\ \\hat p=\\dfrac xn=\\dfrac{12}{50}=0.24$",
+          "title": "Bernoulli MLE"
+        }
+      ]
+    },
+    {
+      "t": "head",
+      "x": "MLE formulas to know"
+    },
+    {
+      "t": "table",
+      "head": [
+        "**Population**",
+        "**MLE**",
+        "**Note**"
+      ],
+      "rows": [
+        [
+          "Bernoulli$(p)$",
+          "$\\hat p=x/n$",
+          "sample proportion"
+        ],
+        [
+          "Poisson$(\\lambda)$",
+          "$\\hat\\lambda=\\bar x$",
+          "$\\widehat{SE}=\\sqrt{\\hat\\lambda/n}$"
+        ],
+        [
+          "Exponential$(\\lambda)$",
+          "$\\hat\\lambda=1/\\bar x$",
+          "estimate mean life by $\\bar x$"
+        ],
+        [
+          "Normal$(\\mu,\\sigma^2)$",
+          "$\\hat\\mu=\\bar x$, $\\hat\\sigma^2=\\frac1n\\sum(x_i-\\bar x)^2$",
+          "divide by $n$; this is biased"
+        ],
+        [
+          "Uniform$(0,\\theta)$",
+          "$\\hat\\theta=\\max x_i$",
+          "maximum at the boundary"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "x": "For uniform $(0,\\theta)$, $L(\\theta)=1/\\theta^n$ for $\\theta\\ge\\max x_i$ and is zero below that. The likelihood decreases as $\\theta$ increases, so take the smallest allowable value."
+    },
+    {
+      "t": "p",
+      "x": "The death counts per year are 0, 1, 2, 3 and 4, with frequencies 144, 91, 32, 11 and 2. The Poisson MLE is the weighted mean:"
+    },
+    {
+      "t": "math",
+      "x": "\\hat\\lambda=\\frac{0(144)+1(91)+2(32)+3(11)+4(2)}{280}=\\frac{196}{280}=0.70"
+    },
+    {
+      "t": "p",
+      "x": "**Invariance**: if $\\hat\\theta$ is the MLE of $\\theta$, then $h(\\hat\\theta)$ is the MLE of $h(\\theta)$. For example $\\hat\\sigma=\\sqrt{\\hat\\sigma^2}$. For the exponential example, the estimated $P(X>8)$ is $e^{-0.2(8)}\\approx0.202$."
+    },
+    {
+      "t": "p",
+      "x": "Under suitable conditions, the MLE has five properties: *asymptotically unbiased* (bias tends to zero), *consistent* (the estimate tends to the true value), *asymptotically efficient* (small variance for large $n$), *asymptotically normal* (nearly normal for large $n$), and *invariant* (under reparameterisation). Invariance also holds without a large sample. Vietnamese help: Lấy đạo hàm theo tham số, không phải theo số liệu đã quan sát."
+    },
+    {
+      "t": "optexample",
+      "prompt": "Ten exponential components are tested for 100 h. Six fail at 12, 30, 45, 61, 72, 95 h; four still work at 100 h. Find the MLE of $\\lambda$ and of the mean life.",
+      "blocks": [
+        {
+          "title": "1. Record failed units.",
+          "reason": "Each failure contributes the density $\\lambda e^{-\\lambda t_i}$. Here $r=6$.",
+          "working": "$\\sum t_i=315$",
+          "t": "step"
+        },
+        {
+          "title": "2. Record units still running.",
+          "reason": "We know their lifetimes exceed 100 h. Each contributes $P(X>100)=e^{-100\\lambda}$.",
+          "working": "$4\\times100=400$",
+          "t": "step"
+        },
+        {
+          "title": "3. Find the MLE.",
+          "reason": "The same likelihood steps give the number of failures divided by the total time on test.",
+          "working": "$\\hat\\lambda=\\dfrac r{\\sum t_i+(n-r)T}=\\dfrac6{715}\\approx0.00839$",
+          "t": "step"
+        },
+        {
+          "title": "4. Mean life.",
+          "reason": "Invariance: $1/\\hat\\lambda$.",
+          "working": "$\\dfrac{715}6\\approx119.2$ h",
+          "t": "step"
+        },
+        {
+          "t": "trap",
+          "x": "If you leave out the four running units, the mean is $315/6=52.5$ h, far too low. The omitted units are the longest surviving ones."
+        }
+      ]
+    }
+  ],
+  "L08-S01": [
+    {
+      "t": "p",
+      "x": "Lecture 7 used a single value such as $\\bar x=20.3$ to estimate $\\mu$. Another sample can give another estimate. A **confidence interval** (khoảng tin cậy) shows the uncertainty. For example, “We are 95% confident that $\\mu$ is between 19.8 and 20.8.”"
+    },
+    {
+      "t": "p",
+      "x": "The intervals in this lesson use this form, except for the variance interval:"
+    },
+    {
+      "t": "math",
+      "x": "\\text{estimate}\\;\\pm\\;(\\text{critical value})\\times SE"
+    },
+    {
+      "t": "bullets",
+      "items": [
+        "**Estimate**: the value from the sample, at the centre of the interval.",
+        "**SE** (standard error, Section 7.4): the spread of the estimator across repeated samples.",
+        "**Critical value**: the number of standard errors to go out from the centre. More confidence needs a larger critical value."
+      ]
+    },
+    {
+      "t": "p",
+      "x": "The term after $\\pm$ is the **margin of error** $E$. The full width is $2E$. Choose a critical value and SE that fit the parameter and data."
+    }
+  ],
+  "L08-S02": [
+    {
+      "t": "p",
+      "x": "Suppose $\\sigma$ is known from past records or the manufacturer. Then $Z=\\dfrac{\\bar X-\\mu}{\\sigma/\\sqrt n}\\sim N(0,1)$ for a normal population. The central 95% of this curve is between $-1.96$ and 1.96."
+    },
+    {
+      "t": "drawing",
+      "id": "L08-S02-1",
+      "title": "Central 95 percent of the standard normal distribution"
+    },
+    {
+      "t": "p",
+      "x": "The **confidence level** is $1-\\alpha$. The remaining area $\\alpha$ is split equally between the two tails. $z_{\\alpha/2}$ leaves area $\\alpha/2$ to its right."
+    },
+    {
+      "t": "p",
+      "x": "Start with $-z_{\\alpha/2}<\\dfrac{\\bar X-\\mu}{\\sigma/\\sqrt n}<z_{\\alpha/2}$. Rearrange to put $\\mu$ in the middle:"
+    },
+    {
+      "t": "math",
+      "x": "\\bar x-z_{\\alpha/2}\\frac\\sigma{\\sqrt n}\\ \\le\\ \\mu\\ \\le\\ \\bar x+z_{\\alpha/2}\\frac\\sigma{\\sqrt n}"
+    },
+    {
+      "t": "p",
+      "x": "**Conditions**: independent observations and known $\\sigma$. Use a normal population, or a sample large enough for the CLT."
+    },
+    {
+      "t": "table",
+      "head": [
+        "**Confidence**",
+        "**90%**",
+        "**95%**",
+        "**99%**"
+      ],
+      "rows": [
+        [
+          "$z_{\\alpha/2}$, two-sided",
+          "1.645",
+          "1.96",
+          "2.576"
+        ],
+        [
+          "$z_\\alpha$, one-sided",
+          "1.282",
+          "1.645",
+          "2.326"
+        ]
+      ]
+    },
+    {
+      "t": "example",
+      "prompt": "A gauge has known measurement standard deviation $\\sigma=0.015$ mm. A sample of $n=36$ bearings gives $\\bar x=12.240$ mm. Construct a 95% CI on the true mean diameter $\\mu$.",
+      "blocks": [
+        {
+          "t": "eng",
+          "x": "A gauge is a measuring instrument. A bearing supports a moving or rotating part."
+        },
+        {
+          "t": "p",
+          "x": "**Method.** A CI for the mean with known $\\sigma$ uses $z$. **Sense check.** The SD is small. Expect a narrow interval around 12.240."
+        },
+        {
+          "title": "1. Choose the critical value.",
+          "reason": "Known $\\sigma$ gives $z$. With 95% confidence there is 0.025 in each tail.",
+          "working": "$z_{0.025}=1.96$",
+          "t": "step"
+        },
+        {
+          "title": "2. Find the SE.",
+          "reason": "The estimate is the mean of 36 parts, so divide by $\\sqrt{36}$.",
+          "working": "$\\dfrac\\sigma{\\sqrt n}=\\dfrac{0.015}{6}=0.0025$ mm",
+          "t": "step"
+        },
+        {
+          "title": "3. Find the margin of error.",
+          "reason": "Multiply the critical value by the SE.",
+          "working": "$E=1.96(0.0025)=0.0049$ mm",
+          "t": "step"
+        },
+        {
+          "title": "4. Find both bounds.",
+          "reason": "Subtract and add the margin at $\\bar x$.",
+          "working": "$12.240-0.0049=12.2351$\n $12.240+0.0049=12.2449$",
+          "t": "step"
+        },
+        {
+          "t": "concl",
+          "x": "We are 95% confident that the true mean diameter is between 12.2351 mm and 12.2449 mm."
+        },
+        {
+          "t": "variant",
+          "prompt": "Same data, but construct a **99%** CI.",
+          "answer": "$E=2.576(0.0025)\\approx0.0064$ mm\n $12.240\\pm0.0064=(12.2336,\\;12.2464)$ mm",
+          "title": "Higher confidence gives a wider interval"
+        }
+      ]
+    },
+    {
+      "t": "head",
+      "x": "What does “95% confident” mean?"
+    },
+    {
+      "t": "drawing",
+      "id": "L08-S02-2",
+      "title": "Repeated confidence intervals with one interval missing the true mean"
+    },
+    {
+      "t": "p",
+      "x": "The true $\\mu$ stays fixed. The interval changes from sample to sample. In many repetitions, about 95% of these intervals would contain $\\mu$."
+    },
+    {
+      "t": "trap",
+      "x": "Do not say there is a 95% probability that $\\mu$ is in the particular interval (12.2351, 12.2449). It already does or does not contain $\\mu$. Do not say 95% of the bearings lie in the interval either. It estimates the population mean."
+    },
+    {
+      "t": "head",
+      "x": "One-sided bound: one limit is enough"
+    },
+    {
+      "t": "p",
+      "x": "If you only need to know whether the mean could be too low, use a lower bound. Put all of $\\alpha$ in one tail, so use $z_\\alpha$ instead of $z_{\\alpha/2}$. For 95% use 1.645."
+    },
+    {
+      "t": "math",
+      "x": "\\text{lower bound: }\\mu\\ge\\bar x-z_\\alpha\\frac\\sigma{\\sqrt n}\\qquad\\qquad\\text{upper bound: }\\mu\\le\\bar x+z_\\alpha\\frac\\sigma{\\sqrt n}"
+    },
+    {
+      "t": "variant",
+      "prompt": "A line has known $\\sigma=0.8\\ \\Omega$; $n=25$ resistors give $\\bar x=100.3\\ \\Omega$. Construct a 95% **lower** confidence bound on $\\mu$.",
+      "answer": "$SE=0.8/\\sqrt{25}=0.16$\n $100.3-1.645(0.16)\\approx100.04$\n We are 95% confident that $\\mu\\ge100.04\\ \\Omega$.",
+      "title": "One-sided lower bound"
+    },
+    {
+      "t": "head",
+      "x": "Grouped data: replace a range with its midpoint"
+    },
+    {
+      "t": "p",
+      "x": "A table may only give counts in intervals, such as heights 140 to less than 150. Approximate each value by the **midpoint** (điểm giữa) $m_i$ of its class. Let $f_i$ be the class frequency and $k$ the number of classes."
+    },
+    {
+      "t": "math",
+      "x": "n=\\sum_{i=1}^kf_i\\qquad\\bar x=\\frac{\\sum f_im_i}{n}\\qquad s^2=\\frac{\\sum f_i(m_i-\\bar x)^2}{n-1}"
+    },
+    {
+      "t": "p",
+      "x": "After finding the sample statistics, use the usual CI formula."
+    },
+    {
+      "t": "optexample",
+      "prompt": "Heights (cm) of $n=27$ saplings are reported as ranges. The standard deviation is known: $\\sigma=7$ cm. Construct a 95% CI on the mean height. Also find $s$.",
+      "blocks": [
+        {
+          "t": "eng",
+          "x": "A sapling is a young tree. The last row is needed for the CI only when $\\sigma$ is unknown."
+        },
+        {
+          "t": "table",
+          "head": [
+            "Height",
+            "$[140,150)$",
+            "$[150,155)$",
+            "$[155,160)$",
+            "$[160,170)$",
+            "**Total**"
+          ],
+          "rows": [
+            [
+              "$f$",
+              "4",
+              "7",
+              "9",
+              "7",
+              "27"
+            ],
+            [
+              "midpoint $m$",
+              "145",
+              "152.5",
+              "157.5",
+              "165",
+              ""
+            ],
+            [
+              "$f\\cdot m$",
+              "580",
+              "1067.5",
+              "1417.5",
+              "1155",
+              "4220"
+            ],
+            [
+              "$f(m-\\bar x)^2$",
+              "510.43",
+              "100.88",
+              "13.04",
+              "530.28",
+              "1154.6"
+            ]
+          ]
+        },
+        {
+          "title": "1. Find $\\bar x$.",
+          "reason": "Divide by all 27 trees, not by the 4 classes.",
+          "working": "$\\bar x=\\dfrac{4220}{27}\\approx156.30$ cm",
+          "t": "step"
+        },
+        {
+          "title": "2. Find $E$.",
+          "reason": "The known SD is $\\sigma=7$, so use $z$.",
+          "working": "$E=1.96\\cdot\\dfrac7{\\sqrt{27}}\\approx2.64$ cm",
+          "t": "step"
+        },
+        {
+          "title": "3. Construct the interval.",
+          "reason": "Subtract and add the margin from the mean.",
+          "working": "$156.30\\pm2.64=(153.66,\\;158.94)$ cm",
+          "t": "step"
+        },
+        {
+          "title": "4. Find $s$.",
+          "reason": "Use the sample divisor $n-1=26$.",
+          "working": "$s^2=\\dfrac{1154.6}{26}\\approx44.41,\\quad s\\approx6.66$ cm",
+          "t": "step"
+        },
+        {
+          "t": "concl",
+          "x": "We are 95% confident that the mean sapling height is between 153.66 and 158.94 cm."
+        }
+      ]
+    },
+    {
+      "t": "head",
+      "x": "Choose the sample size"
+    },
+    {
+      "t": "p",
+      "x": "To keep the margin at or below $E$, solve $E=z_{\\alpha/2}\\sigma/\\sqrt n$ for $n$:"
+    },
+    {
+      "t": "math",
+      "x": "n=\\left(\\frac{z_{\\alpha/2}\\,\\sigma}{E}\\right)^2,\\quad\\text{always round \\textbf{up}}"
+    },
+    {
+      "t": "p",
+      "x": "For the bearings, a margin of $E=0.003$ mm needs $n=\\left(\\frac{1.96(0.015)}{0.003}\\right)^2=(9.8)^2=96.04$. Round up to 97. Halving the margin needs four times the sample size because the SE has $\\sqrt n$ in the denominator."
+    }
+  ],
+  "L08-S03": [
+    {
+      "t": "p",
+      "x": "Usually $\\sigma$ is unknown. We estimate it with $s$. Because $s$ varies from sample to sample, the standardised statistic now follows a $t$ distribution for a normal population."
+    },
+    {
+      "t": "math",
+      "x": "T=\\frac{\\bar X-\\mu}{S/\\sqrt n}\\ \\sim\\ t_{n-1}"
+    },
+    {
+      "t": "p",
+      "x": "The $t$ curve is symmetric about zero but has heavier tails than the normal curve. The same confidence level needs a larger critical value. Its **degrees of freedom** (bậc tự do) are $\\nu=n-1$. As $\\nu$ grows, the $t$ curve approaches the standard normal."
+    },
+    {
+      "t": "math",
+      "x": "\\bar x\\pm t_{\\alpha/2,\\,n-1}\\,\\frac s{\\sqrt n}"
+    },
+    {
+      "t": "p",
+      "x": "**Conditions**: independent observations; unknown $\\sigma$; approximately normal population for a small sample. Check strong outliers before using the interval."
+    },
+    {
+      "t": "head",
+      "x": "Read the $t$ table"
+    },
+    {
+      "t": "p",
+      "x": "Use row $\\nu=n-1$. Each column is a right-tail area. For a two-sided 95% interval use column 0.025, not 0.05."
+    },
+    {
+      "t": "table",
+      "head": [
+        "$\\nu$",
+        "0.100",
+        "0.050",
+        "0.025",
+        "0.010",
+        "0.005"
+      ],
+      "rows": [
+        [
+          "8",
+          "1.397",
+          "1.860",
+          "2.306",
+          "2.896",
+          "3.355"
+        ],
+        [
+          "9",
+          "1.383",
+          "1.833",
+          "2.262",
+          "2.821",
+          "3.250"
+        ],
+        [
+          "11",
+          "1.363",
+          "1.796",
+          "**2.201**",
+          "2.718",
+          "3.106"
+        ],
+        [
+          "14",
+          "1.345",
+          "1.761",
+          "2.145",
+          "2.624",
+          "2.977"
+        ],
+        [
+          "$\\infty$ ($z$)",
+          "1.282",
+          "1.645",
+          "1.960",
+          "2.326",
+          "2.576"
+        ]
+      ]
+    },
+    {
+      "t": "example",
+      "prompt": "A life test of $n=12$ bearings gives $\\bar x=1452$ hours and $s=86$ hours. Construct a 95% CI on the true mean failure time.",
+      "blocks": [
+        {
+          "t": "p",
+          "x": "**Method.** Given $s$ and not $\\sigma$, use $t$ with $n-1$ degrees of freedom. **Sense check.** The sample is small and $s$ is large, so expect a margin of tens of hours."
+        },
+        {
+          "title": "1. Choose the critical value.",
+          "reason": "Use row $\\nu=12-1=11$ and column 0.025.",
+          "working": "$t_{0.025,11}=2.201$",
+          "t": "step"
+        },
+        {
+          "title": "2. Find the SE.",
+          "reason": "Use the sample SD $s$ instead of $\\sigma$.",
+          "working": "$\\dfrac s{\\sqrt n}=\\dfrac{86}{\\sqrt{12}}\\approx24.83$",
+          "t": "step"
+        },
+        {
+          "title": "3. Find $E$.",
+          "reason": "Multiply the critical value and SE.",
+          "working": "$E=2.201(24.83)\\approx54.7$",
+          "t": "step"
+        },
+        {
+          "title": "4. Construct the interval.",
+          "reason": "Place one margin on either side of the sample mean.",
+          "working": "$1452\\pm54.7=(1397.3,\\;1506.7)$ hours",
+          "t": "step"
+        },
+        {
+          "t": "concl",
+          "x": "We are 95% confident that the true mean failure time is between 1397.3 and 1506.7 hours."
+        },
+        {
+          "t": "variant",
+          "prompt": "Nine wafers give $\\bar x=725.4\\ \\mu$m and $s=3.6\\ \\mu$m (normal population). Construct a 95% CI on $\\mu$.",
+          "answer": "$\\nu=9-1=8$, $t_{0.025,8}=2.306$\n $E=2.306\\cdot\\dfrac{3.6}{\\sqrt9}=2.306(1.2)\\approx2.77$\n $725.4\\pm2.77=(722.63,\\;728.17)\\ \\mu$m",
+          "title": "$t$ interval"
+        },
+        {
+          "t": "trap",
+          "x": "For grouped data with unknown $\\sigma$, use total observations for $n$. For 27 trees the df is 26, not $4-1=3$."
+        }
+      ]
+    }
+  ],
+  "L08-S04": [
+    {
+      "t": "p",
+      "x": "A variance interval estimates how stable the values are, not where their mean is. For independent observations from a normal population:"
+    },
+    {
+      "t": "math",
+      "x": "\\chi^2=\\frac{(n-1)S^2}{\\sigma^2}\\ \\sim\\ \\chi^2_{n-1}"
+    },
+    {
+      "t": "p",
+      "x": "A **chi-square distribution** (phân phối khi bình phương) adds squares, so its values are nonnegative. It is skewed to the right. The two tails use different critical values."
+    },
+    {
+      "t": "drawing",
+      "id": "L08-S04-1",
+      "title": "Central 95 percent of chi-square with 14 degrees of freedom"
+    },
+    {
+      "t": "math",
+      "x": "\\frac{(n-1)s^2}{\\chi^2_{\\alpha/2,\\,n-1}}\\ \\le\\ \\sigma^2\\ \\le\\ \\frac{(n-1)s^2}{\\chi^2_{1-\\alpha/2,\\,n-1}}"
+    },
+    {
+      "t": "p",
+      "x": "For $\\sigma$, take square roots of both ends."
+    },
+    {
+      "t": "p",
+      "x": "The subscript gives the right-tail area. $\\chi^2_{0.025}$ leaves only 2.5% on its right, so it is the larger cutoff. Dividing by a larger number gives the lower bound. These bounds are not a symmetric $\\pm$ pair."
+    },
+    {
+      "t": "p",
+      "x": "**Condition**: the population must be normal. A large sample alone does not make this chi-square interval valid for a nonnormal population."
+    },
+    {
+      "t": "example",
+      "prompt": "A sample of $n=15$ syringes from a normal population gives $s^2=0.0225$ mL$^2$. Construct a 95% CI on $\\sigma^2$ and on $\\sigma$.",
+      "blocks": [
+        {
+          "t": "p",
+          "x": "**Method.** A CI for $\\sigma^2$ uses chi-square and two different cutoffs. **Sense check.** The interval spreads farther to the right of 0.0225 than to the left."
+        },
+        {
+          "title": "1. Get both critical values.",
+          "reason": "Use $\\nu=14$ with 0.025 in each tail.",
+          "working": "$\\chi^2_{0.025,14}=26.12$\n $\\chi^2_{0.975,14}=5.63$",
+          "t": "step"
+        },
+        {
+          "title": "2. Find the common numerator.",
+          "reason": "Use the same $(n-1)s^2$ in both bounds.",
+          "working": "$(n-1)s^2=14(0.0225)=0.315$",
+          "t": "step"
+        },
+        {
+          "title": "3. Find the lower bound.",
+          "reason": "Divide by the larger critical value.",
+          "working": "$\\dfrac{0.315}{26.12}\\approx0.0121$",
+          "t": "step"
+        },
+        {
+          "title": "4. Find the upper bound.",
+          "reason": "Divide by the smaller critical value.",
+          "working": "$\\dfrac{0.315}{5.63}\\approx0.0560$",
+          "t": "step"
+        },
+        {
+          "title": "5. Find the interval for $\\sigma$.",
+          "reason": "Take the square root of each variance bound.",
+          "working": "$\\sqrt{0.0121}=0.110$\n $\\sqrt{0.0560}\\approx0.237$",
+          "t": "step"
+        },
+        {
+          "t": "concl",
+          "x": "We are 95% confident that $\\sigma^2$ is between 0.0121 and 0.0560 mL$^2$, so $\\sigma$ is between 0.110 and 0.237 mL."
+        },
+        {
+          "t": "variant",
+          "prompt": "Sixteen oven temperatures (normal population) give $s^2=2.25$. With $\\chi^2_{0.025,15}=27.49$ and $\\chi^2_{0.975,15}=6.26$, construct a 95% CI on $\\sigma$.",
+          "answer": "$(n-1)s^2=15(2.25)=33.75$\n $33.75/27.49\\approx1.228$ and $33.75/6.26\\approx5.391$\n Take square roots: $1.108\\le\\sigma\\le2.322$.",
+          "title": "CI for $\\sigma$"
+        }
+      ]
+    }
+  ],
+  "L08-S05": [
+    {
+      "t": "p",
+      "x": "The sample defect proportion $\\hat p=x/n$ is the mean of the 0 and 1 indicators. With a suitable large sample its distribution is close to normal, so use $z$."
+    },
+    {
+      "t": "math",
+      "x": "\\hat p\\pm z_{\\alpha/2}\\sqrt{\\frac{\\hat p(1-\\hat p)}n}"
+    },
+    {
+      "t": "p",
+      "x": "**Conditions**: independent observations, $n\\hat p\\ge5$, and $n(1-\\hat p)\\ge5$. That means at least 5 defective items and at least 5 good ones."
+    },
+    {
+      "t": "example",
+      "prompt": "Of $n=200$ units inspected, $x=14$ are defective. Construct a 95% CI on the true defect proportion $p$.",
+      "blocks": [
+        {
+          "t": "p",
+          "x": "**Method.** A count $x$ out of $n$ gives a proportion. Use $z$ and $\\hat p$. **Sense check.** The estimate is 7%, so expect the interval to run from a few percent to around 10%."
+        },
+        {
+          "title": "1. Find $\\hat p$ and check the counts.",
+          "reason": "Both counts must be at least 5.",
+          "working": "$\\hat p=14/200=0.07$\n $n\\hat p=14,\\quad n(1-\\hat p)=186$",
+          "t": "step"
+        },
+        {
+          "title": "2. Find the SE.",
+          "reason": "Use $\\hat p$ because the true $p$ is unknown.",
+          "working": "$\\sqrt{\\dfrac{0.07(0.93)}{200}}\\approx0.0180$",
+          "t": "step"
+        },
+        {
+          "title": "3. Find $E$.",
+          "reason": "Keep extra digits until the end.",
+          "working": "$E=1.96(0.01804)\\approx0.0354$",
+          "t": "step"
+        },
+        {
+          "title": "4. Construct the interval.",
+          "reason": "Subtract and add the margin at $\\hat p$.",
+          "working": "$0.07\\pm0.0354=(0.0346,\\;0.1054)$",
+          "t": "step"
+        },
+        {
+          "t": "concl",
+          "x": "We are 95% confident that between 3.5% and 10.5% of all units are defective."
+        },
+        {
+          "t": "variant",
+          "prompt": "In a sample of 150 circuit boards, 9 have a soldering defect. Construct a 95% CI on $p$ and check the condition.",
+          "answer": "$\\hat p=9/150=0.06$. Counts 9 and 141 both meet the condition.\n $SE=\\sqrt{0.06(0.94)/150}\\approx0.0194$, $E\\approx0.0380$\n $(0.022,\\;0.098)$",
+          "title": "CI for a proportion"
+        }
+      ]
+    },
+    {
+      "t": "head",
+      "x": "Small counts: the plus-four interval"
+    },
+    {
+      "t": "p",
+      "x": "With 0 defects out of 20, $\\hat p=0$ and the usual interval gives $0\\pm0$. That wrongly suggests there is no uncertainty. For a 95% plus-four interval (Agresti–Coull), add two successes and two failures to the counts."
+    },
+    {
+      "t": "math",
+      "x": "\\tilde p=\\frac{x+2}{n+4}\\qquad\\qquad\\tilde p\\pm z_{\\alpha/2}\\sqrt{\\frac{\\tilde p(1-\\tilde p)}{n+4}}"
+    },
+    {
+      "t": "p",
+      "x": "2 of 40 LEDs fail early. Since $n\\hat p=2<5$, try plus-four:"
+    },
+    {
+      "t": "math",
+      "x": "\\tilde p=\\frac{4}{44}\\approx0.0909\\qquad E=1.96\\sqrt{\\frac{0.0909(0.9091)}{44}}\\approx0.085"
+    },
+    {
+      "t": "p",
+      "x": "The interval is $(0.006,\\;0.176)$. If the lower endpoint is negative, report 0."
+    },
+    {
+      "t": "p",
+      "x": "For grouped data and a proportion, skip the midpoints. Count the observations in the classes that meet the condition."
+    },
+    {
+      "t": "optexample",
+      "prompt": "To count fish in a pool, 60 are caught, marked and released. Later 80 fish are caught and 12 are marked. Estimate the total number $N$, with a 95% CI.",
+      "blocks": [
+        {
+          "t": "eng",
+          "x": "Capture–recapture uses the share of marked fish in the second catch."
+        },
+        {
+          "title": "1. Find the marked proportion.",
+          "reason": "If the second catch represents the pond, then $p=60/N$.",
+          "working": "$\\hat p=12/80=0.15$",
+          "t": "step"
+        },
+        {
+          "title": "2. Estimate $N$.",
+          "reason": "Rearrange $p=60/N$ and plug in $\\hat p$.",
+          "working": "$\\hat N=60/0.15=400$",
+          "t": "step"
+        },
+        {
+          "title": "3. Find a CI for $p$.",
+          "reason": "Use the proportion interval from above.",
+          "working": "$0.15\\pm0.078=(0.072,\\;0.228)$",
+          "t": "step"
+        },
+        {
+          "title": "4. Convert both limits to $N$.",
+          "reason": "Larger $p$ means smaller $N$, so reverse the endpoints.",
+          "working": "$60/0.228\\approx263$\n $60/0.072\\approx833$",
+          "t": "step"
+        }
+      ]
+    }
+  ],
+  "L08-S06": [
+    {
+      "t": "p",
+      "x": "Ask what parameter you need, whether $\\sigma$ is known, and whether the sample meets the conditions."
+    },
+    {
+      "t": "table",
+      "head": [
+        "**Parameter**",
+        "**Method**",
+        "**Conditions**"
+      ],
+      "rows": [
+        [
+          "$\\mu$, known $\\sigma$",
+          "$\\bar x\\pm z_{\\alpha/2}\\,\\sigma/\\sqrt n$",
+          "normal or large $n$"
+        ],
+        [
+          "$\\mu$, unknown $\\sigma$",
+          "$\\bar x\\pm t_{\\alpha/2,n-1}\\,s/\\sqrt n$",
+          "approximately normal"
+        ],
+        [
+          "$\\sigma^2$ or $\\sigma$",
+          "$\\frac{(n-1)s^2}{\\chi^2_{\\alpha/2,n-1}},\\ \\frac{(n-1)s^2}{\\chi^2_{1-\\alpha/2,n-1}}$",
+          "normal population"
+        ],
+        [
+          "$p$",
+          "$\\hat p\\pm z_{\\alpha/2}\\sqrt{\\hat p(1-\\hat p)/n}$",
+          "$n\\hat p\\ge5$, $n(1-\\hat p)\\ge5$"
+        ],
+        [
+          "$p$, one count below 5",
+          "plus-four",
+          "approximate; still needs a suitable sample"
+        ]
+      ]
+    }
+  ],
+  "L08-S07": [
+    {
+      "t": "head",
+      "x": "Sample size for a proportion"
+    },
+    {
+      "t": "math",
+      "x": "n=\\frac{z_{\\alpha/2}^2\\,p(1-p)}{E^2}"
+    },
+    {
+      "t": "p",
+      "x": "The true $p$ is unknown. Use a useful previous estimate if you have one. Otherwise use $p=0.5$, which gives the largest $p(1-p)$ and the highest planning requirement. For example, with $E=0.03$ and 95% confidence:"
+    },
+    {
+      "t": "math",
+      "x": "\\begin{align*} p=0.5:\\quad &n_0=\\frac{1.96^2(0.25)}{0.03^2}\\approx1067.1,\\quad n=1068;\\\\ p=0.07:\\quad &n_0=\\frac{1.96^2(0.07)(0.93)}{0.03^2}\\approx277.9,\\quad n=278. \\end{align*}"
+    },
+    {
+      "t": "head",
+      "x": "Find confidence from a given margin"
+    },
+    {
+      "t": "p",
+      "x": "Solve $E=z\\sigma/\\sqrt n$ for $z$, then find the area between $-z$ and $z$:"
+    },
+    {
+      "t": "math",
+      "x": "z=\\frac{E\\sqrt n}\\sigma\\qquad\\qquad1-\\alpha=2\\,\\Phi(z)-1"
+    },
+    {
+      "t": "p",
+      "x": "For the bearing example in Section 8.2, a margin of $\\pm0.005$ mm gives $z=\\frac{0.005(6)}{0.015}=2$ and confidence $2(0.97725)-1=0.9545$."
+    },
+    {
+      "t": "variant",
+      "prompt": "A gauge has $\\sigma=2.5$ kPa. The mean of 64 readings is reported as $\\pm0.5$ kPa. What confidence level is this?",
+      "answer": "$z=\\dfrac{0.5\\sqrt{64}}{2.5}=1.6$\n $2\\Phi(1.6)-1=2(0.9452)-1=0.8904$, about 89%.",
+      "title": "Find the confidence level"
+    },
+    {
+      "t": "head",
+      "x": "A known lot size: finite-population correction"
+    },
+    {
+      "t": "p",
+      "x": "A sample of 100 from a lot of 400, without replacement, covers one quarter of the lot. Sampling this much of the population reduces uncertainty. Multiply the margin by a factor below 1:"
+    },
+    {
+      "t": "math",
+      "x": "E_{\\text{new}}=E\\times\\sqrt{\\frac{N-n}{N-1}}\\qquad\\text{use it when }\\frac nN>5\\%"
+    },
+    {
+      "t": "p",
+      "x": "For planning, find the usual sample size $n_0$ without rounding. Then use $n=\\dfrac{n_0}{1+(n_0-1)/N}$ and round up."
+    },
+    {
+      "t": "example",
+      "prompt": "From a lot of $N=400$ sensors, $n=100$ are tested without replacement: $\\bar x=0.38$ kPa, $s=0.09$ kPa. Construct a 95% CI on the lot mean ($t_{0.025,99}=1.984$).",
+      "blocks": [
+        {
+          "t": "p",
+          "x": "**Method.** *Lot of 400* and *without replacement*: check $n/N$. **Sense check.** The adjusted interval should be a little narrower."
+        },
+        {
+          "title": "1. Check $n/N$.",
+          "reason": "Use the correction because the ratio exceeds 5%.",
+          "working": "$100/400=25\\%$",
+          "t": "step"
+        },
+        {
+          "title": "2. Find the unadjusted margin.",
+          "reason": "The population SD is unknown, so use $t$.",
+          "working": "$1.984\\cdot\\dfrac{0.09}{\\sqrt{100}}\\approx0.0179$",
+          "t": "step"
+        },
+        {
+          "title": "3. Find the correction factor.",
+          "reason": "Here the course convention uses $N-1$ in the denominator.",
+          "working": "$\\sqrt{\\dfrac{400-100}{399}}\\approx0.867$",
+          "t": "step"
+        },
+        {
+          "title": "4. Construct the interval.",
+          "reason": "Use the corrected margin on both sides.",
+          "working": "$E=0.0179(0.867)\\approx0.0155$\n $0.38\\pm0.0155=(0.3645,\\;0.3955)$",
+          "t": "step"
+        },
+        {
+          "t": "concl",
+          "x": "We are 95% confident that the lot mean is between 0.3645 and 0.3955 kPa."
+        }
+      ]
+    }
+  ]
+}

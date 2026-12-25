@@ -1,6 +1,7 @@
-import { mkdir, readFile, writeFile } from 'node:fs/promises';
+import { cp, mkdir, readFile, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import katex from 'katex';
+import { overview, namesPage, calculatorPage } from './reference.mjs';
 
 const base = '/subjects/statistics/';
 const titles = ['Box plots', 'Probability', 'Discrete distributions', 'Continuous distributions',
@@ -35,8 +36,8 @@ function rich(source) {
   source = source.replace(/([A-Za-z]+)\$(\^(?:\{[^{}]+\}|\d))\$/g,
     (_, unit, power) => '$\\text{' + unit + '}' + power + '$');
   return source.split(/(?<!\\)\$(.*?)(?<!\\)\$/g).map((part, i) => i % 2 ? inlineTex(part) :
-    escape(part).replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>').replace(/\*([^*]+)\*/g, '<em>$1</em>')
-  ).join('');
+    escape(part)
+  ).join('').replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>').replace(/\*([^*]+)\*/g, '<em>$1</em>');
 }
 
 export function splitDisplay(source) {
@@ -167,6 +168,24 @@ function renderBlocks(blocks) {
       case 'math': return equation(b.x);
       case 'part': return '<h5>' + rich([b.label, b.x].filter(Boolean).join(' ')) + '</h5>';
       case 'list': return '<ol>' + b.items.map((x) => '<li>' + rich(x) + '</li>').join('') + '</ol>';
+      case 'bullets': return '<ul>' + b.items.map((x) => '<li>' + rich(x) + '</li>').join('') + '</ul>';
+      case 'head': return '<h4>' + rich(b.x) + '</h4>';
+      case 'eng': return '<p class="lesson-gloss">' + rich(b.x) + '</p>';
+      case 'concl': return '<p><strong>Conclusion</strong> ' + rich(b.x) + '</p>';
+      case 'trap': return '<aside><strong>Dễ nhầm</strong> ' + rich(b.x) + '</aside>';
+      case 'drawing': return '<figure><img src="' + base + 'figures/' + b.id + '.svg" alt="' +
+        escape(b.title) + '"></figure>';
+      case 'example': case 'optexample': {
+        const contents = '<p>' + rich(b.prompt) + '</p>' + renderBlocks(b.blocks);
+        return b.t === 'example' ? '<div class="lesson-example"><h4>Worked example</h4>' + contents + '</div>' :
+          '<details><summary>Optional worked example</summary>' + contents + '</details>';
+      }
+      case 'step': return '<div class="lesson-step"><h5>' + rich(b.title) + '</h5><p>' + rich(b.reason) +
+        '</p><div class="step-working">' + b.working.split('\n').map((line) => '<div>' + rich(line.trim()) +
+          '</div>').join('') + '</div></div>';
+      case 'variant': return '<div class="lesson-variant"><p><strong>Change one condition</strong> ' +
+        rich(b.prompt) + '</p><details><summary>Answer</summary><p><strong>' + rich(b.title) +
+        '</strong></p>' + b.answer.split('\n').map((line) => '<p>' + rich(line.trim()) + '</p>').join('') + '</details></div>';
       case 'fig': return '<figure>' + figure(b.id) + '</figure>';
       case 'table': return '<div class="wide" tabindex="0" role="group" aria-label="Reference table"><table><thead><tr>' +
         b.head.map((x) => '<th scope="col">' + rich(x) + '</th>').join('') + '</tr></thead><tbody>' +
@@ -192,7 +211,7 @@ function page(title, content, className = '') {
 <body>
   <header><div class="shell header">
     <a class="brand" href="/"><img src="/mark.svg" alt="" width="30" height="30"> Study Hub</a>
-    <nav aria-label="Statistics"><a href="${base}">Overview</a><a href="${base}recall/">Recall</a></nav>
+    <nav class="stats-nav" aria-label="Statistics"><a href="${base}">Overview</a><a href="${base}recall/">Recall</a><a href="${base}names/">Names</a><a href="${base}calculator/">Calculator</a></nav>
   </div></header>
   <main class="shell ${className}">
     <p id="storage-note" hidden role="status">Progress will not be saved in this browser.</p>
@@ -203,20 +222,44 @@ function page(title, content, className = '') {
 </html>`;
 }
 
-function sectionHTML(s) {
+function sectionHTML(s, lesson, names, calculator) {
   const render = (key) => {
     try { return renderBlocks(s[key]); }
     catch (error) { throw new Error(s.id + ' ' + key + ': ' + error.message, { cause: error }); }
   };
+  const focus = s.formula.length || lesson;
+  const formula = recurringFormulas[s.id] && lesson ? [...s.formula.filter((block) => block.t !== "math"), ...recurringFormulas[s.id]] : s.formula;
+  const namesHTML = names.map((item) => '<p class="formula-name"><strong>' + escape(item.name) +
+    '</strong><br><span lang="vi">' + escape(item.vi) + '</span></p>').join('');
   return '<section class="topic" id="' + s.id + '" data-section="' + s.id + '"><h2><span>' + s.id + '</span> ' + escape(s.title) +
-    '</h2>' + (s.formula.length ? render('concept') + '<div class="formula">' + render('formula') +
-    '</div><h3>Worked example</h3>' + render('example') + '<aside lang="vi"><strong>Dễ nhầm</strong>' + render('tip') + '</aside>' : '') +
+    '</h2>' + (focus ? '<h3>In short</h3>' + render('concept') +
+    (lesson ? '<div class="full-lesson"><h3>Lesson</h3>' + renderBlocks(lesson) + '</div>' : '') +
+    (formula.length || namesHTML ? '<div class="formula"><h3>Formulas</h3>' + renderBlocks(formula) + namesHTML + '</div>' : '') +
+    (s.example.length ? '<h3>Worked example</h3>' + render('example') : '') +
+    (s.tip.length ? '<aside lang="vi"><strong>Dễ nhầm</strong>' + render('tip') + '</aside>' : '') : '') +
+    (calculator ? '<p lang="vi">' + calculator.map((id) => '<a href="' + base + 'calculator/#' + id +
+      '">Bấm máy fx-580VN X</a>').join(' · ') + '</p>' : '') +
     '<h3>Your turn</h3>' + render('question') + '<p>Write the full solution on paper first.</p>' +
     (s.quick.length ? '<details><summary>Quick answer</summary>' + render('quick') + '</details>' : '') +
     '<details><summary>Full solution</summary>' + render('solution') + '</details>' +
     '<div class="actions" hidden data-marks><button type="button" data-mark="got" aria-pressed="false">Got it</button>' +
     '<button type="button" data-mark="redo" aria-pressed="false">Redo</button></div></section>';
 }
+
+// These displays already appear in the full lesson. Keep the remaining formulas in the panel.
+const recurringFormulas = {
+  'L07-S02': [],
+  'L07-S03': [],
+  'L07-S04': [],
+  'L07-S07': [{ t: 'math', x: '\\ln L(\\theta)=\\sum_i\\ln f(x_i;\\theta)' },
+    { t: 'math', x: 'V(\\hat\\theta)\\approx\\frac1{nE[(\\partial\\ln f(X;\\theta)/\\partial\\theta)^2]}=\\frac{-1}{nE[\\partial^2\\ln f(X;\\theta)/\\partial\\theta^2]}' }],
+  'L08-S01': [],
+  'L08-S02': [],
+  'L08-S03': [],
+  'L08-S04': [],
+  'L08-S05': [],
+  'L08-S07': [],
+};
 
 const load = async (path) => JSON.parse(await readFile(new URL(path, import.meta.url), 'utf8'));
 const recallURL = (deck, n) => base + 'recall/?deck=' + deck + (n ? '&lecture=' + n : '');
@@ -230,22 +273,43 @@ const selection = {
 
 export async function buildStatistics(target) {
   const sections = await load('./content/sections.json');
+  const lessons = await load('./content/lessons.json');
+  const { formulas: recallFormulas, explain } = await load('./content/recall.json');
+  const lectureOf = new Map(sections.map((s) => [s.id, s.lecture]));
+  const associate = (item) => ({ ...item, lecture: lectureOf.get(item.section) });
+  const formulaNames = await load('./content/formula-names.json');
+  const formulas = recallFormulas.map((item) => {
+    const [vi, use] = formulaNames[item.id];
+    return { ...associate(item), vi, use };
+  });
+  const tsv = async (name, columns) => (await readFile(new URL('./content/' + name + '.tsv', import.meta.url), 'utf8'))
+    .trim().split('\n').map((line) => Object.fromEntries(line.split('|').map((value, i) =>
+      [columns[i], i === 0 ? Number(value) : value])));
+  const symbols = await tsv('symbols', ['lecture', 'tex', 'say', 'en', 'vi']);
+  const phrases = await tsv('phrases', ['lecture', 'en', 'vi']);
+  const tasks = await load('./content/calculator.json');
+  const calculatorLinks = {
+    'L02-S04': ['stat'], 'WRITE-01': ['stat'], 'L03-S03': ['count'],
+    'L04-S03': ['pmf'], 'L04-S05': ['binomial'], 'L04-S06': ['waiting'],
+    'L04-S07': ['hypergeo'], 'L04-S08': ['poisson'], 'L05-S02': ['integration'],
+    'L05-S03': ['integration', 'memory'], 'L05-S05': ['normal', 'inverse'], 'L05-S06': ['normal'],
+    'L06-S02': ['integration'], 'L06-S06': ['count', 'normal'],
+    'L07-S02': ['stat'], 'L07-S03': ['normal'], 'L07-S04': ['stat'], 'L07-S07': ['freq'],
+    'L08-S02': ['inverse', 'freq'], 'L08-S03': ['stat'], 'L08-S04': ['stat'],
+    'L08-S05': ['inverse'], 'L08-S06': ['inverse', 'stat'], 'L08-S07': ['normal'],
+    'L09-S03': ['normal'], 'L09-S04': ['normal', 'inverse'], 'L09-S07': ['normal'],
+    'L10-S02': ['normal'], 'L10-S06': ['stat'], 'L11-S03': ['regression'],
+    'L11-S04': ['regression'], 'L11-S05': ['regression'], 'L11-S06': ['regression'],
+    'L11-S07': ['regression'], 'L11-S08': ['regression'], 'L12-S04': ['anova'], 'L12-S05': ['anova'],
+  };
+  await cp(new URL('./content/figures/', import.meta.url), join(target, 'figures'), { recursive: true });
   const writePage = async (dir, html) => {
     await mkdir(join(target, dir), { recursive: true });
     await writeFile(join(target, dir, 'index.html'), html);
   };
-  const overviewRows = titles.map((title, i) => {
-    const lecture = i + 2;
-    const ids = sections.filter((s) => s.lecture === lecture).map((s) => s.id);
-    return '<a class="row" href="' + lectureURL(lecture) + '"><span>Lecture ' + lecture + ' · ' + title +
-      '</span><span data-lecture-progress="' + ids.join(' ') + '">0 of ' + ids.length + ' done</span></a>';
-  }).join('');
-  await writePage('', page('Statistics', '<h1>Statistics</h1><p><a class="button primary" id="continue" href="' +
-    lectureURL(2) + '">Start with Lecture 2</a></p><h2>Written practice</h2>' + overviewRows + '<h2>Recall</h2>' +
-    Object.entries(decks).map(([deck, count]) => '<a class="row" href="' + recallURL(deck) + '"><span>' +
-      label(deck) + '</span><span>' + count + ' questions</span></a>').join('') +
-    '<h2>Revision guide</h2><a class="row" href="' + base +
-    'pdf/Statistics_Revision_Guide.pdf"><span>Statistics Revision Guide</span><span>26-page PDF</span></a>'));
+  await writePage('', page('Statistics', overview({base, titles, sections, decks, lectureURL, recallURL, label, svg}), 'stats-overview'));
+  await writePage('names', page('Names and symbols', namesPage({titles, options, formulas, symbols, phrases, escape, equation, tex})));
+  await writePage('calculator', page('Calculator', calculatorPage({tasks, lectureURL, rich, escape})));
   for (const [i, title] of titles.entries()) {
     const lecture = i + 2;
     const items = sections.filter((s) => s.lecture === lecture);
@@ -255,21 +319,22 @@ export async function buildStatistics(target) {
       '</nav><div class="reading"><h1>' + title + '</h1><p class="lecture-number">Lecture ' + lecture +
       '</p><label class="jump" hidden>Jump to section <select id="jump"><option value="">Choose a section</option>' +
       items.map((s) => '<option value="' + s.id + '">' + s.id + ' ' + escape(s.title) + '</option>').join('') +
-      '</select></label>' + items.map(sectionHTML).join('') +
+      '</select></label>' + items.map((s) => sectionHTML(s, lessons[s.id],
+        formulas.filter((item) => item.section === s.id), calculatorLinks[s.id])).join('') +
       '<nav class="actions" aria-label="Recall for this lecture">' + recallLinks(lecture) + '</nav><nav class="actions" aria-label="Lectures">' +
       (lecture > 2 ? '<a href="' + lectureURL(lecture - 1) + '">Previous lecture</a>' : '') +
       (lecture < 12 ? '<a href="' + lectureURL(lecture + 1) + '">Next lecture</a>' : '') + '</nav></div></div>', 'lecture-shell'));
   }
   await writePage('recall', page('Recall', '<h1>Recall</h1><nav id="deck-links" class="actions" aria-label="Decks">' +
-    recallLinks() + '</nav><noscript><p>Enable JavaScript to practise the recall questions.</p></noscript>' +
+    recallLinks() + '</nav><noscript><h2>Formula flashcards</h2>' + formulas.map((item) =>
+      '<details><summary>' + escape(item.name) + '</summary><div class="formula">' +
+      equation(item.tex) + '<p lang="vi">' + escape(item.vi) + '</p></div><p>' + rich(item.symbols) +
+      '</p></details>').join('') + '</noscript>' +
     '<div class="actions" id="recall-controls" hidden><label>Lecture <select id="lecture-filter"><option value="">All lectures</option>' +
     options + '</select></label><label class="check"><input id="missed" type="checkbox"> Only missed</label></div>' +
     '<nav class="actions" id="modes" hidden aria-label="Formula mode"><a id="flashcard-mode">Flashcard</a><a id="choice-mode">Multiple choice</a></nav>' +
     '<section id="recall"></section>'));
 
-  const { formulas, explain } = await load('./content/recall.json');
-  const lectureOf = new Map(sections.map((s) => [s.id, s.lecture]));
-  const associate = (item) => ({ ...item, lecture: lectureOf.get(item.section) });
   const overrides = new Map(Object.entries(await load('./content/calculation-overrides.json')));
   const calculate = (await load('./study.json')).slice(1).flatMap(({ chapter, quiz }) =>
     quiz.flatMap(([prompt, answers, correct, why], i) => {
@@ -282,7 +347,7 @@ export async function buildStatistics(target) {
     }));
   if (overrides.size) throw new Error('Unknown calculation override IDs: ' + [...overrides.keys()].join(', '));
   await writeFile(join(target, 'recall.json'), JSON.stringify({
-    formulas: formulas.map((item) => ({ ...associate(item), tex: tex(item.tex, true), options: item.options.map((opt) => tex(opt, true)),
+    formulas: formulas.map((item) => ({ ...item, name: escape(item.name), vi: escape(item.vi), tex: tex(item.tex, true), options: item.options.map((opt) => tex(opt, true)),
       cue: rich(item.cue), symbols: rich(item.symbols), why: rich(item.why), trap: rich(item.trap) })),
     explain: explain.map((item) => ({ ...associate(item), prompt: rich(item.prompt), options: item.options.map(rich),
       model: rich(item.model), why: rich(item.why) })),

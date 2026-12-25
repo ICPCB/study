@@ -1,0 +1,55 @@
+2|whisker / fence / outlier|râu / hàng rào / giá trị ngoại lệ
+3|at least|ít nhất
+3|at most|nhiều nhất
+3|more than / fewer than|nhiều hơn / ít hơn
+3|given that|biết rằng
+3|either / both / neither|ít nhất một / cả hai / không biến cố nào
+3|without replacement|không hoàn lại
+3|mutually exclusive|xung khắc
+3|relative frequency|tần suất tương đối
+3|prior / posterior|xác suất tiên nghiệm / xác suất hậu nghiệm
+3|false positive|dương tính giả
+4|by the fifth attempt|chậm nhất ở lần thử thứ năm
+4|discrete random variable|biến ngẫu nhiên rời rạc
+4|expected value / variance|kỳ vọng / phương sai
+4|waiting time / failure rate|thời gian chờ / tốc độ hỏng
+5|within|trong vòng
+5|exceeded by|bị vượt quá bởi
+5|otherwise|ở các trường hợp còn lại
+5|approximate|tính gần đúng
+5|continuity correction|hiệu chỉnh liên tục
+6|joint / marginal distribution|phân phối đồng thời / phân phối biên
+6|covariance / correlation|hiệp phương sai / tương quan
+7|sample mean / standard error|trung bình mẫu / sai số chuẩn
+7|bias / unbiased|độ chệch / không chệch
+7|maximum likelihood|hợp lý cực đại
+8|confidence interval / confidence level|khoảng tin cậy / mức tin cậy
+8|bound / margin of error|cận / sai số biên
+8|known / unknown standard deviation|độ lệch chuẩn đã biết / chưa biết
+8|degrees of freedom|bậc tự do
+8|proportion / defective|tỷ lệ / bị lỗi
+8|finite-population correction|hiệu chỉnh tổng thể hữu hạn
+9|null / alternative hypothesis|giả thuyết không / giả thuyết đối
+9|upper-tailed / lower-tailed|đuôi phải / đuôi trái
+9|exceeds / differs from|vượt / khác
+9|reject / fail to reject|bác bỏ / không bác bỏ
+9|statistical power|lực kiểm định
+9|significance level|mức ý nghĩa
+10|independent samples|mẫu độc lập
+10|matched or paired|ghép cặp
+10|common variance|phương sai chung
+10|equal sample sizes|cỡ mẫu bằng nhau
+10|pooled estimate|ước lượng gộp
+10|by more than|chênh hơn
+10|rank sum|tổng hạng
+10|tied ranks|hạng bằng nhau
+10|cutoff / reciprocal|ngưỡng / nghịch đảo
+11|fitted value|giá trị dự báo theo đường hồi quy
+11|residual|phần dư
+11|slope / intercept|hệ số góc / hệ số chặn
+11|one new response|một đáp ứng mới
+11|response / predictor|biến đáp ứng / biến giải thích
+12|within / between groups|trong / giữa các nhóm
+12|treatment / replication|nghiệm thức / lặp độc lập
+12|sum of squares / mean square|tổng bình phương / bình phương trung bình
+12|reject equal means|bác bỏ giả thuyết các trung bình bằng nhau

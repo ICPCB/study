@@ -1,0 +1,198 @@
+[
+  {
+    "id": "stat",
+    "title": "Một biến, từng quan sát",
+    "section": "L02-S04",
+    "when": "Tính trung bình mẫu, độ lệch chuẩn và tổng từ dữ liệu thô.",
+    "steps": [
+      "[SHIFT] [MENU (SETUP)] [▼] [Statistics] [Off] trước khi nhập; sau đó bấm [MENU] [Statistics] [=] [1-Variable].",
+      "Nhập cột x: 31, 25, 55, 24, 29, 27, 32, 26, 25, 30, 28, 26. Bấm [=] sau mỗi giá trị.",
+      "[OPTN] [1-Variable Calc]. Đọc $\\bar x,\\sum x,\\sum x^2,\\sigma_x$, rồi bấm [▼] để đọc $s_x,n$."
+    ],
+    "expected": "$n=12$, $\\bar x\\approx29.83333333$, $s_x\\approx8.321203293$, $\\sigma_x\\approx7.966945602$, $\\sum x=358$, $\\sum x^2=11442$.",
+    "exam": "Viết công thức trung bình và công thức độ lệch chuẩn mẫu với mẫu số $n-1$, rồi thế số.",
+    "slip": "Dùng $s_x$ cho mẫu. Với $n$ lẻ, tứ phân vị của máy có thể khác quy tắc chia đôi và bỏ trung vị của môn."
+  },
+  {
+    "id": "freq",
+    "title": "Một biến, có tần số",
+    "section": "L08-S02",
+    "when": "Tính trung bình và độ lệch chuẩn từ bảng tần số, kể cả dữ liệu ghép lớp.",
+    "steps": [
+      "[SHIFT] [MENU (SETUP)] [▼] [Statistics] [On] để bật cột Freq trước khi nhập.",
+      "[MENU] [Statistics] [=] [1-Variable]. Nhập cột x: 145, 152.5, 157.5, 165 (bấm [=] sau mỗi ô). Dùng phím mũi tên [▶] và [▲] về dòng 1 cột Freq, nhập 4, 7, 9, 7 và bấm [=] sau từng ô.",
+      "[OPTN] [1-Variable Calc]. Đọc $\\bar x$, $\\sum x$, $\\sum x^2$, $\\sigma_x$, rồi bấm [▼] để đọc $s_x$ và $n$."
+    ],
+    "expected": "$n=27$, $\\sum x=4220$, $\\bar x\\approx156.2962963$, $s_x\\approx6.663995191$.",
+    "exam": "Ghi rõ thay mỗi lớp bằng điểm giữa, rồi viết $\\bar x=\\sum f_i m_i/\\sum f_i$.",
+    "slip": "Cỡ mẫu là tổng tần số. Thay đổi cài đặt Statistics sẽ xóa bảng đang nhập."
+  },
+  {
+    "id": "regression",
+    "title": "Hồi quy hai biến",
+    "section": "L11-S03",
+    "when": "Lấy hệ số chặn, hệ số góc, tương quan và các tổng đã định tâm.",
+    "steps": [
+      "Đặt [SHIFT] [MENU (SETUP)] [▼] [Statistics] [Off], rồi bấm [MENU] [Statistics] [=] [y=a+bx].",
+      "Nhập cột x: 1, 2, 3, 4, 5, 6 (bấm [=] sau mỗi ô), dùng [▶] và [▲] về dòng 1 cột y rồi nhập 2, 3, 5, 4, 6, 7 (bấm [=] sau từng ô).",
+      "Bấm [OPTN] [Regression Calc] để đọc $a,b,r$. Bấm [AC] rồi [OPTN] [2-Variable Calc] (cuộn bằng [▼]) để đọc các tổng thô. Chuyển sang [MENU] [Calculate] [=] để tính $S_{xx}=\\sum x^2-(\\sum x)^2/n$, $S_{xy}=\\sum xy-(\\sum x)(\\sum y)/n$, $S_{yy}=\\sum y^2-(\\sum y)^2/n$."
+    ],
+    "expected": "$a=1.2$, $b\\approx0.9428571429$, $r\\approx0.9428571429$; $S_{xx}=S_{yy}=17.5$, $S_{xy}=16.5$.",
+    "exam": "Ghi $\\hat y=a+bx$ và trình bày cách lấy các tổng đã định tâm.",
+    "slip": "Một hàng là một cặp. Máy ghi $a$ là hệ số chặn."
+  },
+  {
+    "id": "count",
+    "title": "Tổ hợp, chỉnh hợp và giai thừa",
+    "section": "L03-S03",
+    "when": "Đếm cách chọn có hoặc không xét thứ tự.",
+    "steps": [
+      "[MENU] [Calculate] [=].",
+      "Với tổ hợp nhập [7] [SHIFT] [÷ (nCr)] [2] [=]. Với chỉnh hợp nhập [7] [SHIFT] [× (nPr)] [2] [=].",
+      "Với giai thừa nhập [7] [SHIFT] [x⁻¹ (x!)] [=]."
+    ],
+    "expected": "$21$, $42$ và $5040$.",
+    "exam": "Nêu vì sao thứ tự được xét hoặc bỏ qua rồi viết biểu thức đếm tương ứng.",
+    "slip": "Nhập số phần tử trước, số chọn sau."
+  },
+  {
+    "id": "pmf",
+    "title": "Kỳ vọng và phương sai từ bảng xác suất",
+    "section": "L04-S03",
+    "when": "Tính hai mômen từ hàm khối xác suất.",
+    "steps": [
+      "[MENU] [Calculate] [=]. Ghép từng giá trị 0, 1, 2 với xác suất tương ứng 0.4, 0.4, 0.2.",
+      "Nhập $0(0.4)+1(0.4)+2(0.2)$ rồi [=] (bấm [S⇔D] nếu đang ở dạng phân số). Lặp lại với $0^2,1^2,2^2$.",
+      "Từ kết quả mômen hai, nhập [Ans] rồi trừ bình phương kỳ vọng và bấm [=] (rồi [S⇔D] nếu cần)."
+    ],
+    "expected": "$E(X)=0.8$, $E(X^2)=1.2$, $V(X)=0.56$.",
+    "exam": "Viết $E(X)=\\sum x f(x)$ và $V(X)=E(X^2)-[E(X)]^2$.",
+    "slip": "Không nhập xác suất thập phân vào cột Freq."
+  },
+  {
+    "id": "binomial",
+    "title": "Binomial PD và Binomial CD",
+    "section": "L04-S05",
+    "when": "Tính xác suất đúng $x$ hoặc không quá $x$ thành công trong $N$ lần thử độc lập.",
+    "steps": [
+      "[MENU] [Distribution] [=] [Binomial PD] [Variable].",
+      "Điền theo thứ tự x = 2, N = 8, p = 0.10, bấm [=] sau mỗi ô rồi [=] để tính.",
+      "Từ màn hình kết quả, bấm [OPTN] [Select Type] [▼] [Binomial CD] [Variable] và nhập lại cùng ba giá trị (bấm [=] sau mỗi ô rồi [=] để tính) để đối chiếu xác suất tích lũy."
+    ],
+    "expected": "PD $\\approx0.14880348$; CD $\\approx0.96190821$.",
+    "exam": "Ghi $P(X=2)$ cho PD và $P(X\\le2)$ cho CD.",
+    "slip": "Nếu cần $P(X\\ge2)$, lấy một trừ CD tại 1."
+  },
+  {
+    "id": "poisson",
+    "title": "Poisson PD và Poisson CD",
+    "section": "L04-S08",
+    "when": "Tính xác suất đúng hoặc không quá một số lần xuất hiện trong khoảng quan sát.",
+    "steps": [
+      "[MENU] [Distribution] [=] [▼] [Poisson PD] [Variable].",
+      "Điền x = 2, rồi λ = 1.5; bấm [=] sau từng ô rồi [=] để tính.",
+      "Từ màn hình kết quả, bấm [OPTN] [Select Type] [▼] [Poisson CD] [Variable] và nhập lại x = 2, λ = 1.5 (bấm [=] sau từng ô rồi [=]) để tìm $P(X\\le2)$."
+    ],
+    "expected": "PD $\\approx0.2510214302$; CD $\\approx0.8088468305$.",
+    "exam": "Ghi rõ tham số trong nửa mét là $3(0.5)=1.5$ rồi ghi biến cố cần tính.",
+    "slip": "Trường λ là số lần xuất hiện trung bình trong khoảng, không phải tốc độ theo mỗi mét."
+  },
+  {
+    "id": "waiting",
+    "title": "Phân phối hình học và nhị thức âm",
+    "section": "L04-S06",
+    "when": "Tính xác suất thành công đầu tiên hoặc thành công thứ $r$ ở lần thử $x$.",
+    "steps": [
+      "[MENU] [Calculate] [=]. Với xác suất thành công 0.25, nhập $(1-0.25)^{4-1}(0.25)$ rồi [=] (bấm [S⇔D] nếu cần).",
+      "Cho thành công thứ ba ở lần thứ sáu, dùng [SHIFT] [÷ (nCr)] để nhập tổ hợp trong $\\binom52(0.25)^3(0.75)^3$.",
+      "Bấm [=] và đổi sang thập phân bằng [S⇔D] nếu cần."
+    ],
+    "expected": "Hình học $\\approx0.10546875$; nhị thức âm $\\approx0.06591796875$.",
+    "exam": "Ghi rõ $X$ đếm số lần thử gồm cả lần cuối. Dùng $\\binom{x-1}{r-1}$ trong công thức nhị thức âm.",
+    "slip": "Lần cuối bắt buộc thành công."
+  },
+  {
+    "id": "hypergeo",
+    "title": "Phân phối siêu bội",
+    "section": "L04-S07",
+    "when": "Đếm xác suất khi lấy mẫu không hoàn lại.",
+    "steps": [
+      "[MENU] [Calculate] [=].",
+      "Dùng [SHIFT] [÷ (nCr)] nhập $(\\binom41\\times\\binom82)\\div\\binom{12}3$.",
+      "Bấm [=], rồi [S⇔D] nếu cần số thập phân."
+    ],
+    "expected": "$\\frac{28}{55}\\approx0.5090909091$.",
+    "exam": "Viết rõ chọn một chip lỗi và hai chip tốt, chia cho số cách chọn ba chip bất kỳ.",
+    "slip": "Dùng dấu ngoặc để tử số gồm cả hai tổ hợp."
+  },
+  {
+    "id": "normal",
+    "title": "Normal CD và xác suất đuôi",
+    "section": "L05-S05",
+    "when": "Tính xác suất giữa hai cận hoặc ở một đuôi của phân phối chuẩn.",
+    "steps": [
+      "[MENU] [Distribution] [=] [Normal CD].",
+      "Điền theo thứ tự Lower = 47, Upper = 56, σ = 3, μ = 50. Bấm [=] sau mỗi trường rồi [=] để tính.",
+      "Bấm [=] để quay lại màn hình nhập. Cho đuôi trái tại 47, nhập Lower = [(-)] [1] [×10ˣ] [9] [9] ($-10^{99}$), Upper = 47 (giữ nguyên σ = 3, μ = 50), bấm [=] đến khi hiện kết quả. Với đuôi phải, đặt Lower ở ngưỡng và Upper = [1] [×10ˣ] [9] [9] ($10^{99}$)."
+    ],
+    "expected": "Giữa hai cận $\\approx0.8185946141$; đuôi trái $\\approx0.1586552539$.",
+    "exam": "Ghi biến cố và chuẩn hóa cận hoặc ghi rõ dùng hàm phân phối chuẩn.",
+    "slip": "Máy hỏi $\\sigma$ trước $\\mu$. Trong $N(50,9)$, 9 là phương sai nên nhập $\\sigma=3$. Số làm tròn từ bảng có thể khác chữ số cuối."
+  },
+  {
+    "id": "inverse",
+    "title": "Inverse Normal và giá trị tới hạn",
+    "section": "L05-S05",
+    "when": "Đổi diện tích tích lũy bên trái thành phân vị chuẩn hoặc giá trị tới hạn $z_\\alpha$.",
+    "steps": [
+      "[MENU] [Distribution] [=] [Inverse Normal].",
+      "Ngưỡng có 10% nằm phía trên: nhập Area = 0.90, σ = 3, μ = 50. Bấm [=] sau mỗi trường rồi [=] để tính.",
+      "Bấm [=] để quay lại màn hình nhập; muốn $z_{0.025}$, nhập Area = 0.975, σ = 1, μ = 0, bấm [=] sau mỗi trường rồi [=] để tính."
+    ],
+    "expected": "Ngưỡng $\\approx53.8446547$; $z_{0.025}\\approx1.959963985$.",
+    "exam": "Ghi $P(X\\le x)=0.90$ hoặc $P(Z>z_{0.025})=0.025$.",
+    "slip": "Area là diện tích bên trái. Với khoảng hai phía, chia diện tích ngoài khoảng cho hai trước khi tìm ngưỡng."
+  },
+  {
+    "id": "integration",
+    "title": "Tích phân cho mật độ, CDF và mômen",
+    "section": "L05-S03",
+    "when": "Lấy diện tích dưới mật độ hoặc kỳ vọng của biến liên tục.",
+    "steps": [
+      "[MENU] [Calculate] [=] [∫]. Trong mẫu tích phân điền biểu thức theo x và cận dưới, cận trên; di chuyển giữa các ô bằng phím mũi tên.",
+      "Với $f(x)=3x^2$ trên $(0,1)$, tính diện tích với biểu thức $3x^2$ và cận 0, 1. Đổi cận trên thành 0.5 để tính CDF tại 0.5.",
+      "Dùng biểu thức $3x^3$ rồi $3x^4$, cả hai dùng cận 0, 1. Bấm [=] sau khi nhập từng tích phân. Dùng mômen hai trừ bình phương mômen một."
+    ],
+    "expected": "Diện tích $1$; $F(0.5)=0.125$; $E(X)=0.75$; $E(X^2)=0.6$; $V(X)=0.0375$.",
+    "exam": "Viết tích phân với cận thuộc miền mật độ rồi ghi kết quả.",
+    "slip": "CDF cộng diện tích từ bên trái miền giá trị. Tích phân số cần cận cụ thể, không trả về công thức theo biến."
+  },
+  {
+    "id": "memory",
+    "title": "Lưu A, B và dùng Ans",
+    "section": "L05-S03",
+    "when": "Giữ chữ số trong các phép tính nhiều bước.",
+    "steps": [
+      "[MENU] [Calculate] [=]. Tính $3/4$ và bấm [=]. Dùng [STO] rồi phím có chữ A. Tính $3/5$ và bấm [=], rồi dùng [STO] và phím có chữ B.",
+      "Nhập biến B và A bằng [ALPHA] cùng phím mang tên biến. Bấm [=] (rồi [S⇔D] nếu đang ở dạng phân số) để đọc $B-A^2$.",
+      "Ngay sau đó, nhập [√] [Ans] [=] (rồi [S⇔D] nếu cần) để lấy độ lệch chuẩn dạng thập phân."
+    ],
+    "expected": "Phương sai $0.0375$; độ lệch chuẩn $\\approx0.1936491673$.",
+    "exam": "Ghi $V(X)=E(X^2)-[E(X)]^2$ rồi lấy căn khi cần độ lệch chuẩn.",
+    "slip": "Phép tính mới thay giá trị Ans. Dùng A hoặc B nếu còn cần giá trị sau nhiều bước."
+  },
+  {
+    "id": "anova",
+    "title": "Tổng theo nhóm cho ANOVA",
+    "section": "L12-S04",
+    "when": "Lấy tổng và tổng bình phương của mỗi nhóm để lập bảng ANOVA.",
+    "steps": [
+      "Đặt [SHIFT] [MENU (SETUP)] [▼] [Statistics] [Off], rồi bấm [MENU] [Statistics] [=] [1-Variable].",
+      "Nhập lần lượt từng nhóm riêng: $(1,2,3)$, $(4,5,6)$, $(4,4,7)$ (bấm [=] sau mỗi số). Sau mỗi nhóm, bấm [OPTN] [1-Variable Calc] (cuộn bằng [▼]) để chép $n,\\sum x,\\sum x^2$; sau đó bấm [OPTN] [Data] rồi [OPTN] [Editor] [Delete All] để xóa dữ liệu cũ trước khi nhập nhóm tiếp theo.",
+      "Bấm [MENU] [Calculate] [=], cộng các tổng và dùng $\\sum_i T_i^2/n_i$ và $T^2/N$ để tính các tổng bình phương."
+    ],
+    "expected": "Các cặp tổng và tổng bình phương: $(6,14)$, $(15,77)$, $(15,81)$. Tổng chung $T=36$, $\\sum x^2=172$.",
+    "exam": "Ghi bảng tổng theo nhóm rồi tính tổng bình phương, bậc tự do, bình phương trung bình và F.",
+    "slip": "Phân biệt $\\sum x^2$ với $(\\sum x)^2$. Tra mốc F bằng bảng."
+  }
+]
