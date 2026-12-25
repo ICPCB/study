@@ -1,0 +1,35 @@
+{
+  "C-L04-Q04": {
+    "why": "The expected number of trials through the first success is $1/p=4$. Lưu ý — Tính cả lần thử thành công."
+  },
+  "C-L03-Q03": {
+    "why": "$0.12/0.3=0.4$. Lưu ý — Chia cho xác suất $P(B)$."
+  },
+  "C-L10-Q05": {
+    "why": "Both $\\bar d$ and $t$ change sign, while $|t|$ stays the same. Khi đổi thứ tự lấy hiệu, hãy đảo chiều đối thuyết một phía để giữ nguyên câu hỏi và kết luận."
+  },
+  "C-L12-Q01": {
+    "prompt": "What does rejection in a one-way ANOVA provide evidence for?"
+  },
+  "C-L02-Q07": {
+    "prompt": "For data 1, 2, 4, 8, 10, exclude the overall median before taking the median of the lower half. Enter the first quartile as a decimal."
+  },
+  "C-L04-Q01": {
+    "prompt": "A simple random sample of 5 parts is drawn without replacement from 20 parts containing 4 defective parts. Which model gives the exact count of defective parts?"
+  },
+  "C-L06-Q06": {
+    "prompt": "For multinomial counts in distinct categories $i\\ne j$ with probabilities $p_i,p_j$ in $n$ trials, what is their covariance?"
+  },
+  "C-L10-Q09": {
+    "prompt": "Two independent samples have sample variances 4 and 9 and sizes 16 and 36. Enter the squared estimated standard error for their mean difference using separate variances."
+  },
+  "C-L03-Q02": {
+    "why": "Their intersection is empty, so $P(A\\cap B)=0$, while $P(A)P(B)>0$. Hai biến cố xung khắc có xác suất dương thì phụ thuộc."
+  },
+  "C-L04-Q03": {
+    "why": "Twenty minutes is one third of an hour, so $\\lambda t=3(1/3)=1$. Đổi thời gian sang giờ trước khi nhân với tốc độ."
+  },
+  "C-L08-Q08": {
+    "why": "$df=n-1=20$. Hồi quy tuyến tính đơn có hệ số chặn dùng $n-2$ bậc tự do cho phần dư."
+  }
+}

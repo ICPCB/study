@@ -1,0 +1,116 @@
+:root {
+  color-scheme: light;
+  --ink: #1b2a41;
+  --teal: #0b6e75;
+  --tint: #e6f1f1;
+  --mistake: #a63d1f;
+  --muted: #5b6673;
+  --rule: #c9d1d6;
+  --page: #fff;
+  --sans: "Helvetica Neue", Helvetica, Arial, sans-serif;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; color: var(--ink); background: var(--page); font: 18px/1.6 Palatino, "Palatino Linotype", "Book Antiqua", serif; }
+.shell { width: min(100% - 40px, 760px); margin-inline: auto; }
+header { border-bottom: 1px solid var(--teal); }
+.header, .header nav, .actions { display: flex; align-items: center; flex-wrap: wrap; gap: 12px; }
+.header { justify-content: space-between; min-height: 64px; }
+.brand { display: inline-flex; gap: 8px; align-items: center; font-weight: 700; text-decoration: none; }
+nav, h1, h2, h3, h4, h5, button, select, input, label, summary, aside, footer, .row, .button, .lecture-number { font-family: var(--sans); }
+main { padding-block: 34px 52px; }
+h1, h2, h3, h4, h5 { line-height: 1.22; }
+h1 { font-size: clamp(2rem, 5vw, 3rem); margin: 0 0 .4em; letter-spacing: -.035em; }
+h2 { margin: 1.8em 0 .55em; font-size: 1.5rem; }
+h3 { font-size: 1.15rem; margin: 1.6em 0 .5em; }
+h4, h5 { font-size: 1rem; margin-block: 1.2em .35em; }
+p { margin-block: .65em; }
+a { color: var(--teal); text-underline-offset: .18em; }
+:focus-visible { outline: 3px solid var(--teal); outline-offset: 3px; }
+button, .button, select, input:not([type="checkbox"]) {
+  min-height: 44px; max-width: 100%; border: 1px solid var(--teal); border-radius: 4px;
+  background: var(--page); color: var(--ink); padding: 8px 13px; font-size: 1rem;
+}
+a.button { display: inline-flex; align-items: center; text-decoration: none; }
+button, select, summary, .check { cursor: pointer; }
+button:disabled { cursor: default; }
+.primary, button[aria-pressed="true"] { background: var(--teal); color: var(--page); }
+nav a, .row { min-height: 44px; display: inline-flex; align-items: center; }
+nav a[aria-current] { font-weight: 700; text-decoration-thickness: 2px; }
+.row { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 16px; padding: 13px 0; border-top: 1px solid var(--rule); text-decoration: none; font-weight: 600; }
+.row:hover { text-decoration: underline; }
+.row span + span, footer, .lecture-number { color: var(--muted); font-size: .9rem; font-weight: 400; }
+footer { border-top: 1px solid var(--teal); padding-block: 15px 24px; }
+.lecture-shell { width: min(100% - 40px, 1000px); }
+.reading { min-width: 0; max-width: 720px; margin-inline: auto; }
+.contents { display: flex; flex-wrap: wrap; gap: 0 12px; margin-bottom: 24px; }
+.jump:not([hidden]) + .topic { margin-top: 24px; }
+.lecture:has(.jump:not([hidden])) .contents { display: none; }
+.jump select { display: block; width: 100%; }
+.topic { border-top: 1px solid var(--teal); margin-block: 32px; scroll-margin-top: 12px; overflow-wrap: anywhere; }
+.topic h2 { margin-top: 22px; }
+.topic h2 span { display: block; font-size: .9rem; color: var(--teal); margin-bottom: .35em; }
+.formula { padding: 10px 14px; background: var(--tint); border-radius: 4px; }
+.wide { overflow-x: auto; max-width: 100%; }
+.katex-display { margin: .65em 0; }
+table { border-collapse: collapse; font-size: .95em; }
+th, td { border-bottom: 1px solid var(--rule); padding: 7px 10px; text-align: left; }
+aside { font-size: .96rem; border-left: 2px solid var(--mistake); padding-left: 12px; margin-block: 20px; }
+aside strong, .wrong { color: var(--mistake); }
+.right { color: var(--teal); }
+details { border-top: 1px solid var(--rule); }
+details:last-of-type { border-bottom: 1px solid var(--rule); }
+summary { min-height: 44px; padding: 10px 2px; color: var(--teal); }
+.topic .actions { margin-top: 12px; }
+figure { margin: 14px 0; }
+figure svg { width: 100%; height: auto; max-height: 230px; }
+svg text { font: 15px var(--sans); text-anchor: middle; fill: var(--ink); }
+.plot-lines { stroke: var(--teal); stroke-width: 2; fill: var(--page); }
+.region { fill: var(--tint); }
+.axes { fill: none; stroke: var(--muted); }
+.outlier { fill: var(--mistake); }
+.residual { fill: var(--teal); }
+#recall-controls, #modes { margin-block: 16px; }
+.check { min-height: 44px; display: inline-flex; align-items: center; gap: 6px; }
+#recall { border-top: 1px solid var(--teal); padding-top: 12px; }
+.option-list { display: grid; gap: 8px; margin-block: 16px; }
+.option-list button { width: 100%; min-width: 0; text-align: left; overflow-x: auto; }
+#recall h2 { margin: 12px 0; }
+#recall > .actions { margin-top: 18px; }
+@media (min-width: 1000px) {
+  .lecture { display: grid; grid-template-columns: 220px minmax(0, 720px); gap: 32px; }
+  .lecture .contents { display: block; position: sticky; top: 14px; align-self: start; max-height: calc(100vh - 28px); overflow: auto; }
+  .contents a { display: flex; padding: 5px 3px; font-size: .88rem; }
+  .reading { margin-inline: 0; }
+  .jump { display: none; }
+}
+@media (max-width: 699px) {
+  body { font-size: 17px; }
+  .shell, .lecture-shell { width: calc(100% - 32px); }
+  main { padding-block: 24px 40px; }
+}
+@media print {
+  header, nav, button, .button, .jump, footer { display: none !important; }
+  .lecture { display: block; }
+  .shell { width: 100%; }
+}
+
+select {
+  appearance: none;
+  height: 44px;
+  padding-right: 34px;
+  background: var(--page) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='m1 1 5 5 5-5' fill='none' stroke='%230b6e75' stroke-width='2'/%3E%3C/svg%3E") no-repeat right 12px center;
+}
+.check { padding: 0 8px; }
+.check:focus-within { outline: 3px solid var(--teal); outline-offset: 3px; }
+.check input { width: 18px; height: 18px; margin: 0; accent-color: var(--teal); }
+.equation-mobile { display: none; }
+@media (max-width: 699px) {
+  .equation-desktop { display: none; }
+  .equation-mobile { display: block; }
+  .equation-mobile .katex { font-size: 1em; }
+  .equation-mobile .katex-display > .katex { min-width: max-content; }
+}
+figure:has(.fences) svg { max-height: none; max-width: 540px; display: block; }
+.fences { stroke: var(--mistake); stroke-dasharray: 4 3; }
+figcaption { color: var(--muted); font: .91rem/1.5 var(--sans); }

@@ -1,0 +1,107 @@
+import assert from 'node:assert/strict';
+import { readFile, readdir } from 'node:fs/promises';
+import test from 'node:test';
+import { boxSummary, buildStatistics, splitDisplay } from './build.mjs';
+import { mkdtemp, rm } from 'node:fs/promises';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+
+const source = async (name) => JSON.parse(await readFile(new URL('./content/' + name, import.meta.url), 'utf8'));
+const sections = await source('sections.json');
+const { formulas, explain } = await source('recall.json');
+const sectionIDs = new Set(sections.map(({ id }) => id));
+const forbidden = /slides?\b|lecturer|moodle|onedrive|thach|stated focus|61CSE214/i;
+const sealedID = /(?:^|[^A-Za-z0-9])(?:A|B)-\d+/m;
+const excluded = new Set(['L08-S06', 'L09-S08', 'L10-S05', 'L12-S02', 'L12-S06']);
+for (let lecture = 3; lecture <= 12; lecture++) {
+  excluded.add('L' + String(lecture).padStart(2, '0') + '-S01');
+}
+const extraFormulas = ['L04-S06', 'L05-S05', 'L05-S07', 'L08-S05', 'L08-S07', 'L09-S04', 'L11-S03', 'L11-S06'];
+const focusIDs = sections.filter((section) => section.formula.length).map(({ id }) => id);
+
+test('public sections and recall content cover the specified course sections', () => {
+  assert.equal(sections.length, 75);
+  assert.equal(sectionIDs.size, 75);
+  assert.equal(focusIDs.length, 71);
+  assert.equal(formulas.length, 64);
+  assert.equal(explain.length, 71);
+  assert.deepEqual(formulas.map(({ id }) => id).sort(), [
+    ...focusIDs.filter((id) => !excluded.has(id)).map((id) => 'F-' + id),
+    ...extraFormulas.map((id) => 'F-' + id + '-2'),
+  ].sort());
+  assert.deepEqual(explain.map(({ section }) => section).sort(), [...focusIDs].sort());
+  const ids = [...sectionIDs, ...formulas.map(({ id }) => id), ...explain.map(({ id }) => id)];
+  assert.equal(new Set(ids).size, ids.length);
+  assert.doesNotMatch(ids.join('\n'), sealedID);
+  for (const deck of [formulas, explain]) {
+    const positions = [0, 0, 0, 0];
+    for (const item of deck) {
+      assert.ok(sectionIDs.has(item.section), item.id);
+      assert.equal(item.options.length, 4, item.id);
+      assert.equal(new Set(item.options).size, 4, item.id);
+      assert.ok(Number.isInteger(item.correct) && item.correct >= 0 && item.correct < 4, item.id);
+      positions[item.correct]++;
+      if (item.tex) assert.equal(item.options[item.correct], item.tex, item.id);
+    }
+    assert.ok(positions.every((count) => count <= deck.length * .4));
+  }
+  let shortest = 0;
+  let longest = 0;
+  for (const { id, options, correct } of explain) {
+    const lengths = options.map((option) => option.length);
+    const mean = lengths.reduce((sum, length) => sum + length, 0) / lengths.length;
+    assert.ok(lengths.every((length) => length >= .75 * mean && length <= 1.25 * mean), id);
+    shortest += Number(lengths[correct] === Math.min(...lengths));
+    longest += Number(lengths[correct] === Math.max(...lengths));
+  }
+  assert.ok(shortest <= 25, 'Correct option is shortest in ' + shortest + ' items');
+  assert.ok(longest <= 25, 'Correct option is longest in ' + longest + ' items');
+  assert.ok(explain.every(({ prompt }) => /^(Explain why|Why|What does .+ mean|Which method .+ and why)/.test(prompt)));
+});
+
+test('mobile equation splits preserve nested TeX and conditions', () => {
+  const nested = '\\frac{a\\quad b}{c}\\quad \\left(x\\qquad y\\right)\\qquad z';
+  assert.deepEqual(splitDisplay(nested), ['\\frac{a\\quad b}{c}', '\\left(x\\qquad y\\right)', 'z']);
+  const aligned = '\\begin{align*} a&=b\\quad c\\end{align*}';
+  assert.deepEqual(splitDisplay(aligned), [aligned]);
+  const withCondition = 'F(x)=1-e^{-x},\\quad x\\ge0';
+  assert.deepEqual(splitDisplay(withCondition + '\\qquad E(X)=1'), [withCondition, 'E(X)=1']);
+});
+
+test('box plots retain observed endpoints and the point exactly on a fence', () => {
+  assert.deepEqual(boxSummary([31,25,55,24,29,27,32,26,25,30,28,26]),
+    { q1: 25.5, q2: 27.5, q3: 30.5, low: 24, high: 32, outliers: [55] });
+  assert.deepEqual(boxSummary([0,1,2,3,4,5,11]),
+    { q1: 1, q2: 3, q3: 5, low: 0, high: 11, outliers: [] });
+});
+
+test('generated Statistics HTML and recall data pass content checks', async (t) => {
+  const dir = await mkdtemp(join(tmpdir(), 'study-statistics-test-'));
+  t.after(() => rm(dir, { recursive: true, force: true }));
+  await buildStatistics(dir);
+  const paths = (await readdir(dir, { recursive: true })).filter((path) => /(?:\.html|recall\.json)$/.test(path));
+  assert.equal(paths.length, 14);
+  const scan = (html, path) => {
+    const visible = html.replace(/<annotation\b[^>]*>[\s\S]*?<\/annotation>/g, '').replace(/<[^>]*>/g, '');
+    assert.doesNotMatch(visible, /[$\\]/, path);
+  };
+  for (const path of paths) {
+    const data = await readFile(join(dir, path), 'utf8');
+    for (const pattern of [forbidden, sealedID, /katex-error/]) assert.doesNotMatch(data, pattern, path);
+    assert.doesNotMatch(data, /``|(?:'|&#39;){2}/, path);
+    if (path.endsWith('.html')) scan(data, path);
+    else {
+      const rendered = JSON.parse(data);
+      assert.deepEqual(Object.values(rendered).map((deck) => deck.length), [64, 71, 84]);
+      const ids = Object.values(rendered).flat().map(({ id }) => id);
+      assert.equal(new Set(ids).size, ids.length);
+      for (const item of Object.values(rendered).flat()) {
+        for (const value of Object.values(item).flat()) if (typeof value === 'string') scan(value, item.id);
+      }
+      for (const item of rendered.calculate) {
+        assert.ok(item.correct === null ? item.options.length > 0 && item.options.includes(item.answer) :
+          item.options.length === 4 && new Set(item.options).size === 4 && item.correct in item.options, item.id);
+      }
+    }
+  }
+});
