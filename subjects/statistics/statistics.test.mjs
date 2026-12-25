@@ -10,7 +10,7 @@ const source = async (name) => JSON.parse(await readFile(new URL('./content/' + 
 const sections = await source('sections.json');
 const { formulas, explain } = await source('recall.json');
 const sectionIDs = new Set(sections.map(({ id }) => id));
-const forbidden = /slides?\b|lecturer|moodle|onedrive|thach|stated focus|61CSE214/i;
+const forbidden = /slides?\b|lecturer|moodle|onedrive|thach|stated focus|61CSE214|\bDay\s+[1-7]\b/i;
 const sealedID = /(?:^|[^A-Za-z0-9])(?:A|B)-\d+/m;
 const excluded = new Set(['L08-S06', 'L09-S08', 'L10-S05', 'L12-S02', 'L12-S06']);
 for (let lecture = 3; lecture <= 12; lecture++) {
@@ -18,6 +18,38 @@ for (let lecture = 3; lecture <= 12; lecture++) {
 }
 const extraFormulas = ['L04-S06', 'L05-S05', 'L05-S07', 'L08-S05', 'L08-S07', 'L09-S04', 'L11-S03', 'L11-S06'];
 const focusIDs = sections.filter((section) => section.formula.length).map(({ id }) => id);
+
+test('full lessons and the bilingual reference cover the release scope', async () => {
+  const lessons = await source('lessons.json');
+  const required = sections.filter(({ lecture }) => lecture === 7 || lecture === 8);
+  for (const { id } of required) assert.ok(lessons[id]?.length, id);
+  const formulaNames = await source('formula-names.json');
+  assert.deepEqual(Object.keys(formulaNames).sort(), formulas.map(({ id }) => id).sort());
+  for (const { id, name } of formulas) {
+    assert.ok(name.trim(), id);
+    assert.equal(formulaNames[id].length, 2, id);
+    for (const field of formulaNames[id]) assert.ok(field.trim(), id);
+  }
+  const symbols = (await readFile(new URL('./content/symbols.tsv', import.meta.url), 'utf8')).trim().split('\n');
+  for (const row of symbols) {
+    const [lecture, ...fields] = row.split('|');
+    assert.ok(Number(lecture) >= 2 && Number(lecture) <= 12, row);
+    assert.equal(fields.length, 4, row);
+    assert.ok(fields.every((field) => field.trim()), row);
+  }
+  const tasks = await source('calculator.json');
+  assert.equal(tasks.length, 14);
+  for (const item of tasks) {
+    assert.ok(sectionIDs.has(item.section), item.id);
+    assert.ok(item.steps.length >= 2 && item.steps.every((step) => step.trim()), item.id);
+    assert.match(item.expected, /\d/, item.id);
+    assert.ok(item.when && item.exam && item.slip, item.id);
+  }
+  for (const path of ['./README.md', '../../README.md']) {
+    const readme = await readFile(new URL(path, import.meta.url), 'utf8');
+    assert.doesNotMatch(readme, /\bDay\s+[1-7]\b/i, path);
+  }
+});
 
 test('public sections and recall content cover the specified course sections', () => {
   assert.equal(sections.length, 75);
@@ -79,8 +111,8 @@ test('generated Statistics HTML and recall data pass content checks', async (t) 
   const dir = await mkdtemp(join(tmpdir(), 'study-statistics-test-'));
   t.after(() => rm(dir, { recursive: true, force: true }));
   await buildStatistics(dir);
-  const paths = (await readdir(dir, { recursive: true })).filter((path) => /(?:\.html|recall\.json)$/.test(path));
-  assert.equal(paths.length, 14);
+  const paths = (await readdir(dir, { recursive: true })).filter((path) => /(?:\.html|\.svg|recall\.json)$/.test(path));
+  assert.equal(paths.filter((path) => !path.endsWith('.svg')).length, 16);
   const scan = (html, path) => {
     const visible = html.replace(/<annotation\b[^>]*>[\s\S]*?<\/annotation>/g, '').replace(/<[^>]*>/g, '');
     assert.doesNotMatch(visible, /[$\\]/, path);
@@ -90,7 +122,7 @@ test('generated Statistics HTML and recall data pass content checks', async (t) 
     for (const pattern of [forbidden, sealedID, /katex-error/]) assert.doesNotMatch(data, pattern, path);
     assert.doesNotMatch(data, /``|(?:'|&#39;){2}/, path);
     if (path.endsWith('.html')) scan(data, path);
-    else {
+    else if (path === 'recall.json') {
       const rendered = JSON.parse(data);
       assert.deepEqual(Object.values(rendered).map((deck) => deck.length), [64, 71, 84]);
       const ids = Object.values(rendered).flat().map(({ id }) => id);

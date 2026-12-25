@@ -5,12 +5,12 @@ Trang ôn tập VGU CSE: [study-hub-opal-mu.vercel.app](https://study-hub-opal-m
 ## Môn học
 
 - [Computer Network 1](subjects/computer-network-1/README.md): hướng dẫn chọn bản in thi, bản tra nhanh và tài liệu học chương 1–6.
-- [Statistics](subjects/statistics/README.md): 11 trang bài giảng, 75 bài tự luận có lời giải, phần Recall với 64 thẻ công thức, 71 câu giải thích và 84 câu tính toán, cùng PDF ôn tập 26 trang.
+- [Statistics](subjects/statistics/README.md): 11 trang bài giảng, bài giảng đầy đủ cho Bài 7–8, bảng thuật ngữ song ngữ và hướng dẫn fx-580VN X, 75 bài tự luận có lời giải, phần Recall với 64 thẻ công thức, 71 câu giải thích và 84 câu tính toán, cùng PDF ôn tập 26 trang.
 
 ## Cấu trúc
 
 - `site/`: trang chủ, CSS và JavaScript dùng chung.
-- `subjects/<ma-mon>/`: README hướng dẫn của môn, trang ôn tập (`index.html`), dữ liệu (`study.json`) và tài liệu. PDF đặt trực tiếp trong `docs/on-thi/` được đưa lên web; tệp Typst, gói nguồn và slide chỉ nằm trong kho. Riêng Statistics, `build.mjs` của môn tạo `index.html` cho trang tổng quan, từng bài giảng và Recall khi build, đồng thời kết xuất công thức bằng KaTeX.
+- `subjects/<ma-mon>/`: README hướng dẫn của môn, trang ôn tập (`index.html`), dữ liệu (`study.json`) và tài liệu. PDF đặt trực tiếp trong `docs/on-thi/` được đưa lên web; tệp Typst, gói nguồn và slide chỉ nằm trong kho. Riêng Statistics, `build.mjs` của môn tạo `index.html` cho trang tổng quan, từng bài giảng, Recall, bảng thuật ngữ và hướng dẫn máy tính khi build, đồng thời kết xuất công thức bằng KaTeX.
 - `build.mjs`: tạo trang tĩnh trong `dist/`. Vercel triển khai từ nhánh `main`.
 
 ## Thêm môn học

@@ -152,3 +152,47 @@ figcaption { color: var(--muted); font: .91rem/1.5 var(--sans); }
 @media (max-width: 699px) {
   .home .subject-drawing { height: 110px; }
 }
+
+.stats-nav { font-size: .93rem; }
+.stats-overview { width: min(100% - 32px, 1080px); }
+.stats-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.stats-card {
+  display: flex; flex-direction: column; min-width: 0; border: 1px solid var(--rule); border-radius: 6px;
+  background: var(--page); color: var(--ink); text-decoration: none; font: 1rem/1.4 var(--sans);
+}
+.stats-card:hover, .stats-card:focus-visible { border-color: var(--teal); }
+.stats-card:hover strong { color: var(--teal); }
+.stats-drawing { display: grid; place-items: center; height: 92px; background: var(--tint); border-radius: 5px 5px 0 0; }
+.stats-drawing svg { width: 104px; height: 68px; fill: none; stroke: var(--teal); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.stats-card-copy { display: grid; gap: 5px; min-width: 0; padding: 14px; }
+.stats-card-copy span { font-size: .9rem; color: var(--muted); }
+.stats-progress { display: grid; gap: 4px; }
+.stats-progress progress { width: 100%; height: 4px; border: 0; appearance: none; background: var(--tint); }
+.stats-progress progress::-webkit-progress-bar { background: var(--tint); }
+.stats-progress progress::-webkit-progress-value { background: var(--teal); }
+.stats-progress progress::-moz-progress-bar { background: var(--teal); }
+.full-lesson { margin-block: 26px; }
+.full-lesson figure img { display: block; max-width: 100%; height: auto; margin-inline: auto; }
+.full-lesson .lesson-example, .lesson-step { margin-block: 16px; }
+.lesson-step { padding-inline-start: 12px; border-inline-start: 1px solid var(--rule); }
+.lesson-step h5, .lesson-step p { margin-block: .3em; }
+.step-working { overflow-x: auto; padding-block: 4px; }
+.lesson-gloss { color: var(--muted); }
+.lesson-variant { margin-block: 16px; }
+.formula h3 { margin-top: .45em; }
+.formula-name { font: .92rem/1.5 var(--sans); }
+.name-list { list-style: none; padding: 0; }
+.name-list li { padding-block: 9px; border-bottom: 1px solid var(--rule); }
+.name-list .katex-display { text-align: left; }
+.calculator-nav { display: flex; gap: 0 16px; flex-wrap: wrap; }
+kbd { display: inline-block; padding: 0 5px; border: 1px solid var(--rule); border-radius: 4px; font: .87rem/1.55 var(--sans); background: var(--tint); }
+@media (max-width: 900px) { .stats-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 560px) {
+  .header { gap: 0 10px; padding-block: 4px; }
+  .header .stats-nav { gap: 12px; }
+  .stats-grid { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+  .stats-card { flex-direction: row; }
+  .stats-card-copy { flex: 1; padding: 10px; }
+  .stats-drawing { width: 74px; height: auto; border-radius: 5px 0 0 5px; }
+  .stats-drawing svg { width: 58px; height: 48px; }
+}

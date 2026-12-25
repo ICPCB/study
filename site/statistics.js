@@ -76,12 +76,43 @@ if (jump) {
 }
 for (const row of document.querySelectorAll('[data-lecture-progress]')) {
   const ids = row.dataset.lectureProgress.split(' ');
-  row.textContent = ids.filter((id) => progress.sections[id] === 'got').length + ' of ' + ids.length + ' done';
+  const completed = ids.filter((id) => progress.sections[id] === 'got').length;
+  row.textContent = completed + ' of ' + ids.length + ' done';
+  row.nextElementSibling.value = completed;
   if (ids.includes(progress.last)) {
     const resume = document.querySelector('#continue');
-    resume.href = row.parentElement.href + '#' + progress.last;
+    resume.href = row.closest('a').href + '#' + progress.last;
     resume.textContent = 'Continue: ' + progress.last;
   }
+}
+
+const nameControls = document.querySelector('#name-controls');
+if (nameControls) {
+  const search = document.querySelector('#name-search');
+  const lecture = document.querySelector('#name-lecture');
+  const fold = (value) => value.toLowerCase().normalize('NFD').replace(/\p{M}/gu, '').replaceAll('đ', 'd').trim();
+  const groups = [...document.querySelectorAll('[data-name-group]')].map((group) => ({
+    group,
+    entries: [...group.querySelectorAll('[data-name-entry]')].map((entry) => [entry, fold(entry.textContent)]),
+  }));
+  function filterNames() {
+    const query = fold(search.value);
+    let total = 0;
+    for (const {group, entries} of groups) {
+      const lectureMatches = !lecture.value || lecture.value === group.dataset.nameGroup;
+      for (const [entry, words] of entries) entry.hidden = !lectureMatches || !words.includes(query);
+      for (const list of group.querySelectorAll('.name-list')) {
+        list.hidden = [...list.children].every((entry) => entry.hidden);
+        list.previousElementSibling.hidden = list.hidden;
+      }
+      group.hidden = entries.every(([entry]) => entry.hidden);
+      if (!group.hidden) total++;
+    }
+    document.querySelector('#name-empty').hidden = total > 0;
+  }
+  nameControls.hidden = false;
+  search.addEventListener('input', filterNames);
+  lecture.addEventListener('change', filterNames);
 }
 
 const normalize = (value) => value.normalize('NFC').trim().toLocaleLowerCase('vi').replace(/\s+/g, ' ');
@@ -167,7 +198,8 @@ async function recall(container) {
       let activity;
       if (flash) {
         activity = '<p>' + item.cue + '</p>' + (flipped || answer ?
-          '<div class="formula wide" tabindex="0">' + item.tex + '</div><p>' + item.symbols +
+          '<div class="formula wide" tabindex="0">' + item.tex + '<p class="formula-name"><strong>' +
+          item.name + '</strong><br><span lang="vi">' + item.vi + '</span></p></div><p>' + item.symbols +
           '</p><aside lang="vi">' + item.trap + '</aside>' + (answer ? '' :
             '<div class="actions">' + button('knew', 'Knew it') + button('missed', 'Missed it') + '</div>') :
           button('show', 'Show formula'));
