@@ -1,0 +1,219 @@
+import { mkdir, readFile, writeFile } from 'node:fs/promises';
+import { join } from 'node:path';
+import katex from 'katex';
+
+const base = '/subjects/statistics/';
+const titles = ['Box plots', 'Probability', 'Discrete distributions', 'Continuous distributions',
+  'Joint distributions', 'Point estimation and the CLT', 'Confidence intervals', 'Hypothesis tests',
+  'Two-sample inference', 'Simple linear regression', 'One-way ANOVA'];
+const decks = { formulas: 64, explain: 71, calculate: 84 };
+const label = (name) => name[0].toUpperCase() + name.slice(1);
+const two = (n) => String(n).padStart(2, '0');
+const lectureURL = (n) => base + 'lecture-' + two(n) + '/';
+const escape = (s) => s.replace(/[&<>"']/g, (c) => (
+  { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]
+));
+
+function tex(source, displayMode = false) {
+  return katex.renderToString(source, {
+    displayMode, throwOnError: true, strict: 'error', output: 'htmlAndMathml',
+    macros: {
+      '\\SE': '\\mathrm{SE}', '\\IQR': '\\mathrm{IQR}', '\\LF': '\\mathrm{LF}', '\\UF': '\\mathrm{UF}',
+      '\\SSRes': 'SS_{\\mathrm{Res}}', '\\MSRes': 'MS_{\\mathrm{Res}}',
+      '\\SSTr': 'SS_{\\mathrm{Tr}}', '\\MSTr': 'MS_{\\mathrm{Tr}}', '\\units': '\\ \\text{#1}',
+    },
+  });
+}
+
+function rich(source) {
+  return source.split(/(?<!\\)\$(.*?)(?<!\\)\$/g).map((part, i) => i % 2 ? tex(part) :
+    escape(part).replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>').replace(/\*([^*]+)\*/g, '<em>$1</em>')
+  ).join('');
+}
+
+export function boxSummary(data) {
+  const sorted = [...data].sort((a, b) => a - b);
+  const median = (values) => (values[Math.floor((values.length - 1) / 2)] +
+    values[Math.floor(values.length / 2)]) / 2;
+  const half = Math.floor(sorted.length / 2);
+  const q1 = median(sorted.slice(0, half));
+  const q2 = median(sorted);
+  const q3 = median(sorted.slice(-half));
+  const iqr = q3 - q1;
+  const retained = sorted.filter((x) => x >= q1 - 1.5 * iqr && x <= q3 + 1.5 * iqr);
+  const outliers = sorted.filter((x) => x < q1 - 1.5 * iqr || x > q3 + 1.5 * iqr);
+  return { q1, q2, q3, low: retained[0], high: retained.at(-1), outliers };
+}
+const svg = (viewBox, title, body) => '<svg role="img" viewBox="' + viewBox + '"><title>' +
+  escape(title) + '</title>' + body + '</svg>';
+function boxPlot(data, unit) {
+  const { q1, q2, q3, low, high, outliers } = boxSummary(data);
+  const min = Math.min(...data), max = Math.max(...data);
+  const x = (v) => 35 + 530 * (v - min) / (max - min);
+  const line = (a, b, y1, y2) => '<line x1="' + a + '" x2="' + b + '" y1="' + y1 + '" y2="' + y2 + '"/>';
+  const text = (value, y) => '<text x="' + x(value) + '" y="' + y + '">' + value + '</text>';
+  const body = '<g class="plot-lines">' + line(x(low), x(high), 51, 51) +
+    line(x(low), x(low), 36, 66) + line(x(high), x(high), 36, 66) +
+    '<rect x="' + x(q1) + '" y="29" width="' + (x(q3) - x(q1)) + '" height="44"/>' +
+    line(x(q2), x(q2), 29, 73) + line(35, 565, 126, 126) + '</g>' +
+    text(low, 101) + text(high, 101) + text(q1, 23) + text(q2, 86) + text(q3, 23) +
+    outliers.map((o) => '<circle class="outlier" cx="' + x(o) + '" cy="51" r="5"/>' + text(o, 101)).join('') +
+    '<text x="300" y="151">' + unit + '</text>';
+  return svg('0 0 600 160', 'Box plot. Quartiles ' + [q1, q2, q3] + '. Whiskers ' +
+    low + ' and ' + high + '. Outliers ' + (outliers.join(', ') || 'none') + '.', body);
+}
+
+function figure(id) {
+  const plots = {
+    'L02-S04-example': [[14,8,40,12,10,16,9,18,13,11,15], 'Response time (ms)'],
+    'L02-S04': [[31,25,55,24,29,27,32,26,25,30,28,26], 'Response time (ms)'],
+    'BOX-02': [[14,-10,11,40,9,13,8,16,12,15,10], 'Reading'],
+    'BOX-03': [[0,1,2,3,4,5,11], 'Value'],
+    'WRITE-01': [[7,5,18,10,4,8,5,9,6,7], 'Setup time (minutes)'],
+  };
+  if (plots[id]) return boxPlot(...plots[id]);
+  if (id === 'L06-S02') {
+    const panels = [
+      ['0,140 0,20 120,20', 'Support'],
+      ['0,140 0,80 60,80', 'Y < 0.5'],
+      ['0,80 0,20 60,20 60,80', 'X < 0.5 < Y'],
+    ];
+    return svg('0 0 600 184', 'Joint density support and two integration regions', panels.map(
+      ([points, title], i) => '<g transform="translate(' + (32 + 195 * i) +
+        ' 0)"><polygon class="region" points="' + points +
+        '"/><path class="axes" d="M0 10V140H133 M0 20H120V140 M0 140L120 20"/>' +
+        '<text x="-12" y="17">y</text><text x="138" y="145">x</text><text x="60" y="170">' +
+        escape(title) + '</text></g>'
+    ).join(''));
+  }
+  if (id === 'L11-S07-example') {
+    return svg('0 0 460 160', 'Curved residual pattern', '<path class="axes" d="M35 12V135H440 M35 76H440"/>' +
+      [[65,32],[100,53],[136,79],[174,103],[212,111],[251,102],[287,83],[325,67],[365,43],[406,24]]
+        .map(([x,y]) => '<circle class="residual" cx="' + x + '" cy="' + y + '" r="4"/>').join('') +
+      '<text x="239" y="155">Fitted value</text><text x="55" y="19">Residual</text>');
+  }
+  throw new Error('Unknown figure ' + id);
+}
+
+function renderBlocks(blocks) {
+  return blocks.map((b) => {
+    switch (b.t) {
+      case 'p': return '<p>' + rich(b.x) + '</p>';
+      case 'math': return '<div class="wide" tabindex="0" role="group" aria-label="Equation">' + tex(b.x, true) + '</div>';
+      case 'part': return '<h5>' + rich([b.label, b.x].filter(Boolean).join(' ')) + '</h5>';
+      case 'list': return '<ol>' + b.items.map((x) => '<li>' + rich(x) + '</li>').join('') + '</ol>';
+      case 'fig': return '<figure>' + figure(b.id) + '</figure>';
+      case 'table': return '<div class="wide" tabindex="0" role="group" aria-label="Reference table"><table><thead><tr>' +
+        b.head.map((x) => '<th scope="col">' + rich(x) + '</th>').join('') + '</tr></thead><tbody>' +
+        b.rows.map((row) => '<tr>' + row.map((x) => '<td>' + rich(x) + '</td>').join('') + '</tr>').join('') +
+        '</tbody></table></div>';
+      default: throw new Error('Unknown block ' + b.t);
+    }
+  }).join('\n');
+}
+
+function page(title, content, className = '') {
+  return `<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <link rel="icon" href="/mark.svg" type="image/svg+xml">
+  <title>${escape(title)} · Study Hub</title>
+  <link rel="stylesheet" href="/vendor/katex/katex.min.css">
+  <link rel="stylesheet" href="/hub.css">
+  <script type="module" src="/statistics.js"></script>
+</head>
+<body>
+  <header><div class="shell header">
+    <a class="brand" href="/"><img src="/mark.svg" alt="" width="30" height="30"> Study Hub</a>
+    <nav aria-label="Statistics"><a href="${base}">Overview</a><a href="${base}recall/">Recall</a></nav>
+  </div></header>
+  <main class="shell ${className}">
+    <p id="storage-note" hidden role="status">Progress will not be saved in this browser.</p>
+    ${content}
+  </main>
+  <footer class="shell">Study Hub · VGU CSE</footer>
+</body>
+</html>`;
+}
+
+function sectionHTML(s) {
+  const render = (key) => {
+    try { return renderBlocks(s[key]); }
+    catch (error) { throw new Error(s.id + ' ' + key + ': ' + error.message, { cause: error }); }
+  };
+  return '<section class="topic" id="' + s.id + '" data-section="' + s.id + '"><h2><span>' + s.id + '</span> ' + escape(s.title) +
+    '</h2>' + (s.formula.length ? render('concept') + '<div class="formula">' + render('formula') +
+    '</div><h3>Worked example</h3>' + render('example') + '<aside lang="vi"><strong>Dễ nhầm</strong>' + render('tip') + '</aside>' : '') +
+    '<h3>Your turn</h3>' + render('question') + '<p>Write the full solution on paper first.</p>' +
+    (s.quick.length ? '<details><summary>Quick answer</summary>' + render('quick') + '</details>' : '') +
+    '<details><summary>Full solution</summary>' + render('solution') + '</details>' +
+    '<div class="actions" hidden data-marks><button type="button" data-mark="got" aria-pressed="false">Got it</button>' +
+    '<button type="button" data-mark="redo" aria-pressed="false">Redo</button></div></section>';
+}
+
+const load = async (path) => JSON.parse(await readFile(new URL(path, import.meta.url), 'utf8'));
+const recallURL = (deck, n) => base + 'recall/?deck=' + deck + (n ? '&lecture=' + n : '');
+const recallLinks = (n) => Object.keys(decks).map((name) => '<a href="' + recallURL(name, n) + '">' + label(name) + '</a>').join('');
+const options = titles.map((title, i) => '<option value="' + (i + 2) + '">' + (i + 2) + ' · ' + title + '</option>').join('');
+
+const selection = {
+  2: [3,7], 5: [1,2,3,4,5,6,7,8], 6: [2,3,4,6,7,9], 7: [1,3,4,5,6,8,10],
+  8: [1,2,3,4,6,7,8,9,10], 9: [1,2,3,4,6,7,9], 10: [1,2,3,5,7,8,9], 12: [1,2,3,4,5,7,8,9],
+};
+
+export async function buildStatistics(target) {
+  const sections = await load('./content/sections.json');
+  const writePage = async (dir, html) => {
+    await mkdir(join(target, dir), { recursive: true });
+    await writeFile(join(target, dir, 'index.html'), html);
+  };
+  const overviewRows = titles.map((title, i) => {
+    const lecture = i + 2;
+    const ids = sections.filter((s) => s.lecture === lecture).map((s) => s.id);
+    return '<a class="row" href="' + lectureURL(lecture) + '"><span>Lecture ' + lecture + ' · ' + title +
+      '</span><span data-lecture-progress="' + ids.join(' ') + '">0 of ' + ids.length + ' done</span></a>';
+  }).join('');
+  await writePage('', page('Statistics', '<h1>Statistics</h1><p><a class="button primary" id="continue" href="' +
+    lectureURL(2) + '">Start with Lecture 2</a></p><h2>Written practice</h2>' + overviewRows + '<h2>Recall</h2>' +
+    Object.entries(decks).map(([deck, count]) => '<a class="row" href="' + recallURL(deck) + '"><span>' +
+      label(deck) + '</span><span>' + count + ' questions</span></a>').join('') +
+    '<h2>Revision guide</h2><a class="row" href="' + base +
+    'pdf/Statistics_Revision_Guide.pdf"><span>Statistics Revision Guide</span><span>26-page PDF</span></a>'));
+  for (const [i, title] of titles.entries()) {
+    const lecture = i + 2;
+    const items = sections.filter((s) => s.lecture === lecture);
+    await writePage('lecture-' + two(lecture), page('Lecture ' + lecture + ' · ' + title,
+      '<div class="lecture"><nav class="contents" aria-label="Sections">' + items.map((s) =>
+        '<a href="#' + s.id + '">' + s.id + ' ' + escape(s.title) + '</a>').join('') +
+      '</nav><div class="reading"><h1>' + title + '</h1><p class="lecture-number">Lecture ' + lecture +
+      '</p><label class="jump" hidden>Jump to section <select id="jump"><option value="">Choose a section</option>' +
+      items.map((s) => '<option value="' + s.id + '">' + s.id + ' ' + escape(s.title) + '</option>').join('') +
+      '</select></label>' + items.map(sectionHTML).join('') +
+      '<nav class="actions" aria-label="Recall for this lecture">' + recallLinks(lecture) + '</nav><nav class="actions" aria-label="Lectures">' +
+      (lecture > 2 ? '<a href="' + lectureURL(lecture - 1) + '">Previous lecture</a>' : '') +
+      (lecture < 12 ? '<a href="' + lectureURL(lecture + 1) + '">Next lecture</a>' : '') + '</nav></div></div>', 'lecture-shell'));
+  }
+  await writePage('recall', page('Recall', '<h1>Recall</h1><nav id="deck-links" class="actions" aria-label="Decks">' +
+    recallLinks() + '</nav><noscript><p>Enable JavaScript to practise the recall questions.</p></noscript>' +
+    '<div class="actions" id="recall-controls" hidden><label>Lecture <select id="lecture-filter"><option value="">All lectures</option>' +
+    options + '</select></label><label class="check"><input id="missed" type="checkbox"> Only missed</label></div>' +
+    '<nav class="actions" id="modes" hidden aria-label="Formula mode"><a id="flashcard-mode">Flashcard</a><a id="choice-mode">Multiple choice</a></nav>' +
+    '<section id="recall"></section>'));
+
+  const { formulas, explain } = await load('./content/recall.json');
+  const lectureOf = new Map(sections.map((s) => [s.id, s.lecture]));
+  const associate = (item) => ({ ...item, lecture: lectureOf.get(item.section) });
+  const calculate = (await load('./study.json')).slice(1).flatMap(({ chapter, quiz }) =>
+    quiz.flatMap(([prompt, answers, correct, why], i) => !selection[chapter] || selection[chapter].includes(i + 1)
+      ? [{ id: 'C-L' + two(chapter) + '-Q' + two(i + 1), lecture: chapter, prompt: rich(prompt),
+        options: answers.map(rich), answer: answers[correct ?? 0], correct, why: rich(why) }] : []));
+  await writeFile(join(target, 'recall.json'), JSON.stringify({
+    formulas: formulas.map((item) => ({ ...associate(item), tex: tex(item.tex), options: item.options.map((opt) => tex(opt)),
+      cue: rich(item.cue), symbols: rich(item.symbols), why: rich(item.why), trap: rich(item.trap) })),
+    explain: explain.map((item) => ({ ...associate(item), prompt: rich(item.prompt), options: item.options.map(rich),
+      model: rich(item.model), why: rich(item.why) })),
+    calculate,
+  }));
+}
