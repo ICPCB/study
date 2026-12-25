@@ -237,6 +237,8 @@ def clean(source):
     source = re.sub(r"Slide \d+: in", "In", source)
     source = re.sub(r" \(slide \d+\)", "", source)
     source = source.replace(r"In slide 29 (\proposed), the", "Suppose the")
+    source = source.replace("In slide 40, $\\sigma=3$ and $E=0.5$, so", "For example, if $\\sigma=3$ and $E=0.5$, then")
+    source = source.replace("In slide 111, $E=0.03$ and confidence is 95%:", "For example, with $E=0.03$ and 95% confidence:")
     source = re.sub(r"\bIn slide \d+, ([a-z])", lambda m: m[1].upper(), source)
     source = re.sub(r"\bIn slide \d+, ", "", source)
     source = source.replace("Slide 100 lists five properties under suitable conditions:",

@@ -300,7 +300,7 @@
     },
     {
       "t": "p",
-      "x": "The 1.96 comes from $\\Phi(1.96)=0.975$, which leaves 2.5% in each tail. $\\sigma=3$ and $E=0.5$, so $n\\ge(11.76)^2=138.3$. Round up to $n=139$."
+      "x": "The 1.96 comes from $\\Phi(1.96)=0.975$, which leaves 2.5% in each tail. For example, if $\\sigma=3$ and $E=0.5$, then $n\\ge(11.76)^2=138.3$. Round up to $n=139$."
     }
   ],
   "L07-S04": [
@@ -1266,7 +1266,7 @@
     },
     {
       "t": "p",
-      "x": "The true $p$ is unknown. Use a useful previous estimate if you have one. Otherwise use $p=0.5$, which gives the largest $p(1-p)$ and the highest planning requirement. $E=0.03$ and confidence is 95%:"
+      "x": "The true $p$ is unknown. Use a useful previous estimate if you have one. Otherwise use $p=0.5$, which gives the largest $p(1-p)$ and the highest planning requirement. For example, with $E=0.03$ and 95% confidence:"
     },
     {
       "t": "math",

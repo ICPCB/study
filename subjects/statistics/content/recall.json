@@ -31,8 +31,8 @@
         "(A\\cup B)'=A'\\cap B"
       ],
       "correct": 1,
-      "why": "Lấy phần bù của từng biến cố rồi lấy giao.",
-      "trap": "Khi lấy phần bù, phép hợp đổi thành phép giao."
+      "why": "Lấy biến cố đối của từng biến cố rồi lấy giao.",
+      "trap": "Khi lấy biến cố đối, phép hợp đổi thành phép giao."
     },
     {
       "id": "F-L03-S03",
@@ -1535,7 +1535,7 @@
         "The estimate must equal the population parameter whenever it is computed correctly."
       ],
       "correct": 0,
-      "why": "Ước lượng điểm là một quy tắc. Áp dụng quy tắc đó cho một mẫu cụ thể cho ta giá trị ước lượng.",
+      "why": "Hàm ước lượng (estimator) là một quy tắc. Áp dụng quy tắc đó cho một mẫu cụ thể cho ta giá trị ước lượng điểm (point estimate).",
       "model": "A point estimator is a statistic used to estimate a parameter. Applying it to one observed sample gives a numerical estimate."
     },
     {

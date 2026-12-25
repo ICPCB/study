@@ -1,11 +1,11 @@
 {
   "F-L02-S04": [
     "Hàng rào trên của biểu đồ hộp",
-    "Tìm ngưỡng trên để phát hiện ngoại lệ."
+    "Tìm ngưỡng trên để phát hiện giá trị ngoại lệ."
   ],
   "F-L03-S02": [
-    "Phần bù của hợp",
-    "Đổi điều kiện không xảy ra biến cố nào thành giao của các phần bù."
+    "Biến cố đối của hợp",
+    "Đổi điều kiện không xảy ra biến cố nào thành giao của các biến cố đối."
   ],
   "F-L03-S03": [
     "Tổ hợp chập r của n",
@@ -112,7 +112,7 @@
     "Chuẩn hóa hiệp phương sai bằng hai độ lệch chuẩn."
   ],
   "F-L06-S06": [
-    "Xác suất số đếm đa thức",
+    "Hàm khối xác suất đa thức",
     "Tính xác suất một bộ số đếm trong nhiều nhóm độc lập qua các lần thử."
   ],
   "F-L07-S02": [
@@ -140,7 +140,7 @@
     "Dùng giá trị tới hạn t và độ lệch chuẩn mẫu."
   ],
   "F-L08-S04": [
-    "Đại lượng bản lề cho phương sai tổng thể chuẩn",
+    "Thống kê khi bình phương cho phương sai của tổng thể chuẩn",
     "Lập khoảng tin cậy cho phương sai bằng phân phối khi bình phương."
   ],
   "F-L08-S05": [

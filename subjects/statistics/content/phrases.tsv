@@ -42,13 +42,13 @@
 10|pooled estimate|ước lượng gộp
 10|by more than|chênh hơn
 10|rank sum|tổng hạng
-10|tied ranks|hạng đồng hạng
+10|tied ranks|hạng bằng nhau
 10|cutoff / reciprocal|ngưỡng / nghịch đảo
 11|fitted value|giá trị dự báo theo đường hồi quy
 11|residual|phần dư
 11|slope / intercept|hệ số góc / hệ số chặn
 11|one new response|một đáp ứng mới
-11|response / predictor|biến đáp ứng / biến dự báo
+11|response / predictor|biến đáp ứng / biến giải thích
 12|within / between groups|trong / giữa các nhóm
 12|treatment / replication|nghiệm thức / lặp độc lập
 12|sum of squares / mean square|tổng bình phương / bình phương trung bình

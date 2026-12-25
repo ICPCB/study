@@ -78,7 +78,7 @@
 7|n_1,n_2|n one, n two|two sample sizes|cỡ của hai mẫu
 7|\mu_1,\mu_2|mu one, mu two|two population means|trung bình của hai tổng thể
 7|\sigma_1,\sigma_2|sigma one, sigma two|two population standard deviations|độ lệch chuẩn của hai tổng thể
-8|\alpha,1-\alpha|alpha, one minus alpha|total tail area and confidence level, alpha also denotes significance in tests|diện tích hai đuôi và mức tin cậy, alpha cũng là mức ý nghĩa trong kiểm định
+8|\alpha,1-\alpha|alpha, one minus alpha|total tail area and confidence level, alpha also denotes significance in tests|tổng diện tích đuôi và mức tin cậy, alpha cũng là mức ý nghĩa trong kiểm định
 8|z_\alpha,z_{\alpha/2}|z sub alpha, z sub alpha over two|upper-tail normal critical values, unlike an observed z or CDF probability|giá trị tới hạn chuẩn đuôi phải
 8|E,E_{\text{new}}|capital E, new E|margin of error and corrected margin, unlike expectation E(X)|sai số biên và sai số biên đã hiệu chỉnh
 8|\pm|plus or minus|both directions from a center|cộng hoặc trừ
@@ -88,7 +88,7 @@
 8|m_i,f_i,k|m sub i, f sub i, kay|class midpoint, frequency and number of classes|điểm giữa lớp, tần số và số lớp
 8|\tilde p|p tilde|plus-four adjusted proportion|tỷ lệ đã hiệu chỉnh cộng bốn
 8|\hat N|N hat|estimated population size|ước lượng kích thước tổng thể
-8|n_0,p_0|n naught, p naught|uncorrected sample size and planning proportion, p naught is also a null value in tests|cỡ mẫu chưa hiệu chỉnh và tỷ lệ dùng để lập kế hoạch, p naught cũng là tỷ lệ giả định trong kiểm định
+8|n_0,p_0|n naught, p naught|uncorrected sample size and planning proportion, p naught is also a null value in tests|cỡ mẫu chưa hiệu chỉnh và tỷ lệ dùng để lập kế hoạch, p₀ cũng là tỷ lệ giả định trong kiểm định
 8|\mathrm{FPC}|F P C|finite population correction|hiệu chỉnh tổng thể hữu hạn
 9|H_0,H_1|H naught, H one|null and alternative hypotheses|giả thuyết không và giả thuyết đối
 9|\beta(\theta_1)|beta at theta one|type II error probability at a specified alternative|xác suất sai lầm loại hai tại giá trị đối
@@ -103,11 +103,11 @@
 10|\bar d,s_d,\Delta_0|d bar, s sub d, delta naught|mean and SD of paired differences, and null mean difference|trung bình và độ lệch chuẩn của hiệu từng cặp, và hiệu trung bình giả định
 10|W|capital double u|Wilcoxon rank sum|tổng hạng Wilcoxon
 10|F_0,f_{\alpha,\nu_1,\nu_2}|F naught, F critical value|F statistic and upper-tail critical value|thống kê F và giá trị tới hạn đuôi phải
-11|x_i,y_i,\hat y_i,e_i|x i, y i, y hat i, e i|predictor, observed response, fitted response, residual|biến dự báo, đáp ứng quan sát, đáp ứng dự báo, phần dư
-11|\beta_0,\beta_1,\hat\beta_0,\hat\beta_1,\beta_{1,0}|beta zero, beta one, beta zero hat, beta one hat, null slope|intercept, slope, their estimates, and null slope|hệ số chặn, hệ số góc, các ước lượng và hệ số góc giả định
+11|x_i,y_i,\hat y_i,e_i|x i, y i, y hat i, e i|predictor, observed response, fitted response, residual|biến giải thích, đáp ứng quan sát, đáp ứng dự báo, phần dư
+11|\beta_0,\beta_1,\hat\beta_0,\hat\beta_1,\beta_{1,0}|beta zero, beta one, beta zero hat, beta one hat, beta one naught|intercept, slope, their estimates, and null slope|hệ số chặn, hệ số góc, các ước lượng và hệ số góc giả định
 11|S_{xx},S_{xy},S_{yy}|S x x, S x y, S y y|centered sums of squares and cross products|tổng bình phương và tổng tích đã định tâm
 11|\SSRes,\MSRes|residual S S, residual M S|residual sum of squares and mean square|tổng bình phương và bình phương trung bình phần dư
-11|x_0,\hat y_0,h_0|x naught, y hat naught, h naught|prediction input, fitted response, and leverage term|giá trị biến dự báo, đáp ứng dự báo và hệ số đòn bẩy
+11|x_0,\hat y_0,h_0|x naught, y hat naught, h naught|prediction input, fitted response, and leverage term|giá trị biến giải thích, đáp ứng dự báo và hệ số đòn bẩy
 11|R^2,SS_T,r|R squared, total S S, lowercase are|coefficient of determination, total sum of squares, sample correlation|hệ số xác định, tổng bình phương toàn phần, hệ số tương quan mẫu
 12|a,n_i,N|ay, n sub i, capital en|number of treatments, group size and total sample size|số nghiệm thức, cỡ nhóm và tổng cỡ mẫu
 12|\bar y_{i.},\bar y_{..}|y bar i dot, y bar dot dot|group mean and grand mean|trung bình nhóm và trung bình chung
