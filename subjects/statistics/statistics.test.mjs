@@ -10,6 +10,50 @@ const source = async (name) => JSON.parse(await readFile(new URL('./content/' + 
 const sections = await source('sections.json');
 const { formulas, explain } = await source('recall.json');
 const sectionIDs = new Set(sections.map(({ id }) => id));
+const auditPages = [81, 70, 82, 91, 85, 127, 148, 86, 96, 89, 94];
+
+async function assertFormulaAudit(ids) {
+  const covered = new Set();
+  const reviewed = new Map();
+  for (const group of ['02-04', '05-07', '08-10', '11-12']) {
+    const document = await readFile(new URL(`./docs/formula-audit-${group}.md`, import.meta.url), 'utf8');
+    let lecture;
+    for (const line of document.split('\n')) {
+      const heading = /^## Lecture (\d+)\b/.exec(line);
+      if (heading) {
+        lecture = Number(heading[1]);
+        assert.ok(!reviewed.has(lecture), `Duplicate audit for Lecture ${lecture}`);
+        reviewed.set(lecture, new Set());
+        continue;
+      }
+      const row = /^\|\s*(\d[\d, –-]*)\s*\|/.exec(line);
+      if (!lecture || !row) continue;
+      for (const [, low, high = low] of row[1].matchAll(/(\d+)(?:[–-](\d+))?/g)) {
+        for (let page = Number(low); page <= Number(high); page++) reviewed.get(lecture).add(page);
+      }
+      for (const [, full, section, key, suffixes] of line.matchAll(
+        /`(?:(F-L\d{2}-S\d{2}(?:-[\w-]+)?)|S(\d{2})\/([\w-]+))`(?: \[([a-z0-9, -]+)\])?/g,
+      )) {
+        const id = full ?? `F-L${String(lecture).padStart(2, '0')}-S${section}-${key}`;
+        const prefix = id.slice(0, 'F-L00-S00'.length);
+        for (const cited of [id, ...suffixes?.split(', ').map((suffix) => `${prefix}-${suffix}`) ?? []]) {
+          assert.ok(ids.has(cited), `Lecture ${lecture}, page ${row[1].trim()}: missing formula ${cited}`);
+          covered.add(cited);
+        }
+      }
+    }
+  }
+  for (const [offset, count] of auditPages.entries()) {
+    assert.deepEqual([...reviewed.get(offset + 2) ?? []].sort((a, b) => a - b),
+      Array.from({ length: count }, (_, i) => i + 1), `Audit pages for Lecture ${offset + 2}`);
+  }
+  const auditCards = (await readFile(new URL('./content/formula-slide-audit.tsv', import.meta.url), 'utf8')).trim();
+  for (const row of auditCards.split('\n')) {
+    const [section, key] = row.split('|');
+    const id = `F-${section}-${key}`;
+    assert.ok(covered.has(id), `${id} needs a slide-page citation in the formula audit`);
+  }
+}
 const forbidden = /slides?\b|lecturer|moodle|onedrive|thach|stated focus|61CSE214|\bDay\s+[1-7]\b/i;
 const sealedID = /(?:^|[^A-Za-z0-9])(?:A|B)-\d+/m;
 const excluded = new Set(['L08-S06', 'L09-S08', 'L10-S05', 'L12-S02', 'L12-S06']);
@@ -190,13 +234,13 @@ test('generated Statistics HTML and recall data pass content checks', async (t) 
     } else if (path.endsWith('.svg')) assert.match(data, /<title>[^<]+<\/title>/, path);
     else if (path === 'recall.json') {
       const rendered = JSON.parse(data);
-      assert.deepEqual(Object.values(rendered).map((deck) => deck.length), [373, 71, 84]);
-      assert.deepEqual(Array.from({ length: 11 }, (_, i) =>
-        rendered.formulas.filter(({ lecture }) => lecture === i + 2).length),
-      [14, 31, 36, 52, 26, 40, 39, 29, 30, 40, 36]);
+      assert.deepEqual([rendered.explain.length, rendered.calculate.length], [71, 84]);
+      await assertFormulaAudit(new Set(rendered.formulas.map(({ id }) => id)));
       for (const item of rendered.formulas) {
         assert.equal(item.options[item.correct], item.tex, item.id);
-        assert.ok(item.cue && item.trap && new Set(item.options).size === item.options.length, item.id);
+        assert.ok(item.cue && item.trap, item.id);
+        assert.equal(item.options.length, 4, item.id);
+        assert.equal(new Set(item.options).size, 4, item.id);
         assert.match(item.tex, /class="katex-display"/, item.id);
       }
       const ids = Object.values(rendered).flat().map(({ id }) => id);

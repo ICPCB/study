@@ -13,7 +13,7 @@
 
 - 11 lecture pages with 75 written problems and worked solutions.
 - 71 full lesson sections for Lectures 2–12, with worked examples and figures.
-- 373 formula cards, 71 explanation questions, and 84 calculation questions in Recall.
+- 609 formula cards, 71 explanation questions, and 84 calculation questions in Recall. Formula Multiple choice gives four options per card.
 - Searchable English and Vietnamese formula cards, symbol tables and exam phrases for Lectures 2–12, with look-alike symbols near the top.
 - 14 calculator task cards in four groups, with input-field tables and links from Lectures 2–12.
 - A 26-page revision PDF with lecture summaries, a method guide, and worked problems.
@@ -49,7 +49,8 @@ The formula browser check needs Chrome and WebKit (`npx playwright install chrom
 The tests check content coverage and the generated pages. The legacy verifier checks `study.json` and recalculates 83 quiz keys from independent formulas. Review conceptual keys and written interpretations as well as numerical results when editing content.
 
 - `content/sections.json` holds the lecture sections and written practice. It is exported from a private course workspace.
-- `content/recall.json` holds the reference-linked formula cards and explanation questions. `content/formula-recall.tsv` and `content/formula-inference.tsv` list additional formulas by lesson section, one Recall card per row. `content/formula-extensions.tsv` lists additional course formulas not covered in the published lessons.
+- `content/recall.json` holds the reference-linked formula cards and explanation questions. The `content/formula-*.tsv` decks use one card per row: section, stable key, title, prompt, correct formula, three distractors, and a Vietnamese note.
+- The source audit records formula-to-card mappings and exclusions by PDF page: [Lectures 2–4](docs/formula-audit-02-04.md), [5–7](docs/formula-audit-05-07.md), [8–10](docs/formula-audit-08-10.md), and [11–12](docs/formula-audit-11-12.md). The test checks that the audit accounts for every page, that cited cards exist, and that audited additions cite a page.
 - `export-lessons.py` exports the approved lecture text and variant answers into `content/lessons.json`. To regenerate figures, pass the authorized lesson source directory and the Tectonic executable path with `--tectonic` in a Python environment with PyMuPDF.
 - `content/formula-names.json` provides the Vietnamese formula names and usage shared by the reference, lecture panels and flashcards.
 - The calculator paths follow Casio's fx-580VN X manual for [Statistics](https://support.casio.com/global/vi/fx/manual/fx-580VNX_VI/using_calculation_modes/statistical_calculations/), [Distribution inputs](https://support.casio.com/global/vi/fx/manual/fx-580VNX_VI/using_calculation_modes/distribution_calculations/variables.html), [integration](https://support.casio.com/global/vi/fx/manual/fx-580VNX_VI/function_calculations/integration_calculations/), [permutations and combinations](https://support.casio.com/global/vi/fx/manual/fx-580VNX_VI/function_calculations/permutation.html), [factorials](https://support.casio.com/global/vi/fx/manual/fx-580VNX_VI/function_calculations/factorial.html) and [variables](https://support.casio.com/global/vi/fx/manual/fx-580VNX_VI/basic_calculations/memory_functions/variables.html).

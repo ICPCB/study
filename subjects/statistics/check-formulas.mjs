@@ -51,9 +51,14 @@ try {
             assert.deepEqual(bad, [], 'Only overflowing desktop displays should reflow');
           }
         }
-        await page.goto(base + 'recall/?mode=choice');
+        await page.goto(base + 'recall/');
+        await page.getByRole('button', { name: 'Show formula' }).waitFor();
         await page.locator('#lecture-filter').selectOption('8');
-        assert.match(await page.locator('#recall > p').first().textContent(), /Question 1 of 39$/);
+        await page.getByRole('link', { name: 'Multiple choice' }).click();
+        await page.locator('[data-action="choose"]').first().waitFor();
+        assert.equal(await page.locator('#lecture-filter').inputValue(), '8');
+        assert.match(await page.locator('#recall > p').first().textContent(), /Question 1 of \d+$/);
+        assert.equal(await page.locator('[data-action="choose"]').count(), 4);
         await page.locator('[data-action="choose"][data-index="1"]').click();
         assert.match(await page.getByRole('status').textContent(), /Incorrect/);
         await page.getByLabel('Only missed').check();

@@ -375,20 +375,21 @@ export async function buildStatistics(target) {
     const [vi, use] = formulaNames[item.id];
     return { ...associate(item), vi, use };
   });
-  const extraFormulas = await Promise.all(['formula-recall', 'formula-inference', 'formula-extensions'].map(async (file) =>
-    (await readFile(new URL('./content/' + file + '.tsv', import.meta.url), 'utf8'))
-      .trim().split('\n').map((row) => {
-        const fields = row.split('|').map((field) => field.trim());
-        const [section, key, name, cue, tex, distractor, why] = fields;
-        // Extensions can cite sections of the course not published as Study Hub lessons.
-        const lecture = file === 'formula-extensions' && /^L(?:0[2-9]|1[0-2])-S\d{2}$/.test(section)
-          ? Number(section.slice(1, 3)) : lectureOf.get(section);
-        if (fields.length !== 7 || !fields.every(Boolean) || !lecture || tex === distractor) {
-          throw new Error('Invalid formula recall row: ' + row);
-        }
-        return { id: `F-${section}-${key}`, section, lecture, name, cue, tex,
-          options: [tex, distractor], correct: 0, why, trap: why, symbols: '', vi: '' };
-      })));
+  const extraFormulas = await Promise.all([
+    'formula-recall', 'formula-inference', 'formula-extensions', 'formula-slide-audit',
+  ].map(async (file) => (await readFile(new URL('./content/' + file + '.tsv', import.meta.url), 'utf8'))
+    .trim().split('\n').map((row) => {
+      const fields = row.split('|').map((field) => field.trim());
+      const [section, key, name, cue, tex, first, second, third, why] = fields;
+      const options = [tex, first, second, third];
+      // Audited course sections need not have a matching published lesson.
+      const lecture = /^L(0[2-9]|1[0-2])-S\d{2}$/.exec(section)?.[1];
+      if (fields.length !== 9 || !fields.every(Boolean) || !lecture || new Set(options).size !== 4) {
+        throw new Error('Invalid formula recall row: ' + row);
+      }
+      return { id: `F-${section}-${key}`, section, lecture: Number(lecture), name, cue, tex,
+        options, correct: 0, why, trap: why, symbols: '', vi: '' };
+    })));
   const recall = [...formulas, ...extraFormulas.flat()].sort((a, b) => a.section.localeCompare(b.section));
   const decks = { formulas: recall.length, explain: explain.length, calculate: 84 };
   const tsv = async (name, columns) => (await readFile(new URL('./content/' + name + '.tsv', import.meta.url), 'utf8'))
@@ -443,7 +444,7 @@ export async function buildStatistics(target) {
   }
   await writePage('recall', page('Recall', '<h1>Recall</h1><nav id="deck-links" class="actions" aria-label="Decks">' +
     recallLinks() + '</nav><noscript><h2>Formula flashcards</h2>' + recall.map((item) =>
-      '<details><summary>' + escape(item.name) + '</summary><p>' + rich(item.cue) + '</p><div class="formula">' +
+      '<details><summary>' + rich(item.name) + '</summary><p>' + rich(item.cue) + '</p><div class="formula">' +
       equation(item.tex) + (item.vi ? '<p lang="vi">' + escape(item.vi) + '</p>' : '') + '</div>' +
       (item.symbols ? '<p>' + rich(item.symbols) + '</p>' : '') +
       '<aside lang="vi">' + rich(item.trap) + '</aside></details>').join('') + '</noscript>' +
@@ -464,7 +465,7 @@ export async function buildStatistics(target) {
     }));
   if (overrides.size) throw new Error('Unknown calculation override IDs: ' + [...overrides.keys()].join(', '));
   await writeFile(join(target, 'recall.json'), JSON.stringify({
-    formulas: recall.map((item) => ({ ...item, name: escape(item.name), vi: escape(item.vi), tex: tex(item.tex, true), options: item.options.map((opt) => tex(opt, true)),
+    formulas: recall.map((item) => ({ ...item, name: rich(item.name), vi: escape(item.vi), tex: tex(item.tex, true), options: item.options.map((opt) => tex(opt, true)),
       cue: rich(item.cue), symbols: rich(item.symbols), why: rich(item.why), trap: rich(item.trap) })),
     explain: explain.map((item) => ({ ...associate(item), prompt: rich(item.prompt), options: item.options.map(rich),
       model: rich(item.model), why: rich(item.why) })),
