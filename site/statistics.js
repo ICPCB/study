@@ -217,8 +217,9 @@ async function recall(container) {
       if (flash) {
         activity = '<p>' + item.cue + '</p>' + (flipped || answer ?
           '<div class="formula wide" tabindex="0">' + item.tex + '<p class="formula-name"><strong>' +
-          item.name + '</strong><br><span lang="vi">' + item.vi + '</span></p></div><p>' + item.symbols +
-          '</p><aside lang="vi">' + item.trap + '</aside>' + (answer ? '' :
+          item.name + '</strong>' + (item.vi ? '<br><span lang="vi">' + item.vi + '</span>' : '') +
+          '</p></div>' + (item.symbols ? '<p>' + item.symbols + '</p>' : '') +
+          '<aside lang="vi">' + item.trap + '</aside>' + (answer ? '' :
             '<div class="actions">' + button('knew', 'Knew it') + button('missed', 'Missed it') + '</div>') :
           button('show', 'Show formula'));
       } else if (item.correct === null) {
@@ -235,7 +236,8 @@ async function recall(container) {
           }).join('') + '</div>';
       }
       const feedback = answer ? '<div role="status"><strong class="' + (answer.right ? 'right">Correct' : 'wrong">Incorrect') +
-        '</strong>' + (flash ? '' : '<p lang="vi">' + item.why + '</p>') +
+        '</strong>' + (flash ? '' : (item.symbols ? '<p>' + item.symbols + '</p>' : '') +
+          '<p lang="vi">' + item.why + '</p>') +
         (item.model ? '<h3>Write this in the exam</h3><p>' + item.model + '</p>' : '') + '</div>' : '';
       container.innerHTML = '<p>Question ' + (cursor + 1) + ' of ' + set.length + '</p><h2 tabindex="-1" data-focus>' +
         title + '</h2>' + activity + feedback + '<div class="actions">' +

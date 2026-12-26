@@ -51,8 +51,43 @@ try {
             assert.deepEqual(bad, [], 'Only overflowing desktop displays should reflow');
           }
         }
+        await page.goto(base + 'recall/?mode=choice');
+        await page.locator('#lecture-filter').selectOption('8');
+        assert.match(await page.locator('#recall > p').first().textContent(), /Question 1 of 39$/);
+        await page.locator('[data-action="choose"][data-index="1"]').click();
+        assert.match(await page.getByRole('status').textContent(), /Incorrect/);
+        await page.getByLabel('Only missed').check();
+        assert.match(await page.locator('#recall > p').first().textContent(), /Question 1 of 1$/);
+        await page.locator('[data-action="choose"][data-index="0"]').click();
+        assert.match(await page.getByRole('status').textContent(), /^Correct/);
+        await page.getByRole('button', { name: 'Next', exact: true }).click();
+        await page.getByRole('button', { name: 'Practise missed' }).click();
+        assert.match(await page.locator('#recall').textContent(), /Nothing here/);
+        await page.getByLabel('Only missed').uncheck();
+        await page.getByRole('link', { name: 'Flashcard' }).click();
+        await page.getByRole('button', { name: 'Show formula' }).click();
+        assert.ok(await page.locator('#recall .formula .katex-display').isVisible());
+        await page.getByRole('button', { name: 'Missed it' }).click();
+        await page.getByLabel('Only missed').check();
+        assert.match(await page.locator('#recall > p').first().textContent(), /Question 1 of 1$/);
+        await page.getByRole('button', { name: 'Show formula' }).click();
+        await page.getByRole('button', { name: 'Knew it' }).click();
+        await page.getByLabel('Only missed').uncheck();
+        await page.locator('#lecture-filter').selectOption('10');
+        await page.getByRole('link', { name: 'Multiple choice' }).click();
+        while (await page.locator('#recall h2').textContent() !== 'Two-proportion confidence interval') {
+          const next = page.getByRole('button', { name: 'Next', exact: true });
+          assert.ok(await next.isVisible(), 'Two-proportion confidence interval is in the Lecture 10 deck');
+          await next.click();
+        }
+        await page.evaluate(() => document.fonts.ready);
+        assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), 'Recall page overflows');
+        assert.ok(await page.locator('.option-list button').evaluateAll((options) => options.every((option) =>
+          option.getBoundingClientRect().right <= innerWidth &&
+          (option.scrollWidth <= option.clientWidth + 1 || getComputedStyle(option).overflowX === 'auto'))),
+        'Long formula options must fit or scroll within the button');
         await page.close();
-        console.log(`PASS ${engine} ${width}px: all lecture multipart displays fit; single long expressions may scroll`);
+        console.log(`PASS ${engine} ${width}px: lecture displays, Recall filtering, right/wrong, retry and width`);
       }
     } finally { await browser.close(); }
   }

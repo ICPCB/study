@@ -190,7 +190,15 @@ test('generated Statistics HTML and recall data pass content checks', async (t) 
     } else if (path.endsWith('.svg')) assert.match(data, /<title>[^<]+<\/title>/, path);
     else if (path === 'recall.json') {
       const rendered = JSON.parse(data);
-      assert.deepEqual(Object.values(rendered).map((deck) => deck.length), [64, 71, 84]);
+      assert.deepEqual(Object.values(rendered).map((deck) => deck.length), [373, 71, 84]);
+      assert.deepEqual(Array.from({ length: 11 }, (_, i) =>
+        rendered.formulas.filter(({ lecture }) => lecture === i + 2).length),
+      [14, 31, 36, 52, 26, 40, 39, 29, 30, 40, 36]);
+      for (const item of rendered.formulas) {
+        assert.equal(item.options[item.correct], item.tex, item.id);
+        assert.ok(item.cue && item.trap && new Set(item.options).size === item.options.length, item.id);
+        assert.match(item.tex, /class="katex-display"/, item.id);
+      }
       const ids = Object.values(rendered).flat().map(({ id }) => id);
       assert.equal(new Set(ids).size, ids.length);
       for (const item of Object.values(rendered).flat()) {

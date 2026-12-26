@@ -7,7 +7,7 @@ const base = '/subjects/statistics/';
 const titles = ['Box plots', 'Probability', 'Discrete distributions', 'Continuous distributions',
   'Joint distributions', 'Point estimation and the CLT', 'Confidence intervals', 'Hypothesis tests',
   'Two-sample inference', 'Simple linear regression', 'One-way ANOVA'];
-const decks = { formulas: 64, explain: 71, calculate: 84 };
+const deckNames = ['formulas', 'explain', 'calculate'];
 const label = (name) => name[0].toUpperCase() + name.slice(1);
 const two = (n) => String(n).padStart(2, '0');
 const lectureURL = (n) => base + 'lecture-' + two(n) + '/';
@@ -356,7 +356,7 @@ const recurringFormulas = {
 
 const load = async (path) => JSON.parse(await readFile(new URL(path, import.meta.url), 'utf8'));
 const recallURL = (deck, n) => base + 'recall/?deck=' + deck + (n ? '&lecture=' + n : '');
-const recallLinks = (n) => Object.keys(decks).map((name) => '<a href="' + recallURL(name, n) + '">' + label(name) + '</a>').join('');
+const recallLinks = (n) => deckNames.map((name) => '<a href="' + recallURL(name, n) + '">' + label(name) + '</a>').join('');
 const options = titles.map((title, i) => '<option value="' + (i + 2) + '">' + (i + 2) + ' · ' + title + '</option>').join('');
 
 const selection = {
@@ -375,6 +375,22 @@ export async function buildStatistics(target) {
     const [vi, use] = formulaNames[item.id];
     return { ...associate(item), vi, use };
   });
+  const extraFormulas = await Promise.all(['formula-recall', 'formula-inference', 'formula-extensions'].map(async (file) =>
+    (await readFile(new URL('./content/' + file + '.tsv', import.meta.url), 'utf8'))
+      .trim().split('\n').map((row) => {
+        const fields = row.split('|').map((field) => field.trim());
+        const [section, key, name, cue, tex, distractor, why] = fields;
+        // Extensions can cite sections of the course not published as Study Hub lessons.
+        const lecture = file === 'formula-extensions' && /^L(?:0[2-9]|1[0-2])-S\d{2}$/.test(section)
+          ? Number(section.slice(1, 3)) : lectureOf.get(section);
+        if (fields.length !== 7 || !fields.every(Boolean) || !lecture || tex === distractor) {
+          throw new Error('Invalid formula recall row: ' + row);
+        }
+        return { id: `F-${section}-${key}`, section, lecture, name, cue, tex,
+          options: [tex, distractor], correct: 0, why, trap: why, symbols: '', vi: '' };
+      })));
+  const recall = [...formulas, ...extraFormulas.flat()].sort((a, b) => a.section.localeCompare(b.section));
+  const decks = { formulas: recall.length, explain: explain.length, calculate: 84 };
   const tsv = async (name, columns) => (await readFile(new URL('./content/' + name + '.tsv', import.meta.url), 'utf8'))
     .trim().split('\n').map((line) => Object.fromEntries(line.split('|').map((value, i) =>
       [columns[i], i === 0 ? Number(value) : value])));
@@ -426,10 +442,11 @@ export async function buildStatistics(target) {
       (lecture < 12 ? '<a href="' + lectureURL(lecture + 1) + '">Next lecture</a>' : '') + '</nav></div></div>', 'lecture-shell'));
   }
   await writePage('recall', page('Recall', '<h1>Recall</h1><nav id="deck-links" class="actions" aria-label="Decks">' +
-    recallLinks() + '</nav><noscript><h2>Formula flashcards</h2>' + formulas.map((item) =>
-      '<details><summary>' + escape(item.name) + '</summary><div class="formula">' +
-      equation(item.tex) + '<p lang="vi">' + escape(item.vi) + '</p></div><p>' + rich(item.symbols) +
-      '</p></details>').join('') + '</noscript>' +
+    recallLinks() + '</nav><noscript><h2>Formula flashcards</h2>' + recall.map((item) =>
+      '<details><summary>' + escape(item.name) + '</summary><p>' + rich(item.cue) + '</p><div class="formula">' +
+      equation(item.tex) + (item.vi ? '<p lang="vi">' + escape(item.vi) + '</p>' : '') + '</div>' +
+      (item.symbols ? '<p>' + rich(item.symbols) + '</p>' : '') +
+      '<aside lang="vi">' + rich(item.trap) + '</aside></details>').join('') + '</noscript>' +
     '<div class="actions" id="recall-controls" hidden><label>Lecture <select id="lecture-filter"><option value="">All lectures</option>' +
     options + '</select></label><label class="check"><input id="missed" type="checkbox"> Only missed</label></div>' +
     '<nav class="actions" id="modes" hidden aria-label="Formula mode"><a id="flashcard-mode">Flashcard</a><a id="choice-mode">Multiple choice</a></nav>' +
@@ -447,7 +464,7 @@ export async function buildStatistics(target) {
     }));
   if (overrides.size) throw new Error('Unknown calculation override IDs: ' + [...overrides.keys()].join(', '));
   await writeFile(join(target, 'recall.json'), JSON.stringify({
-    formulas: formulas.map((item) => ({ ...item, name: escape(item.name), vi: escape(item.vi), tex: tex(item.tex, true), options: item.options.map((opt) => tex(opt, true)),
+    formulas: recall.map((item) => ({ ...item, name: escape(item.name), vi: escape(item.vi), tex: tex(item.tex, true), options: item.options.map((opt) => tex(opt, true)),
       cue: rich(item.cue), symbols: rich(item.symbols), why: rich(item.why), trap: rich(item.trap) })),
     explain: explain.map((item) => ({ ...associate(item), prompt: rich(item.prompt), options: item.options.map(rich),
       model: rich(item.model), why: rich(item.why) })),
