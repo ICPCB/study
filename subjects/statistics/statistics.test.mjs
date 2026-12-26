@@ -10,6 +10,25 @@ const source = async (name) => JSON.parse(await readFile(new URL('./content/' + 
 const sections = await source('sections.json');
 const { formulas, explain } = await source('recall.json');
 const sectionIDs = new Set(sections.map(({ id }) => id));
+function balancedFormulaBrackets(tex) {
+  const stack = [];
+  const openers = { ')': '(', ']': '[', '}': '{', '\\}': '\\{' };
+  for (const [token] of tex.matchAll(/\\[{}]|[()[\]{},]/g)) {
+    if (token === ',') {
+      if (stack.length) stack.at(-1).comma = true;
+    } else if (Object.hasOwn(openers, token)) {
+      const open = stack.pop();
+      if (!open || (open.token !== openers[token] &&
+          !(open.comma && ((open.token === '[' && token === ')') || (open.token === '(' && token === ']'))))) {
+        return false;
+      }
+    } else {
+      stack.push({ token, comma: false });
+    }
+  }
+  return stack.length === 0;
+}
+
 const auditPages = [81, 70, 82, 91, 85, 127, 148, 86, 96, 89, 94];
 
 async function assertFormulaAudit(ids) {
@@ -241,6 +260,10 @@ test('generated Statistics HTML and recall data pass content checks', async (t) 
         assert.ok(item.cue && item.trap, item.id);
         assert.equal(item.options.length, 4, item.id);
         assert.equal(new Set(item.options).size, 4, item.id);
+        for (const option of item.options) {
+          const [, tex] = option.match(/<annotation encoding="application\/x-tex">([\s\S]*?)<\/annotation>/) ?? [];
+          assert.ok(tex && balancedFormulaBrackets(tex), `${item.id}: unbalanced formula brackets in ${tex}`);
+        }
         assert.match(item.tex, /class="katex-display"/, item.id);
       }
       const ids = Object.values(rendered).flat().map(({ id }) => id);
