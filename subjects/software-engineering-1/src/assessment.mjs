@@ -24,7 +24,7 @@ const booth=svg(700,444,startDot(88,34),trans([[88,43],[88,53]]),
  trans([[604,53],[604,22],[5,22],[5,81],[12,81]],'After 30 s [no confirmation]',472,13),
  trans([[611,107],[611,310]],'Record\npressed',621,220,'start'),
  trans([[543,339],[433,339]],'Stop pressed',488,329),
- trans([[302,310],[302,222],[75,222],[75,107]],'File saved / show reference',190,212),
+  trans([[302,310],[302,222],[75,222],[75,107]],'File saved / show file reference',190,212),
  trans([[276,337],[162,337]],'Save failed',219,327),
  trans([[612,380],[612,419],[57,419],[57,364]],'Hardware fault detected',330,407),
  trans([[32,310],[32,107]],'Reset completed\n[hardware OK]',41,276,'start'));
@@ -59,7 +59,7 @@ export const firstAnswers = day('Mock 1 key: SoundCommons',
    ['Exceptions','Step 3: invalid reference → show rejection, stay Idle. Step 4: level too high → warn, return Idle. Step 5: no confirmation for 30 s → return Idle. Step 6: hardware fault → stop capture, show fault. Step 8: save fails → show fault, issue no file reference.'],['Extra row: Postconditions','On success the saved file has a reference shown to the host. A failed attempt does not show a success reference.']]))+
   p('An issued reference is not necessarily valid. Requiring a valid reference up front would rule out the exception at step 3.')),
  solved('q3','Question 3 · Six console states',fig(booth,'Leaving Recording by either Stop or a fault runs exit: stop capture.')+
-  answer(p('Reference entered has two results. [valid] leads to Calibrating. [invalid] shows a rejection and stays in Idle. A high level shows a warning and goes back to Idle. Only a completed reset with hardware OK leaves Fault.'))+
+   answer(p('Read each arrow as event [guard] / effect. An invalid reference shows a rejection and stays in Idle; a high level shows a warning and returns to Idle; a saved file shows its reference before returning to Idle. Other actions, such as stopping capture, belong to the states as drawn. Only a completed reset with hardware OK leaves Fault.'))+
   p('The 30-second timeout starts on entry to Ready, not when the host opens the console.')),
  solved('trace','Trace four paths and log a mistake',
   table(['Pass','Path'],[['Successful session','Idle → Calibrating → Ready → Recording → Saving → Idle.'],['No Record press','Idle → Calibrating → Ready → Idle after 30 s.'],['Hardware fault during recording','Recording → Fault. Capture stops before the error is shown.'],['Save failure','Saving → Fault, no reference. A finished reset with working hardware takes Fault → Idle.']])+
@@ -79,7 +79,8 @@ const skyClasses=svg(650,491,
  line([[324,264],[324,348]],{label:'has decision log',lx:332,ly:307,anchor:'start'}),card(332,282,'1'),card(332,341,'0..1'),
  line([[404,382],[489,382]],{label:'reviewed by',lx:448,ly:372}),card(410,401,'0..*'),card(482,401,'0..1','end'));
 const skySeq=seq(790,[a('u','Observer',68),o('s',':BookingScreen',206,115),o('b',':ReservationService',366,139),o('p',':ReservationPolicy',535,138),o('f',':ForecastSource',703,129)],[
- {m:['u','s','submitRequest(data)']},{m:['s','b','requestBooking(data)']},{m:['b','p','evaluate(data)']},
+  {m:['u','s','submitRequest(data)']},{m:['s','b','requestBooking(data)']},{m:['b','p','evaluate(data)']},
+  {self:'p',left:true,text:'checkCapacity(slot)'},
  {m:['p','f','cloudCover(slot)']},{m:['f','p','cloud reading'],ret:true},{m:['p','b','policy decision'],ret:true},
  {frame:'alt',x:8,w:454,gx:79,guard:'accepted'}, {self:'b',left:true,text:'confirm()'}, {m:['b','s','booking reference'],ret:true,off:false},{m:['s','u','confirmation'],ret:true,off:false},
  {els:'rejected'},{m:['b','s','rejection reason'],ret:true},{m:['s','u','rejection notice'],ret:true},{end:1}]);
@@ -109,7 +110,7 @@ export const secondAnswers=day('Mock 2 key: SkySessions',
   table(['Question','Points by part','Total'],[['1','Five testable rules 10; order and capacity or forecast handling 8.','18'],['2','Correct category plus a clear target 3; metric and test conditions 2, for each of three NFRs.','15'],['3','Classes and scope 6; attributes or operations 4; relationships 6; multiplicities 6.','22'],['4','Lifelines 4; calls and returns 6; alt 6; both actor outcomes 4.','20'],['5','Test cases, driver, unit, stubs and results 5; five test groups at 2 each.','15'],['6','Three parts worth 3, 4 and 3.','10']])+
   tip('Total: 100. Give credit to a different representation if it keeps the rules and has clear, consistent assumptions.')),
  solved('requirements','Questions 1–2 · Testable and measurable requirements',
-  answer(h('Q1 · Functional requirements')+steps('The system shall accept only a duration that is a whole number from 5 to 45 minutes.','If the duration is invalid, the system shall reject the request without checking capacity or the forecast.','For a valid duration, the system shall check slot capacity before it asks for the forecast.','If the slot has no capacity, the system shall reject the request without asking for the forecast.','If no forecast is available, the system shall show “Forecast unavailable”.','The system shall confirm the booking only if the cloud value is at most 65%.','If the cloud value is above 65%, the system shall reject the request and show the cloud limit as the reason.','The system shall show a booking reference only after it confirms the booking.','The system shall record exactly one decision for each accepted or rejected request.')+
+   answer(h('Q1 · Functional requirements')+steps('If the duration is not an integer from 5 to 45 minutes inclusive, the system shall reject the request, show the reason, and check neither capacity nor forecast.','For a valid duration, the system shall check slot capacity before it asks for the forecast.','If the slot has no capacity, the system shall reject the request without asking for the forecast.','If no forecast is available, the system shall show “Forecast unavailable” and shall not confirm a booking.','If capacity is available and the returned cloud value is at most 65%, the system shall confirm the booking and show its reference.','If the cloud value is above 65%, the system shall reject the request and show the cloud limit as the reason.','The system shall record exactly one log entry for each accepted or rejected decision.')+
   h('Q2 · NFRs')+table(['Type','Suggested requirement','Verification'],[['Product','During a 15-minute run at 30 concurrent requests, ≥95% of responses finish within 2 seconds.','Wall-clock response time from submission to visible confirmation/rejection; count both outcomes.'],['Organizational','Every completed decision shall satisfy the internal audit rule.','Compare booking references against logs; exactly one log for 100% of completed decisions.'],['External','Under the fictional venue agreement, remove visit contact details within 30 days.','100% of completed-visit contacts absent by the target age; compare against known completed visits.']]))+
   p('Assumptions: load, time, percentages and the 30-day limit are examples.')),
  solved('classes','Question 3 · Domain class diagram',fig(skyClasses,'Nine classes. An unevaluated Booking can have no DecisionLog. An unreviewed log can have no Coordinator.')+

@@ -76,7 +76,7 @@ export const processMain = [
     table(['McCall group', 'Question', 'Factors'], [['Operation', 'Does it work well when we use it?', 'Correctness, reliability, usability, integrity, efficiency'], ['Revision', 'Can we fix or change it?', 'Maintainability, flexibility, testability'], ['Transition', 'Can we move it to a new setting?', 'Portability, reusability, interoperability']]) +
     h('Three kinds of cost') + table(['Cost', 'What belongs here'], [['Prevention [phòng ngừa]', 'Planning, training and <b>test planning</b>'], ['Appraisal [đánh giá]', 'Reviews, testing and <b>debugging</b>'], ['Failure [hỏng]', 'Costs that would disappear if no errors appeared before shipping']]) +
     p('Some books split failure cost into internal (before release) and external (after release).') +
-    p('A <b>bug</b> is a coding mistake. A <b>flaw</b> [lỗi thiết kế] is a design mistake. <b>SQA</b> covers standards, reviews, testing, change management, training and risk.') +
+    p('A <b>bug</b> is a coding mistake. A <b>flaw</b> [lỗi thiết kế] is a design mistake. <b>SQA</b> covers standards, reviews and audits, testing, defect analysis, change control, training, suppliers, security, safety and risk.') +
     h('Try it') + p('Name the cost: (a) a course on safe coding; (b) writing the test plan; (c) running tests and debugging; (d) paying customers back after a crash.')),
   lp('goodenough', '“Good enough” software',
     p('<b>“Good enough” software</b> [phần mềm đủ tốt] does its main jobs well but has known bugs in less important features. Perfect software costs too much and arrives too late. Very poor software does not sell.') +
@@ -90,7 +90,7 @@ export const processMain = [
     p('<b>Five layers around the SCIs, inside to outside:</b> identification → change control → version control → configuration auditing → reporting. Some books call reporting “status accounting”.') +
     h('The repository answers questions') + table(['Feature of the repository [kho lưu trữ]', 'What it answers'], [['Versioning', 'Which version is this?'], ['Dependency tracking and change management', 'What else does this change affect?'], ['Requirements tracing', 'Which requirement does this item serve?'], ['Configuration management', 'Which versions belong to this release?'], ['Audit trail', 'Who changed what, when and why?']]) +
     p('<b>Four elements of an SCM system:</b> component (tools that store items), process (procedures), construction (tools that build the right version), human (how the team uses them).') +
-    p('<b>Continuous integration (CI)</b> [tích hợp liên tục]: add each change to the shared code quickly, then build and test it automatically. Benefits: faster feedback, better quality, lower risk, better reporting.')),
+    p('<b>Continuous integration (CI)</b> [tích hợp liên tục]: keep variants few, integrate small changes early and often, then build and test automatically. Benefits: faster feedback, better quality, lower risk and better reporting.')),
   lp('scm-change', 'Baselines and change requests',
     h('Worked example: when does a design become a baseline?') +
     answer(p('The team writes a design. Before review, anyone on the team may change it quickly. A technical review finds two errors. They are fixed and the design is approved. <b>Now it is a baseline</b> [mốc đã được duyệt]. From now on, each change needs a formal request, a check and approval.')) +

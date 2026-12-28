@@ -104,15 +104,15 @@ export const nfrGroups = lp('nfr-groups', 'NFR types and hidden NFRs',
   table(['NFR', 'Kind', 'Why?'], [['Scalability [khả năng mở rộng]', 'Explicit', 'It must work for many users.'], ['Elasticity [khả năng co giãn]', 'Explicit', 'It must handle a sudden peak, then use fewer resources.'], ['Internationalization', 'Explicit', 'It needs different languages and currencies.'], ['Security', 'Implicit', 'Fans pay online, so their data must be protected.'], ['Availability', 'Implicit', 'The site must open when sales start.'], ['Reliability', 'Implicit', 'A paid order must not be lost.']]));
 
 export const nfrFive = lp('nfr-five', 'Five qualities worth practising',
-  p('These five are all Product NFRs. For each one, write three things: <b>rule + metric + target</b>. The examples use a museum tour portal.') +
+  p('These are Product NFRs for a museum tour portal. An unmeasurable or unrelated NFR risks earning no credit. For each one, state a <b>product-specific metric, a target with units, and the conditions</b>. Label invented targets as assumptions.') +
   answer(table(['Quality', 'Requirement', 'Metric and target'], [
-    ['Performance [hiệu năng]', 'With 40 users at the same time, the portal shall show search results within 1.5 seconds.', 'Searches that finish in time: at least 95%'],
+    ['Performance [hiệu năng]', 'With 40 concurrent users, at least 95% of searches shall return results within 1.5 seconds.', 'Percentage of searches meeting the time limit'],
     ['Security [bảo mật]', 'The portal shall lock a staff account after 3 wrong passwords in a row.', 'Test accounts locked: 100% of 20'],
-    ['Reliability [độ tin cậy]', 'The portal shall save visitor check-ins without losing them.', 'Saved check-ins ÷ sent check-ins: at least 99.9%'],
-    ['Availability [tính sẵn sàng]', 'The portal shall be available from 08:00 to 18:00 on opening days.', 'Downtime in these hours: at most 10 minutes per month'],
+    ['Reliability [độ tin cậy]', 'The portal shall save at least 99.9% of check-ins sent by working scanners during opening hours.', 'Saved check-ins divided by sent check-ins'],
+    ['Availability [tính sẵn sàng]', 'From 08:00 to 18:00 on opening days, the portal shall have at most 10 minutes of downtime per month.', 'Minutes unavailable during opening hours'],
     ['Robustness [khả năng chịu lỗi]', 'If a scanner sends an unknown tour ID, the portal shall show an error and keep running.', 'Crashes in 100 invalid scans: 0']])) +
   h('How to tell them apart') + list('<b>Availability:</b> can people use it when they need it?', '<b>Reliability:</b> does it do the job correctly each time?', '<b>Robustness:</b> does it keep working after bad input?', '<b>Security:</b> does it keep the wrong people out?') +
-  tip('Work after a lost connection fits reliability in the lecture. For robustness, bad input is the safer example. The numbers here are assumptions; write “Assumption” if the case gives no number.'));
+  tip('The same outage can test two qualities. Reliability measures how often the intended operation succeeds. Robustness measures how the product handles the fault and recovers, even if the operation fails. Targets here are assumptions.'));
 
 export const nfrTask = practice(lp('nfr-task', 'Practice: write five measured NFRs',
   task('ClearAir measures the air in 30 classrooms. Every minute, a sensor in each room sends a CO₂ value to a server. Teachers open a page to see the value for their own room. If the air is bad, the page shows “Open the windows”. The school is open from 07:00 to 17:00.',
@@ -137,7 +137,8 @@ const dashed = svg(640, 176,
 export const classKinds = lp('class-kinds', 'What can be a class?',
   p('Seven kinds of thing in a case can become an analysis class. The example is a city library.') +
   answer(table(['Category', 'Library example'], [['External entity [thực thể bên ngoài]', 'PaymentService'], ['Thing [vật hoặc thông tin]', 'LoanReceipt'], ['Occurrence or event [sự kiện]', 'BookReturn'], ['Role [vai trò]', 'Librarian'], ['Organizational unit [đơn vị tổ chức]', 'ChildrenDepartment'], ['Place [địa điểm]', 'ReadingRoom'], ['Structure [cấu trúc]', 'SelfServiceKiosk']])) +
-  p('Some classes fit two categories. Choose one and give a reason: “Librarian is a role, because it describes the job a person does in the system.”') +
+  p('Underline nouns, merge synonyms and sort candidates by kind. Ask whether the system retains information about each candidate, whether it provides needed services, whether it has several attributes of its own, whether instances share those attributes and operations, and whether it supplies or consumes essential information. Verbs help identify operations and relationships.') +
+  p('For example, keep Kiosk because it has a location, status and work to do. Treat a kiosk serial number as an attribute, not a separate class.') +
   p('<b>Four kinds of operation:</b> change data, calculate, ask about a state, watch for an event.') +
   tip('Do not make many classes for people and forget the devices. Keep the main device or server, leave out buttons and database connections, and use at most ten classes.') +
   h('Try it') + p('Name the category of each class: Borrower, LateFeeNotice, BookReservation, MainBranch.'));

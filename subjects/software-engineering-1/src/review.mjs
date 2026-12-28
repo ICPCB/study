@@ -60,7 +60,7 @@ export const reviewSolutions = [
   h('2 · Choose a nickname')+answer(p('Player → ProfileScreen: submitName(name). ProfileScreen → NameRegistry: checkName(name). NameRegistry ⇢ ProfileScreen: availability result. After that, the screen selects [available] → welcome or [not available] → rename prompt; both are dashed returns to Player.'))+
   tip('In 1, having a ticket is not the same as having a valid ticket. In 2, wait for the data before testing the guard; use a dashed return for a result.')),
  lp('s-review-3','Quick key 3–4 · Activity diagram and statechart',
-  h('3 · Kiosk poster')+answer(p('At the loop decision, [poster remains] consumes one item; [none remains] exits. Fork resize and layout, join both completions, then export the preview and return to the decision. Two items produce exactly two exports. An empty queue launches no parallel work.'))+
+  h('3 · Kiosk poster')+answer(p('Merge the initial flow and the loop-back flow before the decision. At the decision, [poster remains] consumes one item; [none remains] exits. Fork resize and layout, join both completions, then export the preview and return to the merge. Two items produce exactly two exports. An empty queue launches no parallel work.'))+
   h('4 · Presentation remote')+fig(clicker,'Measure the timeout from entry into Discovering. Disconnected and Warning are modes, not actions.')+
   p('Initial → Disconnected. Use the event Low battery detected rather than writing only a guard.')),
  lp('s-review-5','Quick key 5–6 · Requirements and classes',

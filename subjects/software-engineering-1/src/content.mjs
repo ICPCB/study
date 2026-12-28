@@ -24,8 +24,8 @@ const clay = svg(650, 469,
   uc(222, 77, 'Reserve a wheel', { rx: 76 }), uc(222, 175, 'Cancel reservation', { rx: 76 }),
   uc(430, 135, 'Check membership', { rx: 76 }), uc(430, 65, 'Join waiting list', { rx: 72 }),
   uc(222, 263, 'View reservation', { rx: 76 }), uc(228, 346, 'Block wheel for service', { rx: 84 }), uc(228, 420, 'Reopen serviced wheel', { rx: 84 }),
-  actor(60, 148, 'Member'), assoc(80, 164, 222, 77, 76), assoc(80, 171, 222, 175, 76),assoc(80,180,222,263,76),
-  actor(60,356,'Technician'),assoc(80,376,228,346,84),assoc(80,386,228,420,84),
+  actor(60, 148, 'Member'), line([[74,170],[104,155],[104,77],[146,77]]), line([[74,170],[146,175]]), line([[74,170],[104,190],[104,263],[146,263]]),
+  actor(60,356,'Technician'),line([[74,378],[104,365],[104,346],[144,346]]),line([[74,378],[104,390],[104,420],[144,420]]),
   ext(537, 113, 112, 44, 'Membership\nregistry'), assoc(537, 135, 430, 135, 76),
   dep([222, 77], [430, 135], 'include', { r1: [76, 27], r2: [76, 27], lx: 324, ly: 112 }),
   dep([222, 175], [430, 135], 'include', { r1: [76, 27], r2: [76, 27], lx: 331, ly: 165 }),
@@ -52,7 +52,7 @@ export const timer = svg(650, 276,
   startDot(100,14), trans([[100,23],[100,48]]),
   state(22,48,155,'Idle',['do: show set duration']), state(255,48,155,'Counting',['do: count down']),
   state(472,48,155,'Paused',['do: show remaining time']), state(255,194,155,'Ringing',['entry: sound once','do: show “Done”']),
-  trans([[177,80],[255,80]],'Start pressed\n/ loadPreset()',216,40),
+  trans([[177,80],[255,80]],'Start pressed\n/ load preset',216,40),
   trans([[410,66],[472,66]],'Pause\npressed',443,47), trans([[472,101],[410,101]],'Resume\npressed',441,119),
   trans([[334,102],[334,194]],'Time elapsed',345,159,'start'),
   trans([[255,228],[100,228],[100,102]],'Dismiss pressed',179,220));
@@ -170,7 +170,7 @@ export const days = [
    fig(timer,'One device. Remaining time does not fall in Paused.') +
    answer(p('Assumption: the preset duration is loaded only on Start from Idle. Resuming does not load it again. The timer beeps on entry into Ringing, not repeatedly.')) +
    answer(p('Idle → Counting → Paused → Counting → Ringing → Idle. In Paused the stored remaining time is unchanged. Dismiss clears the Done view by entering Idle.')) +
-   tip('The arrow label Start pressed / loadPreset() answers the last question. Do not load the preset at entry to Counting. Resume also enters Counting and must keep the remaining time.'))),
+   tip('The arrow label Start pressed / load preset answers the last question. Do not load the preset at entry to Counting. Resume also enters Counting and must keep the remaining time.'))),
  day('Requirements and class diagrams',
   lp('learn','Write requirements you can test',
    p('A user requirement states a goal. System requirements say what the software will do. “Show what supplies we have” does not say who may see the list, when it updates or what an empty list shows.') +
@@ -194,7 +194,7 @@ export const days = [
    h('Try concrete inputs') + p('Try 0 grams, the exact stock and 1 gram more. A request connects a gardener to a packet; do not replace it with a direct gardener-to-packet link.')),
   lp('answer','Suggested solution: SeedShelf',
    fig(seeds,'Seven classes. Each request is for one packet and one slot. The triangle points to SeedPacket.') +
-   answer(steps('The system shall record the gardener, packet and requested quantity for each submitted request.',
+   answer(steps('The system shall record the gardener, packet, requested quantity, pickup slot and status for each submitted request.',
     'If the requested quantity is zero or negative, the system shall reject the request without decreasing availability.',
     'If the requested quantity exceeds availability, the system shall reject the request without decreasing availability.',
     'If the selected slot is closed, the system shall reject the request without reserving anything.',

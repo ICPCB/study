@@ -16,7 +16,7 @@ const outlines = [
   [['Learn the symbols with two diagrams', 'drawing'], ['Trace a loop and read the lanes', 'work-drawing'], ['Find errors before drawing', 'errors'], ['Draw the quote workflow alone', 'task'], ['Recall and fill in the blanks', 'remember']],
   [['Learn events, guards and operations', 'drawing'], ['Work through the curtain controller', 'work-map'], ['Find the errors', 'errors'], ['Draw the display mister alone', 'task2'], ['Recall and fill in the blanks', 'remember']],
   [['See who needs what, and sort requirements', 'stakeholders'], ['Split a requirement into rules', 'req-work'], ['Write NFRs with a metric and a target', 'nfr'], ['Learn class notation and one full example', 'drawing'], ['Do SeedShelf alone', 'task'], ['Recall and fill in the blanks', 'remember']],
-  [['Learn the testing stages', 'stages'], ['Write tests in words and tests from states', 'reqtest'], ['Draw a scaffold and do PosterQuote', 'scaffold'], ['Name activities and umbrella activities', 'method'], ['Choose a process model', 'models'], ['Learn Scrum, XP and product types', 'agile'], ['Learn quality and SCM', 'quality'], ['Recall and fill in the blanks', 'remember']],
+  [['Learn the testing stages', 'stages'], ['Write tests in words and tests from states', 'reqtest'], ['Draw a scaffold and do PosterQuote', 'scaffold'], ['Practise three questions without code', 'no-code-task'], ['Name activities and umbrella activities', 'method'], ['Choose a process model', 'models'], ['Learn Scrum, XP and product types', 'agile'], ['Learn quality and SCM', 'quality'], ['Recall and fill in the blanks', 'remember']],
 ];
 const notes = [
   'Short of time? Do the symbols, the seven fields and ClayCircle. The workshop recording is extra practice.',

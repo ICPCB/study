@@ -39,6 +39,9 @@ footer { position:absolute; display:flex; justify-content:space-between; bottom:
  .toc { display:block; margin-top:12px } .toc a { padding:2px 0; border-bottom:1px solid #e3eaf1 }
  .words { font:13px/1.5 'Helvetica Neue',Arial,sans-serif; color:#455d70 } .wordlist { margin:8px 0 }
  .sheet[data-kind="review"] h1 { margin-bottom:14px } .compact td,.compact th { padding:4px 8px }
+ #d6-s-no-code-task h2 { margin-top:10px }
+ #d6-s-no-code-task table { margin:6px 0 8px }
+ #d6-s-no-code-task th,#d6-s-no-code-task td { padding:4px 8px }
  .blank { table-layout:fixed } .blank td { height:52px } .blank th { border-right:1px solid #405a70 }
  .blank td + td { border-left:1px solid #cad4df }
  #review-chooser .blank th:first-child { width:40% }
