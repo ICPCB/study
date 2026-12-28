@@ -3,7 +3,9 @@
 # ///
 """Recompute solve keys from the numerical inputs printed in each exercise."""
 
+import json
 import re
+import sys
 from ast import literal_eval
 from collections import Counter
 from itertools import product
@@ -12,7 +14,8 @@ from pathlib import Path
 from statistics import mean, median, pstdev, pvariance, stdev, variance
 
 from scipy.integrate import quad
-from scipy.stats import binom, chi2, expon, f, geom, hypergeom, multinomial, nbinom, norm, poisson, rankdata, t, ttest_1samp
+from scipy.optimize import minimize_scalar
+from scipy.stats import binom, chi2, expon, f, geom, hypergeom, multinomial, nbinom, norm, poisson, powerlaw, rankdata, t, ttest_1samp
 
 
 def upper_fence(low, high):
@@ -40,11 +43,34 @@ def rank_sum(*values):
     return sum(rankdata(values)[:3])
 
 
-def variance_ratio_limit(n, m, v, w, supplied):
-    cutoff = f.ppf(0.975, n-1, m-1)
+def checked_cutoff(distribution, tail, supplied, *df):
+    cutoff = distribution.isf(tail, *df)
     if abs(supplied - cutoff) > 0.00005:
-        raise ValueError(f'incorrect supplied F cutoff: {supplied}; expected {cutoff:.4f}')
-    return v / w / cutoff
+        raise ValueError(f'incorrect supplied cutoff: {supplied}; expected {cutoff:.4f}')
+    return cutoff
+
+
+def chi_bracket(stat, df, a, b, p, q, two_sided=False):
+    checked_cutoff(chi2, p, a, df)
+    checked_cutoff(chi2, q, b, df)
+    observed = chi2.cdf(stat, df)
+    if not 1-p < observed < 1-q or (two_sided and observed >= 0.5):
+        raise ValueError('supplied chi-square entries do not bound the smaller/left tail')
+    return 2*(1-q) if two_sided else 1-p
+
+
+def anova_bracket(groups, total, stat, a, b, p, q):
+    df = (groups-1, total-groups)
+    checked_cutoff(f, p, a, *df)
+    checked_cutoff(f, q, b, *df)
+    if not q < f.sf(stat, *df) < p:
+        raise ValueError('supplied F entries do not bound the P-value')
+    return p
+
+
+def power_mle(*xs):
+    return minimize_scalar(lambda shape: -sum(powerlaw.logpdf(xs, shape)),
+                           bounds=(0.01, 100), method='bounded').x
 
 
 # Each function accepts only visible exercise inputs, in reading order. The UI
@@ -127,6 +153,7 @@ SOLVERS = {
     'normal-mle': lambda *xs: pstdev(xs)**2,
     'uniform-boundary': lambda *xs: max(xs),
     'fisher-information': lambda r,n: r/sqrt(n),
+    'power-mle': power_mle,
     'given-margin': lambda x,e: (x+e)-(x-e),
     'known-mean-limit': lambda s,n,x,c: norm.interval(c,x,s/sqrt(n))[1],
     'known-one-sided': lambda s,n,x,c: norm.isf(c,x,s/sqrt(n)),
@@ -134,11 +161,8 @@ SOLVERS = {
     'mean-sample-size': lambda s,c,e: ceil((norm.isf((1-c)/2)*s/e)**2),
     'unknown-mean-limit': lambda n,x,s,c: t.interval(c,n-1,x,s/sqrt(n))[0],
     'unknown-bound': lambda x,s,n,c: t.ppf(c,n-1,x,s/sqrt(n)),
-    'student-construction': lambda df,z,u: z*sqrt(df/u),
-    'student-density': lambda df,x: t.pdf(x,df),
-    'chi-square-density': lambda df,x: chi2.pdf(x,df),
     'variance-limit': lambda n,v,c: v/(chi2.interval(c,n-1)[1]/(n-1)),
-    'sd-limit': lambda n,v,c: sqrt(v/(chi2.interval(c,n-1)[0]/(n-1))),
+    'sd-limit': lambda n,v,c,q: sqrt((n-1)*v/checked_cutoff(chi2,(1+c)/2,q,n-1)),
     'wald-limit': lambda x,n,c: norm.interval(c,x/n,sqrt(x*(n-x)/n**3))[0],
     'plus-four': lambda n,x,z: (x+2)/(n+4)+z*binom.std(n+4,(x+2)/(n+4))/(n+4),
     'wilson-center': lambda x,n,z: (x/n+z*z/(2*n))/(1+z*z/n),
@@ -161,8 +185,10 @@ SOLVERS = {
     't-two-bracket': lambda x,n,a,b,p,q: bracket(x,n,[a,b],[p,q],'two')[1],
     'chi-upper-stat': lambda n,s,v,_c: (n-1)*s/v,
     'chi-lower-critical': lambda n,a: chi2.ppf(a,n-1),
-    'chi-two-p': lambda x,n: 2*min(chi2.cdf(x,n),chi2.sf(x,n)),
+    'chi-two-bracket': lambda *args: chi_bracket(*args, two_sided=True),
+    'chi-lower-bracket': chi_bracket,
     'prop-lower-stat': lambda x,n,p: (x-binom.mean(n,p))/binom.std(n,p),
+    'prop-upper-p': lambda x,n,p: norm.sf(x,binom.mean(n,p),binom.std(n,p)),
     'prop-upper-count': lambda n,p,a: floor(norm.isf(a,n*p,binom.std(n,p)))+1,
     'roadmap': lambda n,a: t.isf(a/2,n-1),
     'known-diff-test': lambda s,r,n,m,a,b: (a-b)/sqrt(s*s/n+r*r/m),
@@ -173,7 +199,7 @@ SOLVERS = {
     'welch-df': lambda n,m,v,w: (v/n+w/m)**2/((v/n)**2/(n-1)+(w/m)**2/(m-1)),
     'welch-ci': lambda n,m,a,b,v,w,q: a-b-q*sqrt(v/n+w/m),
     'variance-ratio': lambda n,m,v,w: v/w,
-    'variance-ratio-limit': variance_ratio_limit,
+    'variance-ratio-limit': lambda n,m,v,w,q: v/w/checked_cutoff(f,.025,q,n-1,m-1),
     'paired-raw': lambda *xs: ttest_1samp([a-b for a,b in zip(xs[:5],xs[5:],strict=True)],0).statistic,
     'paired-ci': lambda n,d,s,c: t.interval(c,n-1,d,s/sqrt(n))[1],
     'rank-sum': rank_sum,
@@ -205,23 +231,81 @@ SOLVERS = {
     'treatment-ss': lambda a,b,c,x,y,z: (a+b+c)*pvariance([x]*a+[y]*b+[z]*c),
     'within-ss': lambda a,b,c,x,y,z: sum(n*v for n,v in zip((a-1,b-1,c-1),(x,y,z))),
     'anova-f': lambda n,tr,total: (tr/2)/((total-tr)/(n-3)),
-    'anova-p': lambda a,n,x: f.sf(x,a-1,n-a),
+    'anova-bracket': anova_bracket,
     'expected-mstr': lambda n,a,b,c,v: v+3*n*pvariance((a,b,c))/2,
     'f-from-t': lambda x: x*x,
-    'f-density': lambda a,b,x: f.pdf(x,a,b),
+    'anova-table': lambda total,err,d,df: (total-err)*(df-d)/(err*d),
     'computational-ss': lambda a,b,c,x,y,z,ss: ss-sum(v*v/n for v,n in zip((x,y,z),(a,b,c))),
 }
 
 
-def main():
+def table_phi(z):
+    # Exam normal table: round the standardized statistic before reading Phi.
+    # Beyond the table, these deck examples use tails negligible at four places.
+    return round(float(norm.cdf(round(float(z), 2))), 4)
+
+
+def critical(distribution, tail, *df):
+    # The booklet prints common z critical values and other critical rows to four places.
+    return round(float(distribution.isf(tail, *df)), 4)
+
+
+def mean_ci(center, scale, alpha, df=None):
+    margin = (critical(norm, alpha) if df is None else critical(t, alpha, df))*scale
+    return center-margin, center+margin
+
+
+TABLE_SOLVERS = {
+    'normal-interval': lambda m,s,l,u: table_phi((u-m)/s)-table_phi((l-m)/s),
+    'normal-quantile': lambda m,s,p: m+s*round(float(norm.isf(p)),2),
+    'binomial-correction': lambda n,p,k: table_phi((k+.5-n*p)/sqrt(n*p*(1-p))),
+    'poisson-correction': lambda m,k: 1-table_phi((k-.5-m)/sqrt(m)),
+    'clt-mean': lambda m,s,n,x: table_phi((x-m)*sqrt(n)/s),
+    'clt-total': lambda m,s,n,x: 1-table_phi((x-n*m)/(s*sqrt(n))),
+    'difference-of-means': lambda a,b,s,r,n,m: table_phi((b-a)/sqrt(s*s/n+r*r/m)),
+    'known-mean-limit': lambda s,n,x,c: mean_ci(x,s/sqrt(n),(1-c)/2)[1],
+    'known-one-sided': lambda s,n,x,c: mean_ci(x,s/sqrt(n),1-c)[0],
+    'mean-sample-size': lambda s,c,e: ceil((critical(norm,(1-c)/2)*s/e)**2),
+    'unknown-mean-limit': lambda n,x,s,c: mean_ci(x,s/sqrt(n),(1-c)/2,n-1)[0],
+    'unknown-bound': lambda x,s,n,c: mean_ci(x,s/sqrt(n),1-c,n-1)[1],
+    'variance-limit': lambda n,v,c: (n-1)*v/critical(chi2,(1-c)/2,n-1),
+    'sd-limit': lambda n,v,c,q: sqrt((n-1)*v/q),
+    'wald-limit': lambda x,n,c: mean_ci(x/n,sqrt((x/n)*(1-x/n)/n),(1-c)/2)[0],
+    'reverse-confidence': lambda e,s,n: 2*table_phi(e*sqrt(n)/s)-1,
+    'conservative-size': lambda e,c: ceil((critical(norm,(1-c)/2)*.5/e)**2),
+    'z-upper-cutoff': lambda m,n,s,a: mean_ci(m,s/sqrt(n),a)[1],
+    'z-lower-p': lambda s,n,x,h: table_phi((x-h)*sqrt(n)/s),
+    'z-two-p': lambda m,s,n,x: 2*(1-table_phi(abs(x-m)*sqrt(n)/s)),
+    'z-beta': lambda s,n,x,m: table_phi((x-m)*sqrt(n)/s),
+    'z-two-beta': lambda l,u,m,s: table_phi((u-m)/s)-table_phi((l-m)/s),
+    'z-plan-power': lambda s,a,p,d: ceil(((critical(norm,a/2)+critical(norm,1-p))*s/d)**2),
+    'chi-lower-critical': lambda n,a: critical(chi2,1-a,n-1),
+    'prop-upper-p': lambda x,n,p: 1-table_phi((x/n-p)/sqrt(p*(1-p)/n)),
+    'prop-upper-count': lambda n,p,a: floor(mean_ci(n*p,sqrt(n*p*(1-p)),a)[1])+1,
+    'roadmap': lambda n,a: critical(t,a/2,n-1),
+    'known-diff-bound': lambda d,n,m,s,r,c: mean_ci(d,sqrt(s*s/n+r*r/m),1-c)[0],
+    'pooled-ci': lambda n,m,a,b,s,c: mean_ci(a-b,s*sqrt(1/n+1/m),(1-c)/2,n+m-2)[1],
+    'variance-ratio-limit': lambda n,m,v,w,q: v/w/q,
+    'paired-ci': lambda n,d,s,c: mean_ci(d,s/sqrt(n),(1-c)/2,n-1)[1],
+    'two-prop-ci': lambda a,n,b,m,c: mean_ci(a/n-b/m,sqrt((a/n)*(1-a/n)/n+(b/m)*(1-b/m)/m),(1-c)/2)[0],
+    'slope-ci': lambda n,b,m,xx,c: mean_ci(b,sqrt(m/xx),(1-c)/2,n-2)[1],
+    'coefficient-ci': lambda n,b,x,xx,m,c: mean_ci(b,sqrt(m*(1/n+x*x/xx)),(1-c)/2,n-2)[0],
+    'mean-response-ci': lambda n,x,xx,m,y,x0,c: mean_ci(y,sqrt(m*(1/n+(x0-x)**2/xx)),(1-c)/2,n-2)[0],
+    'individual-prediction': lambda n,m,y,c: mean_ci(y,sqrt(m*(1+1/n)),(1-c)/2,n-2)[1],
+}
+
+
+def main(propose=False):
     seen = set()
     passed = Counter()
     issues = []
+    proposals = {}
+    table_checked = 0
     for path in sorted((Path(__file__).parent/'content').glob('solve-*.tsv')):
         for line in path.read_text(encoding='utf-8').splitlines():
             if not line or line.startswith('#'):
                 continue
-            section, key, prompt, _, _, _, expected, *_ = line.split('|')
+            section, key, prompt, _, _, _, expected, _, _, *grading = line.split('|')
             lecture = int(section[1:3])
             if key in seen:
                 issues.append(f'{section} {key}: duplicate verification key')
@@ -233,16 +317,35 @@ def main():
                 issues.append(f'{section} {key}: {error}')
                 continue
             decimals = len(expected.partition('.')[2])
-            if f'{result:.{decimals}f}' == expected:
+            exact = f'{result:.{decimals}f}'
+            table = None
+            if key in TABLE_SOLVERS:
+                table_checked += 1
+                rounded = TABLE_SOLVERS[key](*inputs)
+                table = f'{rounded:.{decimals}f}'
+                if table == exact:
+                    table = None
+                elif not decimals:
+                    issues.append(f'{section} {key}: table work changes exact integer answer to {table}')
+            if propose:
+                proposals[key] = [exact, table]
+                continue
+            if exact == expected:
                 passed[lecture] += 1
             else:
-                issues.append(f'{section} {key}: stored {expected}; independently computed {result:.{decimals}f} ({result:.10g})')
+                issues.append(f'{section} {key}: stored {expected}; independently computed {exact} ({result:.10g})')
+            grading_key = 'exact' if key.endswith('-bracket') else table
+            if grading != ([grading_key] if grading_key else []):
+                issues.append(f'{section} {key}: stored grading {grading}; independently computed {grading_key}')
     issues.extend(f'Unused solver: {key}' for key in sorted(SOLVERS.keys()-seen))
+    if propose and not issues:
+        print(json.dumps(proposals))
+        return False
     for issue in issues:
         print(issue)
-    print(f'{sum(passed.values())}/{len(seen)} numeric keys matched: ' + ', '.join(f'L{k}: {v}' for k,v in sorted(passed.items())))
+    print(f'{sum(passed.values())}/{len(seen)} numeric keys matched; {table_checked} table routes recomputed: ' + ', '.join(f'L{k}: {v}' for k,v in sorted(passed.items())))
     return bool(issues)
 
 
 if __name__ == '__main__':
-    raise SystemExit(main())
+    raise SystemExit(main(propose=sys.argv[1:] == ['--propose']))

@@ -1,3 +1,5 @@
+import { matchesSolveAnswer } from './solve-answer.js';
+
 const multipartEquations = [...document.querySelectorAll('[data-multipart-equation]')];
 if (multipartEquations.length) {
   const fitEquations = () => {
@@ -171,7 +173,7 @@ function solveRound(container, selected) {
         '<div class="formula solve-formula" hidden aria-label="Formula and clue"><div class="wide" tabindex="0">' +
         item.formula + '</div><p><strong>Clue:</strong> <span lang="vi">' + item.clue +
         '</span></p></div><form class="solve-input" hidden><label for="solve-answer">' + item.ask +
-        '</label><p id="solve-precision">' + (item.decimals
+        '</label><p id="solve-precision">' + (item.exact ? 'Enter the exact bracket endpoint.' : item.decimals
           ? 'Round to ' + item.decimals + ' decimal ' + (item.decimals === 1 ? 'place.' : 'places.')
           : 'Enter a whole number.') +
         '</p><div class="actions"><input id="solve-answer" type="text" autocomplete="off" ' +
@@ -205,9 +207,7 @@ function solveRound(container, selected) {
       input.focus();
       return;
     }
-    const expected = Number(item.answer);
-    const slack = Number.EPSILON * Math.max(1, Math.abs(expected)) * 2;
-    const right = item.decimals ? Math.abs(value - expected) <= 0.5 * 10 ** -item.decimals + slack : value === expected;
+    const right = matchesSolveAnswer(item, value);
     progress.recall[item.id] = right ? 'right' : 'wrong';
     save();
     stage = 2;
@@ -215,7 +215,8 @@ function solveRound(container, selected) {
     input.readOnly = true;
     event.target.querySelector('button').disabled = true;
     feedback.className = right ? 'right' : 'wrong';
-    feedback.textContent = (right ? 'Correct.' : 'Incorrect.') + ' Answer: ' + item.answer + '.';
+    feedback.textContent = (right ? 'Correct.' : 'Incorrect.') + ' Answer: ' + item.answer +
+      (item.alternate === undefined ? '.' : ' (with the table: ' + item.alternate + ').');
     const work = container.querySelector('.solve-work');
     work.hidden = false;
     const heading = work.querySelector('h3');

@@ -98,10 +98,49 @@ async function checkSolveDeck(page, colorScheme) {
     }
   }
 }
+async function checkTableAnswers(page, root) {
+  const show = page.getByRole('button', { name: 'Show formula' });
+  const next = page.getByRole('button', { name: 'Next exercise' });
+  const prompt = page.locator('#recall h2');
+  const result = await page.request.get(root + 'recall.json');
+  assert.equal(result.status(), 200);
+  const { formulas } = await result.json();
+  for (const [lecture, key, input, feedback] of [
+    [5, 'normal-interval', '0,8185', /^Correct.*0\.8185/],
+    [9, 'chi-two-bracket', '0.199', /^Incorrect/],
+  ]) {
+    await page.goto(root + `recall/?deck=formulas&lecture=${lecture}`);
+    for (const card of formulas.filter((card) => card.lecture === lecture)) {
+      await show.click();
+      if (card.id.endsWith('-' + key)) {
+        if (lecture === 9) assert.match(await page.locator('#solve-precision').textContent(), /exact bracket endpoint/);
+        assert.match(await solve(page, input), feedback, await prompt.textContent());
+        break;
+      }
+      assert.match(await solve(page, card.answer), /^Correct/);
+      await next.click();
+    }
+    assert.ok(formulas.some((card) => card.id.endsWith('-' + key)), key);
+  }
+}
+
 try {
   for (const [engine, type] of [['Chrome', chromium], ['WebKit', webkit]]) {
     const browser = await type.launch(engine === 'Chrome' ? { channel: 'chromium' } : {});
     try {
+      if (process.env.SOLVE_LIVE_URL) {
+        for (const [width, colorScheme] of [[1365, 'light'], [390, 'dark']]) {
+          const page = await browser.newPage({ viewport: { width, height: 844 }, colorScheme });
+          await checkTableAnswers(page, process.env.SOLVE_LIVE_URL);
+          await page.evaluate(() => document.fonts.ready);
+          assert.ok(await page.locator('.solve-formula .katex-html').first().isVisible());
+          assert.ok(await page.evaluate(() => getComputedStyle(document.documentElement).colorScheme ===
+            (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')));
+          await page.close();
+          console.log(`LIVE PASS ${engine} ${width}px ${colorScheme}: table answer and exact bracket`);
+        }
+        continue;
+      }
       for (const width of [1365, 390]) {
         const page = await browser.newPage({ viewport: { width, height: 844 } });
         for (let lecture = 2; lecture <= 12; lecture++) {
@@ -135,6 +174,7 @@ try {
         await checkSolveDeck(page, 'light');
         const darkPage = await browser.newPage({ viewport: { width, height: 844 }, colorScheme: 'dark' });
         await checkSolveDeck(darkPage, 'dark');
+        if (width === 390) await checkTableAnswers(darkPage, base);
         await darkPage.close();
         await page.close();
         console.log(`PASS ${engine} ${width}px light/dark: local formulas, solve order, decimal comma, rounding, filters and tail retry`);

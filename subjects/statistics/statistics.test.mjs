@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { readFile, readdir } from 'node:fs/promises';
 import test from 'node:test';
 import { boxSummary, buildStatistics, splitDisplay } from './build.mjs';
+import { matchesSolveAnswer } from '../../site/solve-answer.js';
 import { mkdtemp, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
@@ -10,6 +11,35 @@ const source = async (name) => JSON.parse(await readFile(new URL('./content/' + 
 const sections = await source('sections.json');
 const { formulas, explain } = await source('recall.json');
 const sectionIDs = new Set(sections.map(({ id }) => id));
+
+test('solve cards use the exam right-tail critical-value notation', async () => {
+  const dir = new URL('./content/', import.meta.url);
+  const files = (await readdir(dir)).filter((name) => /^solve-.*\.tsv$/.test(name));
+  const cards = new Map();
+  for (const name of files) {
+    const raw = await readFile(new URL(name, dir), 'utf8');
+    for (const row of raw.split('\n').filter((line) => /^L(0[7-9]|1[0-2])-/.test(line))) {
+      const [, key, prompt, formula, clue, , , work, mistake] = row.split('|');
+      const text = [prompt, formula, clue, work, mistake].join(' ');
+      cards.set(key, text);
+      assert.doesNotMatch(text, /[zt]_\{(?:1-\\(?:alpha|beta)|0\.(?:975|95|90)(?=[},]))/, key);
+      assert.doesNotMatch(text, /cumulative\s+0\.\d+|lower-tail standard normal quantile|F_\{[^}]*\\alpha/, key);
+    }
+  }
+  const expected = {
+    'clt-reverse': String.raw`z_{0.10}`,
+    'unknown-mean-limit': String.raw`t_{0.025,15}`,
+    'variance-limit': String.raw`L_{\sigma^2}=\frac{(n-1)s^2}{\chi^2_{\alpha/2,n-1}}\qquad U_{\sigma^2}=\frac{(n-1)s^2}{\chi^2_{1-\alpha/2,n-1}}`,
+    'sd-limit': String.raw`\chi^2_{1-\alpha/2,n-1}`,
+    'chi-upper-stat': String.raw`u_0>\chi^2_{\alpha,n-1}`,
+    'chi-lower-critical': String.raw`c=\chi^2_{1-\alpha,n-1}`,
+    'variance-ratio': String.raw`f_{\alpha,a,b}=1/f_{1-\alpha,b,a}`,
+    'variance-ratio-limit': String.raw`\frac{s_1^2/s_2^2}{f_{\alpha/2,\nu_1,\nu_2}},\frac{s_1^2/s_2^2}{f_{1-\alpha/2,\nu_1,\nu_2}}`,
+    'f-from-t': String.raw`f_{\alpha,1,\nu}=t_{\alpha/2,\nu}^2`,
+    'z-plan-power': String.raw`z_{\alpha/2}+z_{\beta}`,
+  };
+  for (const [key, notation] of Object.entries(expected)) assert.ok(cards.get(key)?.includes(notation), key);
+});
 const forbidden = /slides?\b|lecturer|moodle|onedrive|thach|stated focus|61CSE214|\bDay\s+[1-7]\b/i;
 const sealedID = /(?:^|[^A-Za-z0-9])(?:A|B)-\d+/m;
 const excluded = new Set(['L08-S06', 'L09-S08', 'L10-S05', 'L12-S02', 'L12-S06']);
@@ -191,7 +221,7 @@ test('generated Statistics HTML and recall data pass content checks', async (t) 
       const counts = Array.from({ length: 11 }, (_, i) =>
         rendered.formulas.filter(({ lecture }) => lecture === i + 2).length);
       assert.ok(counts.every((n) => n >= 4), 'Each in-scope lecture must have solve cards');
-      assert.ok(rendered.formulas.length >= 120 && rendered.formulas.length <= 160, 'Scope is about 120–150 solve cards');
+      assert.equal(rendered.formulas.length, 160);
       const prompts = new Set();
       for (const { id, prompt, ask, formula, clue, answer, work, mistake } of rendered.formulas) {
         assert.match(id, /^solve-L\d{2}-S\d{2}-/);
@@ -204,6 +234,36 @@ test('generated Statistics HTML and recall data pass content checks', async (t) 
         assert.doesNotMatch(work.join(' '), /reject\s+H[₁1]/i, id);
         assert.match(formula, /class="katex-display"/, id);
       }
+      await t.test('table precision is accepted without accepting incorrect methods', () => {
+        const cards = new Map(rendered.formulas.map((item) => [item.id.slice('solve-L00-S00-'.length), item]));
+        const accepts = (id, value) => matchesSolveAnswer(cards.get(id), value);
+        for (const [id, value] of [
+          ['normal-interval', 0.8185], // Phi(2.00) - Phi(-1.00)
+          ['normal-interval', 0.8186], // Unrounded calculator route
+          ['binomial-correction', 0.8212],
+          ['poisson-correction', 0.2810],
+          ['difference-of-means', 0.0793],
+          ['prop-upper-p', 0.0256],
+          ['unknown-mean-limit', 28.4 - 2.1314 * 0.8],
+          ['variance-limit', 108 / 23.3367],
+          ['variance-ratio-limit', 1.5 / 4.6517],
+          ['chi-two-bracket', 0.20],
+          ['chi-lower-bracket', 0.025],
+          ['anova-bracket', 0.05],
+          ['chi-upper-stat', 30],
+        ]) assert.ok(accepts(id, value), `${id}: ${value}`);
+        for (const [id, value, mistake] of [
+          ['normal-interval', 0.8183, 'outside both routes'],
+          ['z-lower-p', 0.9772, 'wrong tail'],
+          ['variance-limit', 108 / 4.4038, 'wrong chi-square tail'],
+          ['variance-limit', 12 * 3 / 23.3367, 'SD instead of variance'],
+          ['variance-limit', 13 * 9 / 23.3367, 'n instead of n-1'],
+          ['unknown-mean-limit', 28.4 - 1.96 * 0.8, 'z instead of t'],
+          ['chi-two-bracket', 0.199, 'inexact bracket endpoint'],
+          ['anova-bracket', 0.0467, 'point estimate instead of bracket endpoint'],
+          ['chi-upper-stat', 30.001, 'inexact integer'],
+        ]) assert.ok(!accepts(id, value), `${id}: ${mistake}`);
+      });
       const ids = Object.values(rendered).flat().map(({ id }) => id);
       assert.equal(new Set(ids).size, ids.length);
       for (const item of Object.values(rendered).flat()) {

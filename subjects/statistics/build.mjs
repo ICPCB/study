@@ -367,22 +367,27 @@ async function loadSolveCards() {
     const data = await readFile(new URL(`./content/solve-${group}.tsv`, import.meta.url), 'utf8');
     return data.trim().split('\n').filter((row) => row && !row.startsWith('#')).map((row) => {
       const fields = row.split('|');
-      const [section, key, prompt, formula, clue, ask, answer, work, mistake] = fields;
+      const [section, key, prompt, formula, clue, ask, answer, work, mistake, grading] = fields;
       const [, lectureText, sectionText] = /^L(0[2-9]|1[0-2])-S(\d{2})$/.exec(section) ?? [];
       const lecture = Number(lectureText);
       const n = Number(sectionText);
       const scope = solveScope[lecture - 2];
       const decimals = answer?.split('.')[1]?.length ?? 0;
-      if (fields.length !== 9 || !fields.every(Boolean) ||
+      const number = /^-?\d+(?:\.\d{1,6})?$/;
+      const bracket = key.endsWith('-bracket');
+      if (fields.length < 9 || fields.length > 10 || !fields.every(Boolean) ||
           !(Array.isArray(scope) ? scope.includes(n) : n >= 1 && n <= scope) ||
           !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(key) ||
-          !/^-?\d+(?:\.\d{1,6})?$/.test(answer) || !prompt.includes('[[')) {
+          !number.test(answer) || !prompt.includes('[[') ||
+          (bracket ? grading !== 'exact' : grading !== undefined &&
+            (!decimals || !number.test(grading) || grading.split('.')[1]?.length !== decimals || Number(grading) === Number(answer)))) {
         throw new Error('Invalid solve card: ' + row);
       }
       return {
         id: `solve-${section}-${key}`, lecture, prompt: rich(prompt.replace(/\[\[([^]+?)\]\]/g, '$1')),
         formula: splitDisplay(formula).map((line) => tex(line, true)).join(''),
         clue: rich(clue), ask: rich(ask), answer, decimals,
+        ...(bracket ? { exact: true } : grading ? { alternate: grading } : {}),
         work: work.split(';;').map((step) => rich(step.trim())), mistake: rich(mistake),
       };
     });
