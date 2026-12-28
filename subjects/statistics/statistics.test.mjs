@@ -225,7 +225,7 @@ test('generated Statistics HTML and recall data pass content checks', async (t) 
       const counts = Array.from({ length: 11 }, (_, i) =>
         rendered.formulas.filter(({ lecture }) => lecture === i + 2).length);
       assert.ok(counts.every((n) => n >= 4), 'Each in-scope lecture must have solve cards');
-      assert.equal(rendered.formulas.length, 160);
+      assert.equal(rendered.formulas.length, 172);
       const prompts = new Set();
       for (const { id, prompt, ask, formula, clue, answer, work, mistake } of rendered.formulas) {
         assert.match(id, /^solve-L\d{2}-S\d{2}-/);
