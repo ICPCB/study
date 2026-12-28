@@ -70,13 +70,29 @@ svg text { font: 15px var(--sans); text-anchor: middle; fill: var(--ink); }
 .axes { fill: none; stroke: var(--muted); }
 .outlier { fill: var(--mistake); }
 .residual { fill: var(--teal); }
-#recall-controls, #modes { margin-block: 16px; }
+#recall-controls { margin-block: 16px; }
 .check { min-height: 44px; display: inline-flex; align-items: center; gap: 6px; }
 #recall { border-top: 1px solid var(--teal); padding-top: 12px; }
 .option-list { display: grid; gap: 8px; margin-block: 16px; }
 .option-list button { width: 100%; min-width: 0; text-align: left; overflow-x: auto; }
 #recall h2 { margin: 12px 0; }
 #recall > .actions { margin-top: 18px; }
+.solve-formula, .solve-input, .solve-work { margin-block: 16px; }
+.solve-formula .katex-display > .katex { width: max-content; min-width: 100%; }
+.solve-input input { width: min(10rem, 100%); }
+.solve-work li { margin-block: .45em; }
+@media (prefers-color-scheme: dark) {
+  :root:has(.solve-deck) {
+    color-scheme: dark;
+    --ink: #edf2fa;
+    --teal: #7ed4db;
+    --tint: #203237;
+    --mistake: #ffae94;
+    --muted: #aebece;
+    --rule: #455667;
+    --page: #131c29;
+  }
+}
 @media (min-width: 1000px) {
   .lecture { display: grid; grid-template-columns: 220px minmax(0, 720px); gap: 32px; }
   .lecture .contents { display: block; position: sticky; top: 14px; align-self: start; max-height: calc(100vh - 28px); overflow: auto; }

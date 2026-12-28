@@ -6,7 +6,7 @@ import { chromium, webkit } from 'playwright';
 import { splitDisplay } from './build.mjs';
 
 const root = resolve('dist');
-const types = { '.html': 'text/html', '.css': 'text/css', '.js': 'text/javascript', '.svg': 'image/svg+xml', '.woff2': 'font/woff2' };
+const types = { '.html': 'text/html', '.css': 'text/css', '.js': 'text/javascript', '.json': 'application/json', '.svg': 'image/svg+xml', '.woff2': 'font/woff2' };
 const server = createServer(async (request, response) => {
   const path = resolve(root, '.' + new URL(request.url, 'http://localhost').pathname.replace(/\/$/, '/index.html'));
   if (!path.startsWith(root + '/')) { response.writeHead(403).end(); return; }
@@ -17,9 +17,90 @@ const server = createServer(async (request, response) => {
 });
 await new Promise((done) => server.listen(0, '127.0.0.1', done));
 const base = `http://127.0.0.1:${server.address().port}/subjects/statistics/`;
+async function solve(page, value) {
+  await page.locator('#solve-answer').fill(value);
+  await page.getByRole('button', { name: 'Check', exact: true }).click();
+  return page.locator('#solve-feedback').textContent();
+}
+
+async function checkSolveDeck(page, colorScheme) {
+  const outside = [];
+  page.on('request', (request) => {
+    if (new URL(request.url()).origin !== new URL(base).origin) outside.push(request.url());
+  });
+  await page.emulateMedia({ colorScheme });
+  await page.goto(base + 'recall/?deck=formulas&lecture=2&mode=choice');
+  const show = page.getByRole('button', { name: 'Show formula' });
+  const prompt = page.locator('#recall h2');
+  const work = page.getByRole('heading', { name: 'Worked solution' });
+  const formula = page.locator('.solve-formula .katex-html').first();
+  const next = page.getByRole('button', { name: 'Next exercise' });
+  const missed = page.getByLabel('Only missed');
+  await show.waitFor();
+  assert.equal(await page.locator('#lecture-filter').inputValue(), '2');
+  assert.equal(await page.getByRole('link', { name: 'Multiple choice' }).count(), 0);
+  const first = await prompt.textContent();
+  assert.match(first, /bike-repair/);
+  assert.ok(!await formula.isVisible() && !await page.locator('#solve-answer').isVisible());
+  await show.click();
+  assert.ok(await formula.isVisible() && !await work.isVisible());
+  assert.match(await solve(page, '1,2.3'), /Enter a number/);
+  assert.ok(!await work.isVisible());
+  assert.match(await solve(page, '20'), /Incorrect/);
+  assert.ok(await work.isVisible());
+  await page.getByRole('button', { name: 'Do it again later' }).click();
+  for (const [scenario, value] of [['delivery times', '6'], ['call lengths', '27'], ['technician reports', '2']]) {
+    assert.match(await prompt.textContent(), new RegExp(scenario));
+    await show.click();
+    assert.match(await solve(page, value), /^Correct/);
+    await next.click();
+  }
+  assert.equal(await prompt.textContent(), first, 'Deferred item returns after the other exercises');
+  await missed.check();
+  assert.match(await page.locator('#recall > p').first().textContent(), /0 of 1 completed/);
+  assert.equal(await prompt.textContent(), first);
+  await show.click();
+  await page.locator('#solve-answer').fill('21,54');
+  await page.locator('#solve-answer').press('Enter');
+  assert.match(await page.locator('#solve-feedback').textContent(), /^Correct/, 'Accept Enter, decimal comma and normal rounding');
+  await next.click();
+  assert.match(await prompt.textContent(), /Round complete/);
+  await page.getByRole('button', { name: 'Start again' }).click();
+  assert.match(await page.locator('#recall').textContent(), /Nothing here/);
+  await missed.uncheck();
+  await page.locator('#lecture-filter').selectOption('11');
+  await show.click();
+  await page.evaluate(() => document.fonts.ready);
+  assert.ok(await formula.isVisible());
+  assert.ok(await formula.evaluate((node) => {
+    const box = node.getBoundingClientRect();
+    const font = [...document.fonts].some((face) => face.family.startsWith('KaTeX_') && face.status === 'loaded');
+    return box.width > 30 && box.height > 10 && font;
+  }), 'Local KaTeX text and fonts must render');
+  assert.ok(await page.locator('#recall .solve-formula math').count() >= 1);
+  assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), 'Recall page overflows');
+  assert.equal(await page.evaluate(() => getComputedStyle(document.documentElement).colorScheme), colorScheme);
+  assert.deepEqual(outside, [], 'Solve deck must not request cross-origin assets');
+  if (process.env.SOLVE_SCREENSHOTS) {
+    const { width } = page.viewportSize();
+    await page.screenshot({ path: `${process.env.SOLVE_SCREENSHOTS}/${page.context().browser().browserType().name()}-${width}-${colorScheme}.png` });
+  }
+  for (const name of ['Explain', 'Calculate']) {
+    await page.getByRole('link', { name, exact: true }).click();
+    await page.getByRole('button', { name: 'Next', exact: true }).waitFor();
+    assert.equal(await page.locator('#lecture-filter').inputValue(), '11');
+    const button = page.locator('.option-list button').first();
+    if (await button.isVisible()) {
+      await button.click();
+      assert.match(await page.getByRole('status').textContent(), /^(Correct|Incorrect)/);
+    } else {
+      assert.ok(await page.getByLabel('Your answer').isVisible());
+    }
+  }
+}
 try {
   for (const [engine, type] of [['Chrome', chromium], ['WebKit', webkit]]) {
-    const browser = await type.launch();
+    const browser = await type.launch(engine === 'Chrome' ? { channel: 'chromium' } : {});
     try {
       for (const width of [1365, 390]) {
         const page = await browser.newPage({ viewport: { width, height: 844 } });
@@ -51,48 +132,12 @@ try {
             assert.deepEqual(bad, [], 'Only overflowing desktop displays should reflow');
           }
         }
-        await page.goto(base + 'recall/');
-        await page.getByRole('button', { name: 'Show formula' }).waitFor();
-        await page.locator('#lecture-filter').selectOption('8');
-        await page.getByRole('link', { name: 'Multiple choice' }).click();
-        await page.locator('[data-action="choose"]').first().waitFor();
-        assert.equal(await page.locator('#lecture-filter').inputValue(), '8');
-        assert.match(await page.locator('#recall > p').first().textContent(), /Question 1 of \d+$/);
-        assert.equal(await page.locator('[data-action="choose"]').count(), 4);
-        await page.locator('[data-action="choose"][data-index="1"]').click();
-        assert.match(await page.getByRole('status').textContent(), /Incorrect/);
-        await page.getByLabel('Only missed').check();
-        assert.match(await page.locator('#recall > p').first().textContent(), /Question 1 of 1$/);
-        await page.locator('[data-action="choose"][data-index="0"]').click();
-        assert.match(await page.getByRole('status').textContent(), /^Correct/);
-        await page.getByRole('button', { name: 'Next', exact: true }).click();
-        await page.getByRole('button', { name: 'Practise missed' }).click();
-        assert.match(await page.locator('#recall').textContent(), /Nothing here/);
-        await page.getByLabel('Only missed').uncheck();
-        await page.getByRole('link', { name: 'Flashcard' }).click();
-        await page.getByRole('button', { name: 'Show formula' }).click();
-        assert.ok(await page.locator('#recall .formula .katex-display').isVisible());
-        await page.getByRole('button', { name: 'Missed it' }).click();
-        await page.getByLabel('Only missed').check();
-        assert.match(await page.locator('#recall > p').first().textContent(), /Question 1 of 1$/);
-        await page.getByRole('button', { name: 'Show formula' }).click();
-        await page.getByRole('button', { name: 'Knew it' }).click();
-        await page.getByLabel('Only missed').uncheck();
-        await page.locator('#lecture-filter').selectOption('10');
-        await page.getByRole('link', { name: 'Multiple choice' }).click();
-        while (await page.locator('#recall h2').textContent() !== 'Two-proportion confidence interval') {
-          const next = page.getByRole('button', { name: 'Next', exact: true });
-          assert.ok(await next.isVisible(), 'Two-proportion confidence interval is in the Lecture 10 deck');
-          await next.click();
-        }
-        await page.evaluate(() => document.fonts.ready);
-        assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), 'Recall page overflows');
-        assert.ok(await page.locator('.option-list button').evaluateAll((options) => options.every((option) =>
-          option.getBoundingClientRect().right <= innerWidth &&
-          (option.scrollWidth <= option.clientWidth + 1 || getComputedStyle(option).overflowX === 'auto'))),
-        'Long formula options must fit or scroll within the button');
+        await checkSolveDeck(page, 'light');
+        const darkPage = await browser.newPage({ viewport: { width, height: 844 }, colorScheme: 'dark' });
+        await checkSolveDeck(darkPage, 'dark');
+        await darkPage.close();
         await page.close();
-        console.log(`PASS ${engine} ${width}px: lecture displays, Recall filtering, right/wrong, retry and width`);
+        console.log(`PASS ${engine} ${width}px light/dark: local formulas, solve order, decimal comma, rounding, filters and tail retry`);
       }
     } finally { await browser.close(); }
   }

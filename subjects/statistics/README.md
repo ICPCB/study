@@ -13,7 +13,7 @@
 
 - 11 lecture pages with 75 written problems and worked solutions.
 - 71 full lesson sections for Lectures 2–12, with worked examples and figures.
-- 609 formula cards, 71 explanation questions, and 84 calculation questions in Recall. Formula Multiple choice gives four options per card.
+- Formula solve cards, 71 explanation questions, and 84 calculation questions in Recall. In Formulas, recall the method, reveal it with a clue, enter your result, then see the worked solution. **Do it again later** moves the exercise to the end of the current round.
 - Searchable English and Vietnamese formula cards, symbol tables and exam phrases for Lectures 2–12, with look-alike symbols near the top.
 - 14 calculator task cards in four groups, with input-field tables and links from Lectures 2–12.
 - A 26-page revision PDF with lecture summaries, a method guide, and worked problems.
@@ -44,15 +44,15 @@ python3 subjects/statistics/verify.py
 npm run check:formulas
 ```
 
-The formula browser check needs Chrome and WebKit (`npx playwright install chromium webkit` once). It checks lecture displays and both Recall modes at 1365px and 390px. Shared lecture formulas must fit; a single long expression can scroll inside its display. Desktop lecture formulas reflow only when their full line exceeds the available column width.
+The formula browser check needs Chrome and WebKit (`npx playwright install chromium webkit` once). It checks lecture displays and the solve flow at 1365px and 390px, in light and dark. KaTeX CSS and fonts are served locally. A single long expression can scroll inside its display.
 
 The tests check content coverage and the generated pages. The legacy verifier checks `study.json` and recalculates 83 quiz keys from independent formulas. Review conceptual keys and written interpretations as well as numerical results when editing content.
 
 - `content/sections.json` holds the lecture sections and written practice. It is exported from a private course workspace.
-- `content/recall.json` holds the reference-linked formula cards and explanation questions. The `content/formula-*.tsv` decks use one card per row: section, stable key, title, prompt, correct formula, three distractors, and a Vietnamese note.
-- The source audit records formula-to-card mappings and exclusions by PDF page: [Lectures 2–4](docs/formula-audit-02-04.md), [5–7](docs/formula-audit-05-07.md), [8–10](docs/formula-audit-08-10.md), and [11–12](docs/formula-audit-11-12.md). The test checks that the audit accounts for every page, that cited cards exist, and that audited additions cite a page.
+- `content/recall.json` holds formula reference entries and explanation questions. `content/solve-*.tsv` holds the exercises; `[[...]]` marks numerical inputs in the prompt. The number of decimal places in the answer sets the displayed rounding precision.
+- Run `uv run subjects/statistics/verify-solve.py` to recompute every solve answer from those inputs. This check uses independent calculations and SciPy's distributions, not the worked solutions.
 - `export-lessons.py` exports the approved lecture text and variant answers into `content/lessons.json`. To regenerate figures, pass the authorized lesson source directory and the Tectonic executable path with `--tectonic` in a Python environment with PyMuPDF.
-- `content/formula-names.json` provides the Vietnamese formula names and usage shared by the reference, lecture panels and flashcards.
+- `content/formula-names.json` provides the Vietnamese formula names and usage for the reference and lecture panels.
 - The calculator paths follow Casio's fx-580VN X manual for [Statistics](https://support.casio.com/global/vi/fx/manual/fx-580VNX_VI/using_calculation_modes/statistical_calculations/), [Distribution inputs](https://support.casio.com/global/vi/fx/manual/fx-580VNX_VI/using_calculation_modes/distribution_calculations/variables.html), [integration](https://support.casio.com/global/vi/fx/manual/fx-580VNX_VI/function_calculations/integration_calculations/), [permutations and combinations](https://support.casio.com/global/vi/fx/manual/fx-580VNX_VI/function_calculations/permutation.html), [factorials](https://support.casio.com/global/vi/fx/manual/fx-580VNX_VI/function_calculations/factorial.html) and [variables](https://support.casio.com/global/vi/fx/manual/fx-580VNX_VI/basic_calculations/memory_functions/variables.html).
 - `study.json` supplies the PDF content and selected calculation questions. `content/calculation-overrides.json` updates selected web prompts and explanations.
 

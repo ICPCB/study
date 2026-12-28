@@ -10,69 +10,6 @@ const source = async (name) => JSON.parse(await readFile(new URL('./content/' + 
 const sections = await source('sections.json');
 const { formulas, explain } = await source('recall.json');
 const sectionIDs = new Set(sections.map(({ id }) => id));
-function balancedFormulaBrackets(tex) {
-  const stack = [];
-  const openers = { ')': '(', ']': '[', '}': '{', '\\}': '\\{' };
-  for (const [token] of tex.matchAll(/\\[{}]|[()[\]{},]/g)) {
-    if (token === ',') {
-      if (stack.length) stack.at(-1).comma = true;
-    } else if (Object.hasOwn(openers, token)) {
-      const open = stack.pop();
-      if (!open || (open.token !== openers[token] &&
-          !(open.comma && ((open.token === '[' && token === ')') || (open.token === '(' && token === ']'))))) {
-        return false;
-      }
-    } else {
-      stack.push({ token, comma: false });
-    }
-  }
-  return stack.length === 0;
-}
-
-const auditPages = [81, 70, 82, 91, 85, 127, 148, 86, 96, 89, 94];
-
-async function assertFormulaAudit(ids) {
-  const covered = new Set();
-  const reviewed = new Map();
-  for (const group of ['02-04', '05-07', '08-10', '11-12']) {
-    const document = await readFile(new URL(`./docs/formula-audit-${group}.md`, import.meta.url), 'utf8');
-    let lecture;
-    for (const line of document.split('\n')) {
-      const heading = /^## Lecture (\d+)\b/.exec(line);
-      if (heading) {
-        lecture = Number(heading[1]);
-        assert.ok(!reviewed.has(lecture), `Duplicate audit for Lecture ${lecture}`);
-        reviewed.set(lecture, new Set());
-        continue;
-      }
-      const row = /^\|\s*(\d[\d, –-]*)\s*\|/.exec(line);
-      if (!lecture || !row) continue;
-      for (const [, low, high = low] of row[1].matchAll(/(\d+)(?:[–-](\d+))?/g)) {
-        for (let page = Number(low); page <= Number(high); page++) reviewed.get(lecture).add(page);
-      }
-      for (const [, full, section, key, suffixes] of line.matchAll(
-        /`(?:(F-L\d{2}-S\d{2}(?:-[\w-]+)?)|S(\d{2})\/([\w-]+))`(?: \[([a-z0-9, -]+)\])?/g,
-      )) {
-        const id = full ?? `F-L${String(lecture).padStart(2, '0')}-S${section}-${key}`;
-        const prefix = id.slice(0, 'F-L00-S00'.length);
-        for (const cited of [id, ...suffixes?.split(', ').map((suffix) => `${prefix}-${suffix}`) ?? []]) {
-          assert.ok(ids.has(cited), `Lecture ${lecture}, page ${row[1].trim()}: missing formula ${cited}`);
-          covered.add(cited);
-        }
-      }
-    }
-  }
-  for (const [offset, count] of auditPages.entries()) {
-    assert.deepEqual([...reviewed.get(offset + 2) ?? []].sort((a, b) => a - b),
-      Array.from({ length: count }, (_, i) => i + 1), `Audit pages for Lecture ${offset + 2}`);
-  }
-  const auditCards = (await readFile(new URL('./content/formula-slide-audit.tsv', import.meta.url), 'utf8')).trim();
-  for (const row of auditCards.split('\n')) {
-    const [section, key] = row.split('|');
-    const id = `F-${section}-${key}`;
-    assert.ok(covered.has(id), `${id} needs a slide-page citation in the formula audit`);
-  }
-}
 const forbidden = /slides?\b|lecturer|moodle|onedrive|thach|stated focus|61CSE214|\bDay\s+[1-7]\b/i;
 const sealedID = /(?:^|[^A-Za-z0-9])(?:A|B)-\d+/m;
 const excluded = new Set(['L08-S06', 'L09-S08', 'L10-S05', 'L12-S02', 'L12-S06']);
@@ -152,18 +89,15 @@ test('public sections and recall content cover the specified course sections', (
   const ids = [...sectionIDs, ...formulas.map(({ id }) => id), ...explain.map(({ id }) => id)];
   assert.equal(new Set(ids).size, ids.length);
   assert.doesNotMatch(ids.join('\n'), sealedID);
-  for (const deck of [formulas, explain]) {
-    const positions = [0, 0, 0, 0];
-    for (const item of deck) {
-      assert.ok(sectionIDs.has(item.section), item.id);
-      assert.equal(item.options.length, 4, item.id);
-      assert.equal(new Set(item.options).size, 4, item.id);
-      assert.ok(Number.isInteger(item.correct) && item.correct >= 0 && item.correct < 4, item.id);
-      positions[item.correct]++;
-      if (item.tex) assert.equal(item.options[item.correct], item.tex, item.id);
-    }
-    assert.ok(positions.every((count) => count <= deck.length * .4));
+  const positions = [0, 0, 0, 0];
+  for (const item of explain) {
+    assert.ok(sectionIDs.has(item.section), item.id);
+    assert.equal(item.options.length, 4, item.id);
+    assert.equal(new Set(item.options).size, 4, item.id);
+    assert.ok(Number.isInteger(item.correct) && item.correct >= 0 && item.correct < 4, item.id);
+    positions[item.correct]++;
   }
+  assert.ok(positions.every((count) => count <= explain.length * .4));
   let shortest = 0;
   let longest = 0;
   for (const { id, options, correct } of explain) {
@@ -254,17 +188,21 @@ test('generated Statistics HTML and recall data pass content checks', async (t) 
     else if (path === 'recall.json') {
       const rendered = JSON.parse(data);
       assert.deepEqual([rendered.explain.length, rendered.calculate.length], [71, 84]);
-      await assertFormulaAudit(new Set(rendered.formulas.map(({ id }) => id)));
-      for (const item of rendered.formulas) {
-        assert.equal(item.options[item.correct], item.tex, item.id);
-        assert.ok(item.cue && item.trap, item.id);
-        assert.equal(item.options.length, 4, item.id);
-        assert.equal(new Set(item.options).size, 4, item.id);
-        for (const option of item.options) {
-          const [, tex] = option.match(/<annotation encoding="application\/x-tex">([\s\S]*?)<\/annotation>/) ?? [];
-          assert.ok(tex && balancedFormulaBrackets(tex), `${item.id}: unbalanced formula brackets in ${tex}`);
-        }
-        assert.match(item.tex, /class="katex-display"/, item.id);
+      const counts = Array.from({ length: 11 }, (_, i) =>
+        rendered.formulas.filter(({ lecture }) => lecture === i + 2).length);
+      assert.ok(counts.every((n) => n >= 4), 'Each in-scope lecture must have solve cards');
+      assert.ok(rendered.formulas.length >= 120 && rendered.formulas.length <= 160, 'Scope is about 120–150 solve cards');
+      const prompts = new Set();
+      for (const { id, prompt, ask, formula, clue, answer, work, mistake } of rendered.formulas) {
+        assert.match(id, /^solve-L\d{2}-S\d{2}-/);
+        assert.match(prompt, /\d/, id);
+        assert.doesNotMatch(prompt, /\[\[|\]\]/, id);
+        assert.ok(!prompts.has(prompt), id);
+        prompts.add(prompt);
+        assert.ok(ask && clue && mistake && Number.isFinite(Number(answer)), id);
+        assert.ok(work.length >= 2 && work.every((step) => step.trim()), id);
+        assert.doesNotMatch(work.join(' '), /reject\s+H[₁1]/i, id);
+        assert.match(formula, /class="katex-display"/, id);
       }
       const ids = Object.values(rendered).flat().map(({ id }) => id);
       assert.equal(new Set(ids).size, ids.length);

@@ -150,6 +150,105 @@ function shuffled(options) {
   return indices;
 }
 
+const recallButton = (action, text, attrs = '') =>
+  '<button type="button" data-action="' + action + '" ' + attrs + '>' + text + '</button>';
+
+function solveRound(container, selected) {
+  let queue, cursor, stage;
+
+  function render(focus) {
+    const item = queue[cursor];
+    if (!queue.length) {
+      container.innerHTML = '<p tabindex="-1" data-solve-focus>Nothing here. Choose another lecture or turn off Only missed.</p>';
+    } else if (!item) {
+      container.innerHTML = '<h2 tabindex="-1" data-solve-focus>Round complete</h2><p>' +
+        cursor + ' exercises finished.</p><div class="actions">' +
+        recallButton('restart', 'Start again') + '</div>';
+    } else {
+      container.innerHTML = '<p>Lecture ' + item.lecture + ' · ' + cursor + ' of ' + queue.length +
+        ' completed</p><h2 tabindex="-1" data-solve-focus>' + item.prompt + '</h2>' +
+        '<p>Recall the formula before revealing it.</p>' + recallButton('formula', 'Show formula', 'class="primary"') +
+        '<div class="formula solve-formula" hidden aria-label="Formula and clue"><div class="wide" tabindex="0">' +
+        item.formula + '</div><p><strong>Clue:</strong> <span lang="vi">' + item.clue +
+        '</span></p></div><form class="solve-input" hidden><label for="solve-answer">' + item.ask +
+        '</label><p id="solve-precision">' + (item.decimals
+          ? 'Round to ' + item.decimals + ' decimal ' + (item.decimals === 1 ? 'place.' : 'places.')
+          : 'Enter a whole number.') +
+        '</p><div class="actions"><input id="solve-answer" type="text" autocomplete="off" ' +
+        'aria-describedby="solve-precision solve-feedback" required><button class="primary">Check</button></div></form>' +
+        '<p id="solve-feedback" role="status"></p><section class="solve-work" hidden aria-labelledby="solve-steps">' +
+        '<h3 id="solve-steps">Worked solution</h3><ol><li>' + item.work.join('</li><li>') +
+        '</li></ol><aside><strong>Common mistake:</strong> <span lang="vi">' + item.mistake +
+        '</span></aside><div class="actions">' + recallButton('later', 'Do it again later') +
+        recallButton('next', 'Next exercise', 'class="primary"') + '</div></section>';
+    }
+    if (focus) container.querySelector('[data-solve-focus]').focus();
+  }
+
+  function reset(focus = false) {
+    queue = selected();
+    cursor = stage = 0;
+    render(focus);
+  }
+
+  container.addEventListener('submit', (event) => {
+    event.preventDefault();
+    if (stage !== 1) return;
+    const item = queue[cursor];
+    const input = event.target.querySelector('#solve-answer');
+    const feedback = container.querySelector('#solve-feedback');
+    const normalized = input.value.trim().replace(',', '.');
+    const value = Number(normalized);
+    if (!/^[+-]?(?:\d+(?:\.\d*)?|\.\d+)$/.test(normalized) || !Number.isFinite(value)) {
+      feedback.textContent = 'Enter a number, for example 1.25 or 1,25.';
+      input.setAttribute('aria-invalid', 'true');
+      input.focus();
+      return;
+    }
+    const expected = Number(item.answer);
+    const slack = Number.EPSILON * Math.max(1, Math.abs(expected)) * 2;
+    const right = item.decimals ? Math.abs(value - expected) <= 0.5 * 10 ** -item.decimals + slack : value === expected;
+    progress.recall[item.id] = right ? 'right' : 'wrong';
+    save();
+    stage = 2;
+    input.removeAttribute('aria-invalid');
+    input.readOnly = true;
+    event.target.querySelector('button').disabled = true;
+    feedback.className = right ? 'right' : 'wrong';
+    feedback.textContent = (right ? 'Correct.' : 'Incorrect.') + ' Answer: ' + item.answer + '.';
+    const work = container.querySelector('.solve-work');
+    work.hidden = false;
+    const heading = work.querySelector('h3');
+    heading.tabIndex = -1;
+    heading.focus();
+  });
+
+  container.addEventListener('click', (event) => {
+    const button = event.target.closest('[data-action]');
+    const action = button?.dataset.action;
+    if (action === 'formula' && stage === 0) {
+      stage = 1;
+      button.previousElementSibling.hidden = true;
+      button.hidden = true;
+      container.querySelector('.solve-formula').hidden = false;
+      container.querySelector('.solve-input').hidden = false;
+      container.querySelector('.solve-formula .wide').focus();
+    } else if (stage === 2 && (action === 'later' || action === 'next')) {
+      if (action === 'later') {
+        const [item] = queue.splice(cursor, 1);
+        progress.recall[item.id] = 'wrong';
+        save();
+        queue.push(item);
+      } else {
+        cursor++;
+      }
+      stage = 0;
+      render(true);
+    } else if (action === 'restart') reset(true);
+  });
+  return reset;
+}
+
 async function recall(container) {
   let data;
   try {
@@ -163,37 +262,41 @@ async function recall(container) {
 
   const params = new URLSearchParams(location.search);
   const deck = ['formulas', 'explain', 'calculate'].includes(params.get('deck')) ? params.get('deck') : 'formulas';
-  const flash = deck === 'formulas' && params.get('mode') !== 'choice';
   const lecture = document.querySelector('#lecture-filter');
   const missed = document.querySelector('#missed');
   lecture.value = [...lecture.options].some((option) => option.value === params.get('lecture')) ? params.get('lecture') : '';
   document.querySelector('#recall-controls').hidden = false;
-  const modes = document.querySelector('#modes');
-  modes.hidden = deck !== 'formulas';
 
-  let set = [];
-  let answers = new Map();
-  let cursor = 0;
-  let flipped = false;
-  let order = [];
-  const button = (action, text, attrs = '') => '<button type="button" data-action="' + action + '" ' + attrs + '>' + text + '</button>';
-  const scope = () => data[deck].filter((item) => !lecture.value || item.lecture === Number(lecture.value));
-  const href = (name, choice) => '?deck=' + name + (lecture.value ? '&lecture=' + lecture.value : '') + (choice ? '&mode=choice' : '');
+  const selected = () => data[deck].filter((item) =>
+    (!lecture.value || item.lecture === Number(lecture.value)) && (!missed.checked || progress.recall[item.id] === 'wrong'));
+  const href = (name) => '?deck=' + name + (lecture.value ? '&lecture=' + lecture.value : '');
+  const start = deck === 'formulas' ? solveRound(container, selected) : quizRound(container, selected);
+  if (deck === 'formulas') container.classList.add('solve-deck');
   function links() {
     for (const link of document.querySelector('#deck-links').children) {
       const name = link.textContent.toLowerCase();
-      link.href = href(name, name === 'formulas' && deck === 'formulas' && !flash);
+      link.href = href(name);
       if (name === deck) link.setAttribute('aria-current', 'page');
     }
-    const flashLink = document.querySelector('#flashcard-mode');
-    const choiceLink = document.querySelector('#choice-mode');
-    flashLink.href = href('formulas', false);
-    choiceLink.href = href('formulas', true);
-    (flash ? flashLink : choiceLink).setAttribute('aria-current', 'page');
   }
+  lecture.addEventListener('change', () => {
+    history.replaceState(null, '', href(deck));
+    links();
+    start();
+  });
+  missed.addEventListener('change', () => start());
+  links();
+  start();
+}
+
+function quizRound(container, selected) {
+  let set = [];
+  let answers = new Map();
+  let cursor = 0;
+  let order = [];
+  const button = recallButton;
   function move(index) {
     cursor = index;
-    flipped = false;
     order = set[index] ? shuffled(set[index].options) : [];
   }
   function reset(items) {
@@ -212,22 +315,13 @@ async function recall(container) {
         button('restart', 'Start again') + '</div>';
     } else {
       const answer = answers.get(item.id);
-      const title = item.name || item.prompt;
       let activity;
-      if (flash) {
-        activity = '<p>' + item.cue + '</p>' + (flipped || answer ?
-          '<div class="formula wide" tabindex="0">' + item.tex + '<p class="formula-name"><strong>' +
-          item.name + '</strong>' + (item.vi ? '<br><span lang="vi">' + item.vi + '</span>' : '') +
-          '</p></div>' + (item.symbols ? '<p>' + item.symbols + '</p>' : '') +
-          '<aside lang="vi">' + item.trap + '</aside>' + (answer ? '' :
-            '<div class="actions">' + button('knew', 'Knew it') + button('missed', 'Missed it') + '</div>') :
-          button('show', 'Show formula'));
-      } else if (item.correct === null) {
+      if (item.correct === null) {
         activity = answer ? '<p>Correct answer: ' + item.options[0] + '</p>' :
           '<form><label for="answer">Your answer</label><div class="actions"><input id="answer" autocomplete="off" required>' +
           '<button class="primary">Check</button></div></form>';
       } else {
-        activity = (item.cue ? '<p>' + item.cue + '</p>' : '') + '<div class="option-list">' +
+        activity = '<div class="option-list">' +
           order.map((i) => {
             const right = answer && i === item.correct;
             const wrong = answer && i === answer.index && !answer.right;
@@ -236,18 +330,16 @@ async function recall(container) {
           }).join('') + '</div>';
       }
       const feedback = answer ? '<div role="status"><strong class="' + (answer.right ? 'right">Correct' : 'wrong">Incorrect') +
-        '</strong>' + (flash ? '' : (item.symbols ? '<p>' + item.symbols + '</p>' : '') +
-          '<p lang="vi">' + item.why + '</p>') +
+        '</strong><p lang="vi">' + item.why + '</p>' +
         (item.model ? '<h3>Write this in the exam</h3><p>' + item.model + '</p>' : '') + '</div>' : '';
       container.innerHTML = '<p>Question ' + (cursor + 1) + ' of ' + set.length + '</p><h2 tabindex="-1" data-focus>' +
-        title + '</h2>' + activity + feedback + '<div class="actions">' +
+        item.prompt + '</h2>' + activity + feedback + '<div class="actions">' +
         button('prev', 'Previous', cursor === 0 ? 'disabled' : '') + button('next', 'Next') + '</div>';
     }
     if (focus) container.querySelector('[data-focus]').focus();
   }
   function start(focus = false) {
-    links();
-    reset(scope().filter((item) => !missed.checked || progress.recall[item.id] === 'wrong'));
+    reset(selected());
     render(focus);
   }
   function record(item, right, index) {
@@ -256,11 +348,6 @@ async function recall(container) {
     save();
     render(true);
   }
-  lecture.addEventListener('change', () => {
-    history.replaceState(null, '', href(deck, deck === 'formulas' && !flash));
-    start();
-  });
-  missed.addEventListener('change', () => start());
   container.addEventListener('submit', (event) => {
     event.preventDefault();
     const item = set[cursor];
@@ -275,8 +362,6 @@ async function recall(container) {
       case 'next': move(cursor + 1); break;
       case 'retry': reset(set.filter(({ id }) => progress.recall[id] === 'wrong')); break;
       case 'restart': start(true); return;
-      case 'show': flipped = true; break;
-      case 'knew': case 'missed': record(item, action === 'knew'); return;
       case 'choose': {
         const index = Number(control.dataset.index);
         record(item, index === item.correct, index);
@@ -286,7 +371,7 @@ async function recall(container) {
     }
     render(true);
   });
-  start();
+  return start;
 }
 
 const container = document.querySelector('#recall');

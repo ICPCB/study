@@ -359,6 +359,37 @@ const recallURL = (deck, n) => base + 'recall/?deck=' + deck + (n ? '&lecture=' 
 const recallLinks = (n) => deckNames.map((name) => '<a href="' + recallURL(name, n) + '">' + label(name) + '</a>').join('');
 const options = titles.map((title, i) => '<option value="' + (i + 2) + '">' + (i + 2) + ' · ' + title + '</option>').join('');
 
+const solveFiles = ['02-04', '05-07', '08-09', '10-12'];
+const solveScope = [[4], 8, 8, 7, 6, [1, 2, 3, 4, 7], 7, 8, 7, 8, 6];
+
+async function loadSolveCards() {
+  const groups = await Promise.all(solveFiles.map(async (group) => {
+    const data = await readFile(new URL(`./content/solve-${group}.tsv`, import.meta.url), 'utf8');
+    return data.trim().split('\n').filter((row) => row && !row.startsWith('#')).map((row) => {
+      const fields = row.split('|');
+      const [section, key, prompt, formula, clue, ask, answer, work, mistake] = fields;
+      const [, lectureText, sectionText] = /^L(0[2-9]|1[0-2])-S(\d{2})$/.exec(section) ?? [];
+      const lecture = Number(lectureText);
+      const n = Number(sectionText);
+      const scope = solveScope[lecture - 2];
+      const decimals = answer?.split('.')[1]?.length ?? 0;
+      if (fields.length !== 9 || !fields.every(Boolean) ||
+          !(Array.isArray(scope) ? scope.includes(n) : n >= 1 && n <= scope) ||
+          !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(key) ||
+          !/^-?\d+(?:\.\d{1,6})?$/.test(answer) || !prompt.includes('[[')) {
+        throw new Error('Invalid solve card: ' + row);
+      }
+      return {
+        id: `solve-${section}-${key}`, lecture, prompt: rich(prompt.replace(/\[\[([^]+?)\]\]/g, '$1')),
+        formula: splitDisplay(formula).map((line) => tex(line, true)).join(''),
+        clue: rich(clue), ask: rich(ask), answer, decimals,
+        work: work.split(';;').map((step) => rich(step.trim())), mistake: rich(mistake),
+      };
+    });
+  }));
+  return groups.flat();
+}
+
 const selection = {
   2: [3,7], 5: [1,2,3,4,5,6,7,8], 6: [2,3,4,6,7,9], 7: [1,3,4,5,6,8,10],
   8: [1,2,3,4,6,7,8,9,10], 9: [1,2,3,4,6,7,9], 10: [1,2,3,5,7,8,9], 12: [1,2,3,4,5,7,8,9],
@@ -367,31 +398,16 @@ const selection = {
 export async function buildStatistics(target) {
   const sections = await load('./content/sections.json');
   const lessons = await load('./content/lessons.json');
-  const { formulas: recallFormulas, explain } = await load('./content/recall.json');
+  const { formulas: referenceFormulas, explain } = await load('./content/recall.json');
   const lectureOf = new Map(sections.map((s) => [s.id, s.lecture]));
   const associate = (item) => ({ ...item, lecture: lectureOf.get(item.section) });
   const formulaNames = await load('./content/formula-names.json');
-  const formulas = recallFormulas.map((item) => {
+  const formulas = referenceFormulas.map((item) => {
     const [vi, use] = formulaNames[item.id];
     return { ...associate(item), vi, use };
   });
-  const extraFormulas = await Promise.all([
-    'formula-recall', 'formula-inference', 'formula-extensions', 'formula-slide-audit',
-  ].map(async (file) => (await readFile(new URL('./content/' + file + '.tsv', import.meta.url), 'utf8'))
-    .trim().split('\n').map((row) => {
-      const fields = row.split('|').map((field) => field.trim());
-      const [section, key, name, cue, tex, first, second, third, why] = fields;
-      const options = [tex, first, second, third];
-      // Audited course sections need not have a matching published lesson.
-      const lecture = /^L(0[2-9]|1[0-2])-S\d{2}$/.exec(section)?.[1];
-      if (fields.length !== 9 || !fields.every(Boolean) || !lecture || new Set(options).size !== 4) {
-        throw new Error('Invalid formula recall row: ' + row);
-      }
-      return { id: `F-${section}-${key}`, section, lecture: Number(lecture), name, cue, tex,
-        options, correct: 0, why, trap: why, symbols: '', vi: '' };
-    })));
-  const recall = [...formulas, ...extraFormulas.flat()].sort((a, b) => a.section.localeCompare(b.section));
-  const decks = { formulas: recall.length, explain: explain.length, calculate: 84 };
+  const solveCards = await loadSolveCards();
+  const decks = { formulas: solveCards.length, explain: explain.length, calculate: 84 };
   const tsv = async (name, columns) => (await readFile(new URL('./content/' + name + '.tsv', import.meta.url), 'utf8'))
     .trim().split('\n').map((line) => Object.fromEntries(line.split('|').map((value, i) =>
       [columns[i], i === 0 ? Number(value) : value])));
@@ -443,14 +459,9 @@ export async function buildStatistics(target) {
       (lecture < 12 ? '<a href="' + lectureURL(lecture + 1) + '">Next lecture</a>' : '') + '</nav></div></div>', 'lecture-shell'));
   }
   await writePage('recall', page('Recall', '<h1>Recall</h1><nav id="deck-links" class="actions" aria-label="Decks">' +
-    recallLinks() + '</nav><noscript><h2>Formula flashcards</h2>' + recall.map((item) =>
-      '<details><summary>' + rich(item.name) + '</summary><p>' + rich(item.cue) + '</p><div class="formula">' +
-      equation(item.tex) + (item.vi ? '<p lang="vi">' + escape(item.vi) + '</p>' : '') + '</div>' +
-      (item.symbols ? '<p>' + rich(item.symbols) + '</p>' : '') +
-      '<aside lang="vi">' + rich(item.trap) + '</aside></details>').join('') + '</noscript>' +
+    recallLinks() + '</nav><noscript><p>Enable JavaScript to practise in Recall.</p></noscript>' +
     '<div class="actions" id="recall-controls" hidden><label>Lecture <select id="lecture-filter"><option value="">All lectures</option>' +
     options + '</select></label><label class="check"><input id="missed" type="checkbox"> Only missed</label></div>' +
-    '<nav class="actions" id="modes" hidden aria-label="Formula mode"><a id="flashcard-mode">Flashcard</a><a id="choice-mode">Multiple choice</a></nav>' +
     '<section id="recall"></section>'));
 
   const overrides = new Map(Object.entries(await load('./content/calculation-overrides.json')));
@@ -465,8 +476,7 @@ export async function buildStatistics(target) {
     }));
   if (overrides.size) throw new Error('Unknown calculation override IDs: ' + [...overrides.keys()].join(', '));
   await writeFile(join(target, 'recall.json'), JSON.stringify({
-    formulas: recall.map((item) => ({ ...item, name: rich(item.name), vi: escape(item.vi), tex: tex(item.tex, true), options: item.options.map((opt) => tex(opt, true)),
-      cue: rich(item.cue), symbols: rich(item.symbols), why: rich(item.why), trap: rich(item.trap) })),
+    formulas: solveCards,
     explain: explain.map((item) => ({ ...associate(item), prompt: rich(item.prompt), options: item.options.map(rich),
       model: rich(item.model), why: rich(item.why) })),
     calculate,

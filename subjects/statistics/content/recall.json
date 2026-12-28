@@ -4,1089 +4,385 @@
       "id": "F-L02-S04",
       "section": "L02-S04",
       "name": "Upper box-plot fence",
-      "cue": "Under the standard box-plot rule, find the upper fence for potential outliers.",
-      "tex": "UF=Q_3+1.5IQR",
-      "symbols": "$Q_3$ is the upper quartile and $IQR$ is the interquartile range.",
-      "options": [
-        "UF=Q_3+1.5IQR",
-        "UF=Q_1+1.5IQR",
-        "UF=Q_3-1.5IQR",
-        "UF=Q_3+IQR"
-      ],
-      "correct": 0,
-      "why": "Cộng một lần rưỡi khoảng tứ phân vị vào tứ phân vị trên.",
-      "trap": "Điểm đúng bằng hàng rào vẫn thuộc phần giữ lại."
+      "tex": "UF=Q_3+1.5IQR"
     },
     {
       "id": "F-L03-S02",
       "section": "L03-S02",
       "name": "Complement of a union",
-      "cue": "Describe outcomes in neither of two events.",
-      "tex": "(A\\cup B)'=A'\\cap B'",
-      "symbols": "$A,B$ are events and the prime denotes complement.",
-      "options": [
-        "(A\\cup B)'=A'\\cup B'",
-        "(A\\cup B)'=A'\\cap B'",
-        "(A\\cup B)'=A\\cap B'",
-        "(A\\cup B)'=A'\\cap B"
-      ],
-      "correct": 1,
-      "why": "Lấy biến cố đối của từng biến cố rồi lấy giao.",
-      "trap": "Khi lấy biến cố đối, phép hợp đổi thành phép giao."
+      "tex": "(A\\cup B)'=A'\\cap B'"
     },
     {
       "id": "F-L03-S03",
       "section": "L03-S03",
       "name": "Count unordered selections",
-      "cue": "Count selections of distinct objects without replacement and without regard to order.",
-      "tex": "C^n_r=\\frac{n!}{r!(n-r)!}",
-      "symbols": "$n$ is the number available and $r$ is the number selected.",
-      "options": [
-        "C^n_r=\\frac{n!}{(n-r)!}",
-        "C^n_r=\\frac{n!}{r!}",
-        "C^n_r=\\frac{n!}{r!(n-r)!}",
-        "C^n_r=\\frac{n!}{r(n-r)!}"
-      ],
-      "correct": 2,
-      "why": "Chia số cách chọn có thứ tự cho số hoán vị của nhóm được chọn.",
-      "trap": "Đừng quên giai thừa của số phần tử được chọn."
+      "tex": "C^n_r=\\frac{n!}{r!(n-r)!}"
     },
     {
       "id": "F-L03-S04",
       "section": "L03-S04",
       "name": "Probability of a complement",
-      "cue": "Find the chance an event fails to occur.",
-      "tex": "P(A')=1-P(A)",
-      "symbols": "$A$ is an event and $A'$ is its complement.",
-      "options": [
-        "P(A')=P(A)",
-        "P(A')=1+P(A)",
-        "P(A')=1/P(A)",
-        "P(A')=1-P(A)"
-      ],
-      "correct": 3,
-      "why": "Hai biến cố đối có tổng xác suất bằng một.",
-      "trap": "Lấy một trừ xác suất, không lấy nghịch đảo."
+      "tex": "P(A')=1-P(A)"
     },
     {
       "id": "F-L03-S05",
       "section": "L03-S05",
       "name": "Conditional probability",
-      "cue": "Find the chance of the target event given a second event of positive probability.",
-      "tex": "P(A\\mid B)=\\frac{P(A\\cap B)}{P(B)}",
-      "symbols": "$A$ is the target and $B$ is the conditioning event.",
-      "options": [
-        "P(A\\mid B)=\\frac{P(A\\cap B)}{P(B)}",
-        "P(A\\mid B)=\\frac{P(A\\cap B)}{P(A)}",
-        "P(A\\mid B)=P(A\\cap B)",
-        "P(A\\mid B)=\\frac{P(A\\cup B)}{P(B)}"
-      ],
-      "correct": 0,
-      "why": "Mẫu số là xác suất của biến cố đã biết.",
-      "trap": "Đừng đổi vị trí biến cố cần hỏi và biến cố đã cho."
+      "tex": "P(A\\mid B)=\\frac{P(A\\cap B)}{P(B)}"
     },
     {
       "id": "F-L03-S06",
       "section": "L03-S06",
       "name": "Total probability over a partition",
-      "cue": "Compute a target probability from a partition of mutually exclusive, exhaustive cases, each with positive probability.",
-      "tex": "P(B)=\\sum_i P(B\\mid E_i)P(E_i)",
-      "symbols": "$B$ is the target and $E_i$ are the disjoint, exhaustive cases.",
-      "options": [
-        "P(B)=\\sum_i P(B\\mid E_i)",
-        "P(B)=\\sum_i P(B\\mid E_i)P(E_i)",
-        "P(B)=\\sum_i P(B\\mid E_i)P(B)",
-        "P(B)=\\sum_i P(B\\mid E_i)P(E_i')"
-      ],
-      "correct": 1,
-      "why": "Xác suất mỗi trường hợp là trọng số của xác suất có điều kiện tương ứng.",
-      "trap": "Không cộng các xác suất có điều kiện trực tiếp."
+      "tex": "P(B)=\\sum_i P(B\\mid E_i)P(E_i)"
     },
     {
       "id": "F-L03-S07",
       "section": "L03-S07",
       "name": "Joint probability of independent events",
-      "cue": "Find the probability that both independent events occur.",
-      "tex": "P(A\\cap B)=P(A)P(B)",
-      "symbols": "$A$ and $B$ are independent events.",
-      "options": [
-        "P(A\\cap B)=P(A)+P(B)",
-        "P(A\\cap B)=P(A)P(B')",
-        "P(A\\cap B)=P(A)P(B)",
-        "P(A\\cap B)=P(A)/P(B)"
-      ],
-      "correct": 2,
-      "why": "Khi độc lập, xác suất có điều kiện bằng xác suất biên.",
-      "trap": "Không dùng tích hai xác suất biên nếu chưa có độc lập."
+      "tex": "P(A\\cap B)=P(A)P(B)"
     },
     {
       "id": "F-L03-S08",
       "section": "L03-S08",
       "name": "Bayes' theorem",
-      "cue": "Given evidence of positive probability, update the prior probability of a cause using the likelihood of that evidence.",
-      "tex": "P(E_j\\mid B)=\\frac{P(B\\mid E_j)P(E_j)}{P(B)}",
-      "symbols": "$E_j$ is the cause and $B$ is the observed evidence.",
-      "options": [
-        "P(E_j\\mid B)=P(B\\mid E_j)",
-        "P(E_j\\mid B)=\\frac{P(B\\mid E_j)}{P(B)}",
-        "P(E_j\\mid B)=\\frac{P(B\\mid E_j)P(E_j)}{P(B')}",
-        "P(E_j\\mid B)=\\frac{P(B\\mid E_j)P(E_j)}{P(B)}"
-      ],
-      "correct": 3,
-      "why": "Nhân xác suất tiên nghiệm với xác suất quan sát được bằng chứng khi biết nguyên nhân, rồi chia cho xác suất của bằng chứng.",
-      "trap": "Đừng đánh đồng hai chiều điều kiện."
+      "tex": "P(E_j\\mid B)=\\frac{P(B\\mid E_j)P(E_j)}{P(B)}"
     },
     {
       "id": "F-L04-S02",
       "section": "L04-S02",
       "name": "Discrete CDF from a mass function",
-      "cue": "Accumulate probability through a cutoff, including mass exactly at it.",
-      "tex": "F(x)=\\sum_{t\\le x} f(t)",
-      "symbols": "$f(t)$ is the mass at $t$ and $x$ is the cutoff.",
-      "options": [
-        "F(x)=\\sum_{t\\le x} f(t)",
-        "F(x)=\\sum_{t<x} f(t)",
-        "F(x)=\\sum_{t\\ge x} f(t)",
-        "F(x)=f(x)"
-      ],
-      "correct": 0,
-      "why": "Hàm tích lũy cộng tới cả điểm đang xét.",
-      "trap": "Dấu nhỏ hơn nghiêm ngặt có thể bỏ mất khối xác suất tại cận."
+      "tex": "F(x)=\\sum_{t\\le x} f(t)"
     },
     {
       "id": "F-L04-S03",
       "section": "L04-S03",
       "name": "Variance by moments",
-      "cue": "Compute a discrete variable's variance from its first two raw moments.",
-      "tex": "V(X)=E(X^2)-[E(X)]^2",
-      "symbols": "$E$ denotes expectation and $V$ denotes variance.",
-      "options": [
-        "V(X)=E(X^2)-E(X)",
-        "V(X)=E(X^2)-[E(X)]^2",
-        "V(X)=[E(X)]^2-E(X^2)",
-        "V(X)=E(X^2)+[E(X)]^2"
-      ],
-      "correct": 1,
-      "why": "Lấy moment bậc hai trừ bình phương kỳ vọng.",
-      "trap": "Đừng nhầm kỳ vọng của bình phương với bình phương kỳ vọng."
+      "tex": "V(X)=E(X^2)-[E(X)]^2"
     },
     {
       "id": "F-L04-S04",
       "section": "L04-S04",
       "name": "Discrete uniform mass",
-      "cue": "Find the probability of a particular integer in an inclusive uniform range.",
-      "tex": "f(x)=\\frac1{b-a+1}",
-      "symbols": "$a,b$ are the inclusive integer endpoints; $x$ is a support value.",
-      "options": [
-        "f(x)=\\frac1{b-a}",
-        "f(x)=\\frac1{b-a-1}",
-        "f(x)=\\frac1{b-a+1}",
-        "f(x)=\\frac1{a+b+1}"
-      ],
-      "correct": 2,
-      "why": "Số giá trị nguyên tính cả cận dưới và cận trên.",
-      "trap": "Đếm số nguyên thay vì đếm khoảng cách."
+      "tex": "f(x)=\\frac1{b-a+1}"
     },
     {
       "id": "F-L04-S05",
       "section": "L04-S05",
       "name": "At least one binomial success",
-      "cue": "Find the probability of any success in fixed independent trials with common success probability.",
-      "tex": "P(X\\ge1)=1-(1-p)^n",
-      "symbols": "$X$ counts successes in $n$ trials and $p$ is the chance of success on one trial.",
-      "options": [
-        "P(X\\ge1)=(1-p)^n",
-        "P(X\\ge1)=1-p^n",
-        "P(X\\ge1)=1-(1-p)^{n-1}",
-        "P(X\\ge1)=1-(1-p)^n"
-      ],
-      "correct": 3,
-      "why": "Biến cố đối là tất cả các lần thử đều thất bại.",
-      "trap": "Đừng lấy biến cố đối là tất cả đều thành công."
+      "tex": "P(X\\ge1)=1-(1-p)^n"
     },
     {
       "id": "F-L04-S06",
       "section": "L04-S06",
       "name": "Geometric waiting-time mass",
-      "cue": "In independent Bernoulli trials with the same success probability, find the chance that the first success occurs on trial $x$.",
-      "tex": "P(X=x)=(1-p)^{x-1}p",
-      "symbols": "$X$ counts trials through the first success and $p$ is the success probability.",
-      "options": [
-        "P(X=x)=(1-p)^{x-1}p",
-        "P(X=x)=(1-p)^xp",
-        "P(X=x)=p^{x-1}(1-p)",
-        "P(X=x)=(1-p)^{x-1}"
-      ],
-      "correct": 0,
-      "why": "Để thành công lần đầu ở lần thử thứ $x$, cả $x-1$ lần trước đều phải thất bại.",
-      "trap": "Vẫn phải nhân xác suất thành công của lần cuối."
+      "tex": "P(X=x)=(1-p)^{x-1}p"
     },
     {
       "id": "F-L04-S06-2",
       "section": "L04-S06",
       "name": "Negative binomial waiting-time mass",
-      "cue": "In independent Bernoulli trials with the same success probability, find the chance of the $r$th success on trial $x$, where $x\\ge r$.",
-      "tex": "P(T=x)=\\binom{x-1}{r-1}p^r(1-p)^{x-r}",
-      "symbols": "$T$ counts trials through success $r$ and $p$ is the success probability.",
-      "options": [
-        "P(T=x)=\\binom{x}{r}p^r(1-p)^{x-r}",
-        "P(T=x)=\\binom{x-1}{r-1}p^r(1-p)^{x-r}",
-        "P(T=x)=\\binom{x-1}{r-1}p^{r-1}(1-p)^{x-r}",
-        "P(T=x)=\\binom{x-1}{r-1}p^r(1-p)^{x-r+1}"
-      ],
-      "correct": 1,
-      "why": "Chọn vị trí của các thành công trước lần cuối, rồi tính cả lần cuối.",
-      "trap": "Lần thử cuối đã cố định là thành công."
+      "tex": "P(T=x)=\\binom{x-1}{r-1}p^r(1-p)^{x-r}"
     },
     {
       "id": "F-L04-S07",
       "section": "L04-S07",
       "name": "Hypergeometric mass",
-      "cue": "Find the probability of exactly $x$ marked objects in a simple random sample of fixed size drawn without replacement.",
-      "tex": "P(X=x)=\\frac{\\binom Kx\\binom{N-K}{n-x}}{\\binom Nn}",
-      "symbols": "$N$ is the population size, $K$ the marked count, $n$ the sample size and $x$ the marked sample count.",
-      "options": [
-        "P(X=x)=\\frac{\\binom Kx\\binom{N-K}{n-x}}{\\binom Nx}",
-        "P(X=x)=\\frac{\\binom Kx\\binom{N-K}n}{\\binom Nn}",
-        "P(X=x)=\\frac{\\binom Kx\\binom{N-K}{n-x}}{\\binom Nn}",
-        "P(X=x)=\\frac{\\binom Kx\\binom{N-K}{n-x}}{\\binom Kn}"
-      ],
-      "correct": 2,
-      "why": "Nhân số cách chọn các vật được đánh dấu với số cách chọn các vật còn lại, rồi chia cho tổng số mẫu có thể chọn.",
-      "trap": "Mẫu số phải đếm các mẫu có đúng cỡ mẫu đã cho."
+      "tex": "P(X=x)=\\frac{\\binom Kx\\binom{N-K}{n-x}}{\\binom Nn}"
     },
     {
       "id": "F-L04-S08",
       "section": "L04-S08",
       "name": "Poisson count mass",
-      "cue": "For a homogeneous Poisson process with rate $\\lambda$ per unit time, find the chance of $x$ events in time $t$.",
-      "tex": "P(X=x)=\\frac{e^{-\\lambda t}(\\lambda t)^x}{x!}",
-      "symbols": "$\\lambda$ is the rate per unit time, $t$ is exposure time and $x$ is the observed count value.",
-      "options": [
-        "P(X=x)=\\frac{e^{-\\lambda t}(\\lambda t)^x}{x}",
-        "P(X=x)=\\frac{e^{-\\lambda t}\\lambda^x}{x!}",
-        "P(X=x)=\\frac{e^{-\\lambda}(\\lambda t)^x}{x!}",
-        "P(X=x)=\\frac{e^{-\\lambda t}(\\lambda t)^x}{x!}"
-      ],
-      "correct": 3,
-      "why": "Số sự kiện kỳ vọng trong cả khoảng là $\\lambda t$. Dùng giá trị này ở cả hai thừa số trong tử số.",
-      "trap": "Phân biệt tốc độ trung bình trên một đơn vị thời gian với số sự kiện kỳ vọng trong cả khoảng."
+      "tex": "P(X=x)=\\frac{e^{-\\lambda t}(\\lambda t)^x}{x!}"
     },
     {
       "id": "F-L05-S02",
       "section": "L05-S02",
       "name": "CDF from a continuous density",
-      "cue": "Find the probability below a cutoff using a density.",
-      "tex": "F(x)=\\int_{-\\infty}^x f(t)\\,dt",
-      "symbols": "$f$ is the density, $t$ the integration variable and $x$ the cutoff.",
-      "options": [
-        "F(x)=\\int_{-\\infty}^x f(t)\\,dt",
-        "F(x)=\\int_x^\\infty f(t)\\,dt",
-        "F(x)=f(x)",
-        "F(x)=\\int_{-\\infty}^x t f(t)\\,dt"
-      ],
-      "correct": 0,
-      "why": "Diện tích tích lũy nằm về phía trái cận.",
-      "trap": "Không nhân thêm biến tích phân như khi tính kỳ vọng."
+      "tex": "F(x)=\\int_{-\\infty}^x f(t)\\,dt"
     },
     {
       "id": "F-L05-S03",
       "section": "L05-S03",
       "name": "Continuous expectation",
-      "cue": "Find the mean of a continuous variable from its density.",
-      "tex": "E(X)=\\int_{-\\infty}^\\infty x f(x)\\,dx",
-      "symbols": "$X$ is the variable and $f$ is its density.",
-      "options": [
-        "E(X)=\\int_{-\\infty}^\\infty f(x)\\,dx",
-        "E(X)=\\int_{-\\infty}^\\infty x f(x)\\,dx",
-        "E(X)=\\int_{-\\infty}^\\infty x^2 f(x)\\,dx",
-        "E(X)=\\int_{-\\infty}^\\infty x[f(x)]^2\\,dx"
-      ],
-      "correct": 1,
-      "why": "Kỳ vọng lấy giá trị nhân mật độ rồi tích phân.",
-      "trap": "Bình phương giá trị cho moment bậc hai, không phải kỳ vọng."
+      "tex": "E(X)=\\int_{-\\infty}^\\infty x f(x)\\,dx"
     },
     {
       "id": "F-L05-S04",
       "section": "L05-S04",
       "name": "Continuous uniform density",
-      "cue": "Find the constant density at an interior point of a continuous uniform range.",
-      "tex": "f(x)=\\frac1{b-a}",
-      "symbols": "$a,b$ are the endpoints and $x$ lies between them.",
-      "options": [
-        "f(x)=\\frac1{b-a+1}",
-        "f(x)=\\frac1{a+b}",
-        "f(x)=\\frac1{b-a}",
-        "f(x)=b-a"
-      ],
-      "correct": 2,
-      "why": "Chiều cao nhân độ dài phải cho diện tích bằng một.",
-      "trap": "Không cộng một như khi đếm số nguyên."
+      "tex": "f(x)=\\frac1{b-a}"
     },
     {
       "id": "F-L05-S05",
       "section": "L05-S05",
       "name": "Standardize a normal variable",
-      "cue": "Convert a normal observation to standard-normal units, with larger observations receiving larger scores.",
-      "tex": "Z=\\frac{X-\\mu}{\\sigma}",
-      "symbols": "$X$ is the observation, $\\mu$ the mean, $\\sigma$ the standard deviation and $Z$ the standardized variable.",
-      "options": [
-        "Z=\\frac{X-\\mu}{\\sigma^2}",
-        "Z=\\frac{X}{\\sigma}",
-        "Z=\\frac{\\mu-X}{\\sigma}",
-        "Z=\\frac{X-\\mu}{\\sigma}"
-      ],
-      "correct": 3,
-      "why": "Trừ trung bình rồi chia độ lệch chuẩn.",
-      "trap": "Tham số thứ hai trong ký hiệu chuẩn là phương sai."
+      "tex": "Z=\\frac{X-\\mu}{\\sigma}"
     },
     {
       "id": "F-L05-S05-2",
       "section": "L05-S05",
       "name": "Normal quantile",
-      "cue": "Find the quantile of a normal variable with left-tail probability $p$.",
-      "tex": "x_p=\\mu+\\sigma\\Phi^{-1}(p)",
-      "symbols": "$p$ is the left-tail probability, $\\Phi$ the standard normal CDF, $\\mu$ the mean and $\\sigma$ the standard deviation.",
-      "options": [
-        "x_p=\\mu+\\sigma\\Phi^{-1}(p)",
-        "x_p=\\mu+\\sigma^2\\Phi^{-1}(p)",
-        "x_p=\\mu+\\sigma\\Phi^{-1}(1-p)",
-        "x_p=\\mu+\\frac{\\Phi^{-1}(p)}{\\sigma}"
-      ],
-      "correct": 0,
-      "why": "Nhân phân vị chuẩn tắc với độ lệch chuẩn rồi cộng trung bình.",
-      "trap": "Đã cho xác suất bên trái thì không đổi sang phần bù."
+      "tex": "x_p=\\mu+\\sigma\\Phi^{-1}(p)"
     },
     {
       "id": "F-L05-S06",
       "section": "L05-S06",
       "name": "Normal approximation to a binomial",
-      "cue": "Match a binomial count’s mean and variance using the notation $N(\\mu,\\sigma^2)$.",
-      "tex": "N(np,np(1-p))",
-      "symbols": "$n$ is the number of trials and $p$ is the success probability.",
-      "options": [
-        "N(np,\\sqrt{np(1-p)})",
-        "N(np,np(1-p))",
-        "N(np,np)",
-        "N(np,np^2)"
-      ],
-      "correct": 1,
-      "why": "Khớp trung bình và phương sai của số đếm nhị thức.",
-      "trap": "Tham số thứ hai của N là phương sai, không phải căn của nó."
+      "tex": "N(np,np(1-p))"
     },
     {
       "id": "F-L05-S07",
       "section": "L05-S07",
       "name": "Exponential survival",
-      "cue": "For an exponential lifetime with rate $\\lambda$, find the chance of survival beyond time $t$.",
-      "tex": "P(X>t)=e^{-\\lambda t}",
-      "symbols": "$X$ is the lifetime, $\\lambda$ the event rate and $t$ the duration.",
-      "options": [
-        "P(X>t)=1-e^{-\\lambda t}",
-        "P(X>t)=e^{-t/\\lambda}",
-        "P(X>t)=e^{-\\lambda t}",
-        "P(X>t)=\\lambda e^{-\\lambda t}"
-      ],
-      "correct": 2,
-      "why": "Xác suất sống qua mốc là phần bù của xác suất tích lũy.",
-      "trap": "Đừng lấy mật độ tại mốc làm xác suất sống qua mốc."
+      "tex": "P(X>t)=e^{-\\lambda t}"
     },
     {
       "id": "F-L05-S07-2",
       "section": "L05-S07",
       "name": "Exponential memorylessness",
-      "cue": "Given an exponential lifetime with rate $\\lambda$ and survival to age $s$, find the probability of surviving another $t$ units.",
-      "tex": "P(X>s+t\\mid X>s)=e^{-\\lambda t}",
-      "symbols": "$s$ is elapsed time, $t$ is additional time and $\\lambda$ is the rate.",
-      "options": [
-        "P(X>s+t\\mid X>s)=e^{-\\lambda(s+t)}",
-        "P(X>s+t\\mid X>s)=1-e^{-\\lambda t}",
-        "P(X>s+t\\mid X>s)=e^{-\\lambda s}",
-        "P(X>s+t\\mid X>s)=e^{-\\lambda t}"
-      ],
-      "correct": 3,
-      "why": "Tính xác suất sống qua khoảng thời gian thêm, vì đã biết sống tới mốc.",
-      "trap": "Đừng đưa cả thời gian đã sống vào số mũ."
+      "tex": "P(X>s+t\\mid X>s)=e^{-\\lambda t}"
     },
     {
       "id": "F-L06-S02",
       "section": "L06-S02",
       "name": "Probability over a continuous joint region",
-      "cue": "Given a joint density without assuming independence, find the probability of a region in the plane.",
-      "tex": "P((X,Y)\\in A)=\\iint_A f_{XY}(x,y)\\,dx\\,dy",
-      "symbols": "$A$ is the event region and $f_{XY}$ the joint density.",
-      "options": [
-        "P((X,Y)\\in A)=\\iint_A f_{XY}(x,y)\\,dx\\,dy",
-        "P((X,Y)\\in A)=\\iint_A f_X(x)f_Y(y)\\,dx\\,dy",
-        "P((X,Y)\\in A)=\\iint_A xf_{XY}(x,y)\\,dx\\,dy",
-        "P((X,Y)\\in A)=1-\\iint_A f_{XY}(x,y)\\,dx\\,dy"
-      ],
-      "correct": 0,
-      "why": "Tích phân mật độ chung trên vùng biến cố.",
-      "trap": "Tích hai mật độ biên chỉ dùng được khi có độc lập."
+      "tex": "P((X,Y)\\in A)=\\iint_A f_{XY}(x,y)\\,dx\\,dy"
     },
     {
       "id": "F-L06-S03",
       "section": "L06-S03",
       "name": "Discrete marginal mass",
-      "cue": "Find the mass of a first-variable value from paired outcomes.",
-      "tex": "f_X(x)=\\sum_y f_{XY}(x,y)",
-      "symbols": "$f_{XY}$ is the joint mass and $f_X$ is the first marginal.",
-      "options": [
-        "f_X(x)=\\sum_y yf_{XY}(x,y)",
-        "f_X(x)=\\sum_y f_{XY}(x,y)",
-        "f_X(x)=\\sum_y f_Y(y)",
-        "f_X(x)=\\max_y f_{XY}(x,y)"
-      ],
-      "correct": 1,
-      "why": "Giữ x cố định rồi cộng qua các giá trị của y.",
-      "trap": "Không lấy kỳ vọng theo biến bị loại."
+      "tex": "f_X(x)=\\sum_y f_{XY}(x,y)"
     },
     {
       "id": "F-L06-S04",
       "section": "L06-S04",
       "name": "Conditional joint-model density",
-      "cue": "Find the law of the second variable at a fixed value of the first, when its marginal density is positive.",
-      "tex": "f_{Y\\mid x}(y)=\\frac{f_{XY}(x,y)}{f_X(x)}",
-      "symbols": "$f_X(x)$ is the marginal density of the conditioning variable.",
-      "options": [
-        "f_{Y\\mid x}(y)=\\frac{f_{XY}(x,y)}{f_Y(y)}",
-        "f_{Y\\mid x}(y)=f_{XY}(x,y)",
-        "f_{Y\\mid x}(y)=\\frac{f_{XY}(x,y)}{f_X(x)}",
-        "f_{Y\\mid x}(y)=f_{XY}(x,y)f_X(x)"
-      ],
-      "correct": 2,
-      "why": "Chia mật độ chung cho mật độ biên tại giá trị đã biết.",
-      "trap": "Mẫu số thuộc biến được cho, không phải biến cần tìm."
+      "tex": "f_{Y\\mid x}(y)=\\frac{f_{XY}(x,y)}{f_X(x)}"
     },
     {
       "id": "F-L06-S05",
       "section": "L06-S05",
       "name": "Correlation from covariance",
-      "cue": "Convert covariance into a unitless measure of linear association.",
-      "tex": "\\rho_{XY}=\\frac{\\operatorname{Cov}(X,Y)}{\\sigma_X\\sigma_Y}",
-      "symbols": "$\\sigma_X,\\sigma_Y$ are the two positive standard deviations.",
-      "options": [
-        "\\rho_{XY}=\\frac{\\operatorname{Cov}(X,Y)}{\\sigma_X^2\\sigma_Y^2}",
-        "\\rho_{XY}=\\frac{\\operatorname{Cov}(X,Y)}{\\sigma_X+\\sigma_Y}",
-        "\\rho_{XY}=\\frac{E(XY)}{\\sigma_X\\sigma_Y}",
-        "\\rho_{XY}=\\frac{\\operatorname{Cov}(X,Y)}{\\sigma_X\\sigma_Y}"
-      ],
-      "correct": 3,
-      "why": "Chia hiệp phương sai cho tích hai độ lệch chuẩn.",
-      "trap": "Dùng độ lệch chuẩn, không dùng tích phương sai."
+      "tex": "\\rho_{XY}=\\frac{\\operatorname{Cov}(X,Y)}{\\sigma_X\\sigma_Y}"
     },
     {
       "id": "F-L06-S06",
       "section": "L06-S06",
       "name": "Multinomial count probability",
-      "cue": "Find the probability of category counts totaling $n$ in $n$ independent trials with the same category probabilities.",
-      "tex": "P(\\boldsymbol X=\\boldsymbol x)=\\frac{n!}{\\prod_i x_i!}\\prod_i p_i^{x_i}",
-      "symbols": "$x_i,p_i$ are the count and probability for category $i$ and $n$ is the total trials.",
-      "options": [
-        "P(\\boldsymbol X=\\boldsymbol x)=\\frac{n!}{\\prod_i x_i!}\\prod_i p_i^{x_i}",
-        "P(\\boldsymbol X=\\boldsymbol x)=\\prod_i p_i^{x_i}",
-        "P(\\boldsymbol X=\\boldsymbol x)=\\frac{n!}{\\prod_i x_i!}\\prod_i p_i",
-        "P(\\boldsymbol X=\\boldsymbol x)=\\frac{n!}{\\prod_i x_i}\\prod_i p_i^{x_i}"
-      ],
-      "correct": 0,
-      "why": "Hệ số đa thức đếm số cách sắp các nhóm kết quả.",
-      "trap": "Mỗi số đếm trong mẫu số phải có giai thừa."
+      "tex": "P(\\boldsymbol X=\\boldsymbol x)=\\frac{n!}{\\prod_i x_i!}\\prod_i p_i^{x_i}"
     },
     {
       "id": "F-L07-S02",
       "section": "L07-S02",
       "name": "Unbiased sample variance",
-      "cue": "Find the unbiased estimator of population variance from squared deviations about the sample mean in an iid sample of size at least two.",
-      "tex": "S^2=\\frac{\\sum_i(X_i-\\bar X)^2}{n-1}",
-      "symbols": "$n$ is sample size and $\\bar X$ is sample mean.",
-      "options": [
-        "S^2=\\frac{\\sum_i(X_i-\\bar X)^2}{n}",
-        "S^2=\\frac{\\sum_i(X_i-\\bar X)^2}{n-1}",
-        "S^2=\\frac{\\sum_i(X_i-\\bar X)^2}{n-2}",
-        "S^2=\\frac{\\sqrt{\\sum_i(X_i-\\bar X)^2}}{n-1}"
-      ],
-      "correct": 1,
-      "why": "Đã ước lượng trung bình từ mẫu nên mất một bậc tự do.",
-      "trap": "Nếu hỏi phương sai thì không lấy căn."
+      "tex": "S^2=\\frac{\\sum_i(X_i-\\bar X)^2}{n-1}"
     },
     {
       "id": "F-L07-S03",
       "section": "L07-S03",
       "name": "Standardize a sample mean",
-      "cue": "Use the known population scale to standardize the mean of independent observations.",
-      "tex": "Z=\\frac{\\bar X-\\mu}{\\sigma/\\sqrt n}",
-      "symbols": "$\\bar X$ is the sample mean, $\\mu$ population mean, $\\sigma$ population SD and $n$ sample size.",
-      "options": [
-        "Z=\\frac{\\bar X-\\mu}{\\sigma}",
-        "Z=\\frac{\\bar X-\\mu}{\\sigma/n}",
-        "Z=\\frac{\\bar X-\\mu}{\\sigma/\\sqrt n}",
-        "Z=\\frac{\\bar X-\\mu}{\\sigma^2/\\sqrt n}"
-      ],
-      "correct": 2,
-      "why": "Mẫu số là độ lệch chuẩn của trung bình mẫu.",
-      "trap": "Đừng dùng độ lệch chuẩn của một quan sát riêng lẻ."
+      "tex": "Z=\\frac{\\bar X-\\mu}{\\sigma/\\sqrt n}"
     },
     {
       "id": "F-L07-S04",
       "section": "L07-S04",
       "name": "Bias of an estimator",
-      "cue": "Compare the sampling expectation of an estimator with the target parameter.",
-      "tex": "\\operatorname{Bias}(\\widehat\\Theta)=E(\\widehat\\Theta)-\\theta",
-      "symbols": "$\\widehat\\Theta$ is the estimator and $\\theta$ the target parameter.",
-      "options": [
-        "\\operatorname{Bias}(\\widehat\\Theta)=\\theta-E(\\widehat\\Theta)",
-        "\\operatorname{Bias}(\\widehat\\Theta)=E(\\widehat\\Theta)+\\theta",
-        "\\operatorname{Bias}(\\widehat\\Theta)=V(\\widehat\\Theta)-\\theta",
-        "\\operatorname{Bias}(\\widehat\\Theta)=E(\\widehat\\Theta)-\\theta"
-      ],
-      "correct": 3,
-      "why": "Độ chệch đo kỳ vọng của ước lượng trừ tham số thật.",
-      "trap": "Giữ đúng thứ tự để dấu có ý nghĩa."
+      "tex": "\\operatorname{Bias}(\\widehat\\Theta)=E(\\widehat\\Theta)-\\theta"
     },
     {
       "id": "F-L07-S07",
       "section": "L07-S07",
       "name": "Log-likelihood of independent observations",
-      "cue": "Write the log-likelihood that has the same maximizer as a positive product likelihood for independent observations.",
-      "tex": "\\ln L(\\theta)=\\sum_i\\ln f(x_i;\\theta)",
-      "symbols": "$L$ is likelihood and $f(x_i;\\theta)$ is the mass or density for observation $i$.",
-      "options": [
-        "\\ln L(\\theta)=\\sum_i\\ln f(x_i;\\theta)",
-        "\\ln L(\\theta)=\\sum_i f(x_i;\\theta)",
-        "\\ln L(\\theta)=\\prod_i\\ln f(x_i;\\theta)",
-        "\\ln L(\\theta)=\\ln\\!\\left(\\sum_i f(x_i;\\theta)\\right)"
-      ],
-      "correct": 0,
-      "why": "Log của tích bằng tổng các log.",
-      "trap": "Đừng lấy log của tổng các thừa số."
+      "tex": "\\ln L(\\theta)=\\sum_i\\ln f(x_i;\\theta)"
     },
     {
       "id": "F-L08-S02",
       "section": "L08-S02",
       "name": "Known-variance mean interval",
-      "cue": "Estimate a normal population mean with known population standard deviation and two-sided confidence.",
-      "tex": "\\bar x\\pm z_{\\alpha/2}\\frac{\\sigma}{\\sqrt n}",
-      "symbols": "$\\bar x$ is sample mean, $\\sigma$ population SD, $n$ sample size and $z_{\\alpha/2}$ an upper-tail critical value.",
-      "options": [
-        "\\bar x\\pm z_\\alpha\\frac{\\sigma}{\\sqrt n}",
-        "\\bar x\\pm z_{\\alpha/2}\\frac{\\sigma}{\\sqrt n}",
-        "\\bar x\\pm z_{\\alpha/2}\\frac{\\sigma}{n}",
-        "\\bar x\\pm z_{\\alpha/2}\\frac{\\sigma^2}{\\sqrt n}"
-      ],
-      "correct": 1,
-      "why": "Mỗi đuôi nhận một nửa xác suất không bao phủ.",
-      "trap": "Mẫu số của sai số chuẩn là căn cỡ mẫu."
+      "tex": "\\bar x\\pm z_{\\alpha/2}\\frac{\\sigma}{\\sqrt n}"
     },
     {
       "id": "F-L08-S03",
       "section": "L08-S03",
       "name": "Unknown-variance mean interval",
-      "cue": "Give a two-sided $100(1-\\alpha)\\%$ confidence interval for a normal mean from an independent sample with unknown population SD.",
-      "tex": "\\bar x\\pm t_{\\alpha/2,n-1}\\frac{s}{\\sqrt n}",
-      "symbols": "$\\bar x,s$ are the sample mean and SD; $t_{\\alpha/2,n-1}$ is an upper-tail t critical value for sample size $n$.",
-      "options": [
-        "\\bar x\\pm t_{\\alpha/2,n}\\frac{s}{\\sqrt n}",
-        "\\bar x\\pm t_{\\alpha,n-1}\\frac{s}{\\sqrt n}",
-        "\\bar x\\pm t_{\\alpha/2,n-1}\\frac{s}{\\sqrt n}",
-        "\\bar x\\pm t_{\\alpha/2,n-1}\\frac{s}{n}"
-      ],
-      "correct": 2,
-      "why": "Dùng t với bậc tự do bằng cỡ mẫu trừ một.",
-      "trap": "Đừng dùng toàn bộ alpha cho từng đuôi."
+      "tex": "\\bar x\\pm t_{\\alpha/2,n-1}\\frac{s}{\\sqrt n}"
     },
     {
       "id": "F-L08-S04",
       "section": "L08-S04",
       "name": "Normal variance pivot",
-      "cue": "Construct the chi-square pivot for inference on a normal population variance.",
-      "tex": "\\frac{(n-1)S^2}{\\sigma^2}",
-      "symbols": "$S^2$ is the sample variance, $\\sigma^2$ the population variance and $n$ the sample size.",
-      "options": [
-        "\\frac{nS^2}{\\sigma^2}",
-        "\\frac{(n-1)S}{\\sigma^2}",
-        "\\frac{(n-1)\\sigma^2}{S^2}",
-        "\\frac{(n-1)S^2}{\\sigma^2}"
-      ],
-      "correct": 3,
-      "why": "Tử số là tổng bình phương đã hiệu chỉnh, mẫu số là phương sai tổng thể.",
-      "trap": "Không đảo tỷ số khi dựng pivot."
+      "tex": "\\frac{(n-1)S^2}{\\sigma^2}"
     },
     {
       "id": "F-L08-S05",
       "section": "L08-S05",
       "name": "Large-sample proportion interval",
-      "cue": "Give the two-sided $100(1-\\alpha)\\%$ Wald interval for a proportion from independent trials with enough observed successes and failures.",
-      "tex": "\\hat p\\pm z_{\\alpha/2}\\sqrt{\\frac{\\hat p(1-\\hat p)}n}",
-      "symbols": "$\\hat p$ is the sample proportion, $n$ sample size and $z_{\\alpha/2}$ an upper-tail cutoff.",
-      "options": [
-        "\\hat p\\pm z_{\\alpha/2}\\sqrt{\\frac{\\hat p(1-\\hat p)}n}",
-        "\\hat p\\pm z_\\alpha\\sqrt{\\frac{\\hat p(1-\\hat p)}n}",
-        "\\hat p\\pm z_{\\alpha/2}\\frac{\\hat p(1-\\hat p)}n",
-        "\\hat p\\pm z_{\\alpha/2}\\sqrt{\\hat p(1-\\hat p)}"
-      ],
-      "correct": 0,
-      "why": "Dùng tỷ lệ mẫu trong sai số chuẩn rồi nhân giá trị tới hạn hai phía.",
-      "trap": "Phải lấy căn của phương sai ước lượng."
+      "tex": "\\hat p\\pm z_{\\alpha/2}\\sqrt{\\frac{\\hat p(1-\\hat p)}n}"
     },
     {
       "id": "F-L08-S05-2",
       "section": "L08-S05",
       "name": "Sample size for a proportion",
-      "cue": "Set the minimum sample-size requirement for a planned two-sided proportion interval.",
-      "tex": "n\\ge\\frac{z_{\\alpha/2}^2 p_0(1-p_0)}{E^2}",
-      "symbols": "$p_0$ is the planning proportion, $E$ the target margin and $z_{\\alpha/2}$ an upper-tail cutoff.",
-      "options": [
-        "n\\ge\\frac{z_{\\alpha/2}^2 p_0(1-p_0)}{E}",
-        "n\\ge\\frac{z_{\\alpha/2}^2 p_0(1-p_0)}{E^2}",
-        "n\\ge\\frac{z_\\alpha^2 p_0(1-p_0)}{E^2}",
-        "n\\ge\\frac{z_{\\alpha/2}^2 p_0}{E^2}"
-      ],
-      "correct": 1,
-      "why": "Giải bất đẳng thức của sai số biên rồi làm tròn cỡ mẫu lên.",
-      "trap": "Sai số biên nằm ở mẫu số và phải được bình phương."
+      "tex": "n\\ge\\frac{z_{\\alpha/2}^2 p_0(1-p_0)}{E^2}"
     },
     {
       "id": "F-L08-S07",
       "section": "L08-S07",
       "name": "Confidence implied by a margin",
-      "cue": "Recover central normal coverage from a positive critical cutoff.",
-      "tex": "1-\\alpha=2\\Phi(z)-1",
-      "symbols": "$z$ is the positive normal cutoff and $\\Phi$ the standard normal CDF.",
-      "options": [
-        "1-\\alpha=\\Phi(z)",
-        "1-\\alpha=2[1-\\Phi(z)]",
-        "1-\\alpha=2\\Phi(z)-1",
-        "1-\\alpha=\\Phi(z)-1/2"
-      ],
-      "correct": 2,
-      "why": "Lấy diện tích từ âm z đến dương z.",
-      "trap": "Hai đuôi cộng lại là xác suất không bao phủ."
+      "tex": "1-\\alpha=2\\Phi(z)-1"
     },
     {
       "id": "F-L08-S07-2",
       "section": "L08-S07",
       "name": "Finite population correction",
-      "cue": "For a simple random sample without replacement, adjust the standard error based on population variance defined with divisor $N$.",
-      "tex": "FPC=\\sqrt{\\frac{N-n}{N-1}}",
-      "symbols": "$N$ is the population size and $n$ the sample size.",
-      "options": [
-        "FPC=\\frac{N-n}{N-1}",
-        "FPC=\\sqrt{\\frac{N-1}{N-n}}",
-        "FPC=\\sqrt{\\frac{N-n}{n-1}}",
-        "FPC=\\sqrt{\\frac{N-n}{N-1}}"
-      ],
-      "correct": 3,
-      "why": "Hệ số này là căn bậc hai của tỉ số giữa phương sai khi lấy mẫu không hoàn lại và phương sai khi lấy mẫu có hoàn lại.",
-      "trap": "Nhân hệ số này với sai số chuẩn, không đảo tỷ số."
+      "tex": "FPC=\\sqrt{\\frac{N-n}{N-1}}"
     },
     {
       "id": "F-L09-S02",
       "section": "L09-S02",
       "name": "Power at a specified alternative",
-      "cue": "Find the chance of rejecting a false null at a fixed alternative value.",
-      "tex": "\\operatorname{power}(\\theta_1)=1-\\beta(\\theta_1)",
-      "symbols": "$\\beta(\\theta_1)$ is the Type II error probability at the alternative $\\theta_1$ and $\\alpha$ is the significance level.",
-      "options": [
-        "\\operatorname{power}(\\theta_1)=1-\\beta(\\theta_1)",
-        "\\operatorname{power}(\\theta_1)=\\beta(\\theta_1)",
-        "\\operatorname{power}(\\theta_1)=1-\\alpha",
-        "\\operatorname{power}(\\theta_1)=\\alpha+\\beta(\\theta_1)"
-      ],
-      "correct": 0,
-      "why": "Lực kiểm định bằng một trừ xác suất mắc sai lầm loại II tại giá trị cụ thể của đối thuyết.",
-      "trap": "Đừng nhầm với một trừ mức ý nghĩa."
+      "tex": "\\operatorname{power}(\\theta_1)=1-\\beta(\\theta_1)"
     },
     {
       "id": "F-L09-S03",
       "section": "L09-S03",
       "name": "Upper-tail P-value",
-      "cue": "Find the right-tail P-value for a continuous null CDF.",
-      "tex": "P_{\\mathrm{right}}=1-G(w)",
-      "symbols": "$w$ is the observed statistic and $G$ its CDF under the null.",
-      "options": [
-        "P_{\\mathrm{right}}=G(w)",
-        "P_{\\mathrm{right}}=1-G(w)",
-        "P_{\\mathrm{right}}=2[1-G(w)]",
-        "P_{\\mathrm{right}}=1-G(\\lvert w\\rvert)"
-      ],
-      "correct": 1,
-      "why": "CDF cho diện tích bên trái, nên lấy phần bù cho đuôi phải.",
-      "trap": "Không tự lấy trị tuyệt đối của thống kê trong kiểm định một phía."
+      "tex": "P_{\\mathrm{right}}=1-G(w)"
     },
     {
       "id": "F-L09-S04",
       "section": "L09-S04",
       "name": "Known-variance mean test statistic",
-      "cue": "With known population SD, standardize the sample mean minus the null mean so positive values favor an increase.",
-      "tex": "Z_0=\\frac{\\bar X-\\mu_0}{\\sigma/\\sqrt n}",
-      "symbols": "$\\bar X$ is sample mean, $\\mu_0$ null mean, $\\sigma$ population SD and $n$ sample size.",
-      "options": [
-        "Z_0=\\frac{\\bar X-\\mu_0}{\\sigma}",
-        "Z_0=\\frac{\\mu_0-\\bar X}{\\sigma/\\sqrt n}",
-        "Z_0=\\frac{\\bar X-\\mu_0}{\\sigma/\\sqrt n}",
-        "Z_0=\\frac{\\bar X-\\mu_0}{\\sigma/n}"
-      ],
-      "correct": 2,
-      "why": "Lấy trung bình mẫu trừ giá trị giả thuyết rồi chia sai số chuẩn.",
-      "trap": "Đổi thứ tự ở tử số làm đổi phía của bằng chứng."
+      "tex": "Z_0=\\frac{\\bar X-\\mu_0}{\\sigma/\\sqrt n}"
     },
     {
       "id": "F-L09-S04-2",
       "section": "L09-S04",
       "name": "Sample size for one-sided mean-test power",
-      "cue": "Plan a right-tailed known-variance mean test for a specified positive shift and Type II error.",
-      "tex": "n\\ge\\left[\\frac{(z_\\alpha+z_\\beta)\\sigma}{\\mu_1-\\mu_0}\\right]^2",
-      "symbols": "$z_\\alpha,z_\\beta$ are upper-tail cutoffs, $\\sigma$ population SD, $\\mu_0$ null mean and $\\mu_1$ the larger alternative mean.",
-      "options": [
-        "n\\ge\\left[\\frac{(z_\\alpha-z_\\beta)\\sigma}{\\mu_1-\\mu_0}\\right]^2",
-        "n\\ge\\frac{(z_\\alpha+z_\\beta)\\sigma}{\\mu_1-\\mu_0}",
-        "n\\ge\\left[\\frac{(z_{\\alpha/2}+z_\\beta)\\sigma}{\\mu_1-\\mu_0}\\right]^2",
-        "n\\ge\\left[\\frac{(z_\\alpha+z_\\beta)\\sigma}{\\mu_1-\\mu_0}\\right]^2"
-      ],
-      "correct": 3,
-      "why": "Cộng hai phân vị, chia cho độ dịch chuyển đã chuẩn hóa, rồi bình phương.",
-      "trap": "Kiểm định một phía dùng toàn bộ mức ý nghĩa ở một đuôi."
+      "tex": "n\\ge\\left[\\frac{(z_\\alpha+z_\\beta)\\sigma}{\\mu_1-\\mu_0}\\right]^2"
     },
     {
       "id": "F-L09-S05",
       "section": "L09-S05",
       "name": "One-sample mean t statistic",
-      "cue": "For an independent normal sample with unknown population SD, form the t statistic from the sample mean minus the null mean.",
-      "tex": "T_0=\\frac{\\bar X-\\mu_0}{S/\\sqrt n}",
-      "symbols": "$\\bar X,S$ are the sample mean and SD, $\\mu_0$ is the null mean and $n$ is sample size.",
-      "options": [
-        "T_0=\\frac{\\bar X-\\mu_0}{S/\\sqrt n}",
-        "T_0=\\frac{\\bar X-\\mu_0}{S}",
-        "T_0=\\frac{\\bar X-\\mu_0}{S^2/\\sqrt n}",
-        "T_0=\\frac{\\mu_0-\\bar X}{S/\\sqrt n}"
-      ],
-      "correct": 0,
-      "why": "Dùng sai số chuẩn của trung bình tính từ độ lệch chuẩn mẫu.",
-      "trap": "Giữ dấu của trung bình mẫu trừ giá trị giả thuyết."
+      "tex": "T_0=\\frac{\\bar X-\\mu_0}{S/\\sqrt n}"
     },
     {
       "id": "F-L09-S06",
       "section": "L09-S06",
       "name": "Normal variance test statistic",
-      "cue": "For an independent normal sample, form the chi-square statistic for testing a specified population variance.",
-      "tex": "\\chi_0^2=\\frac{(n-1)s^2}{\\sigma_0^2}",
-      "symbols": "$s^2$ is sample variance, $\\sigma_0^2$ null variance and $n$ sample size.",
-      "options": [
-        "\\chi_0^2=\\frac{ns^2}{\\sigma_0^2}",
-        "\\chi_0^2=\\frac{(n-1)s^2}{\\sigma_0^2}",
-        "\\chi_0^2=\\frac{(n-1)s^2}{\\sigma_0}",
-        "\\chi_0^2=\\frac{(n-1)\\sigma_0^2}{s^2}"
-      ],
-      "correct": 1,
-      "why": "Dùng phương sai giả thuyết làm giá trị chuẩn ở mẫu số.",
-      "trap": "Nếu đề cho độ lệch chuẩn giả thuyết, cần bình phương nó."
+      "tex": "\\chi_0^2=\\frac{(n-1)s^2}{\\sigma_0^2}"
     },
     {
       "id": "F-L09-S07",
       "section": "L09-S07",
       "name": "One-proportion z statistic",
-      "cue": "For independent Bernoulli trials with large expected counts under the null, standardize the sample proportion using the null standard error.",
-      "tex": "Z_0=\\frac{\\hat p-p_0}{\\sqrt{p_0(1-p_0)/n}}",
-      "symbols": "$\\hat p$ is sample proportion, $p_0$ the null proportion and $n$ sample size.",
-      "options": [
-        "Z_0=\\frac{\\hat p-p_0}{\\sqrt{\\hat p(1-\\hat p)/n}}",
-        "Z_0=\\frac{\\hat p-p_0}{\\sqrt{p_0/n}}",
-        "Z_0=\\frac{\\hat p-p_0}{\\sqrt{p_0(1-p_0)/n}}",
-        "Z_0=\\frac{\\hat p-p_0}{p_0(1-p_0)/n}"
-      ],
-      "correct": 2,
-      "why": "Dùng sai số chuẩn theo giả thuyết không.",
-      "trap": "Tỷ lệ mẫu ở tử số; tỷ lệ giả định ở mẫu số."
+      "tex": "Z_0=\\frac{\\hat p-p_0}{\\sqrt{p_0(1-p_0)/n}}"
     },
     {
       "id": "F-L10-S02",
       "section": "L10-S02",
       "name": "Known-variance two-mean standard error",
-      "cue": "Compute the standard error of a difference between independent means with known variances.",
-      "tex": "SE=\\sqrt{\\frac{\\sigma_1^2}{n_1}+\\frac{\\sigma_2^2}{n_2}}",
-      "symbols": "$\\sigma_i^2,n_i$ are each group's population variance and sample size.",
-      "options": [
-        "SE=\\sqrt{\\frac{\\sigma_1}{n_1}+\\frac{\\sigma_2}{n_2}}",
-        "SE=\\frac{\\sigma_1^2}{n_1}+\\frac{\\sigma_2^2}{n_2}",
-        "SE=\\sqrt{\\frac{\\sigma_1^2+\\sigma_2^2}{n_1+n_2}}",
-        "SE=\\sqrt{\\frac{\\sigma_1^2}{n_1}+\\frac{\\sigma_2^2}{n_2}}"
-      ],
-      "correct": 3,
-      "why": "Phương sai của hai trung bình độc lập được cộng rồi lấy căn.",
-      "trap": "Không cộng cỡ mẫu rồi chia chung."
+      "tex": "SE=\\sqrt{\\frac{\\sigma_1^2}{n_1}+\\frac{\\sigma_2^2}{n_2}}"
     },
     {
       "id": "F-L10-S03",
       "section": "L10-S03",
       "name": "Pooled variance",
-      "cue": "Find the conventional degrees-of-freedom-weighted estimate of the common variance of two independent samples.",
-      "tex": "s_p^2=\\frac{(n_1-1)s_1^2+(n_2-1)s_2^2}{n_1+n_2-2}",
-      "symbols": "$s_i^2,n_i$ are each sample variance and size.",
-      "options": [
-        "s_p^2=\\frac{(n_1-1)s_1^2+(n_2-1)s_2^2}{n_1+n_2-2}",
-        "s_p^2=\\frac{(n_1-1)s_1^2+(n_2-1)s_2^2}{n_1+n_2}",
-        "s_p^2=\\frac{s_1^2+s_2^2}{2}",
-        "s_p^2=\\frac{n_1s_1^2+n_2s_2^2}{n_1+n_2-2}"
-      ],
-      "correct": 0,
-      "why": "Gộp các tổng bình phương trong nhóm rồi chia tổng bậc tự do.",
-      "trap": "Khi cỡ mẫu khác nhau, công thức gộp theo bậc tự do cho hai phương sai mẫu trọng số khác nhau."
+      "tex": "s_p^2=\\frac{(n_1-1)s_1^2+(n_2-1)s_2^2}{n_1+n_2-2}"
     },
     {
       "id": "F-L10-S04",
       "section": "L10-S04",
       "name": "Welch degrees of freedom",
-      "cue": "For two independent samples with unequal variances, use $a=s_1^2/n_1$ and $b=s_2^2/n_2$ to approximate Welch’s degrees of freedom.",
-      "tex": "\\nu=\\frac{(a+b)^2}{a^2/(n_1-1)+b^2/(n_2-1)}",
-      "symbols": "$a=s_1^2/n_1$ and $b=s_2^2/n_2$ are the two estimated mean variances.",
-      "options": [
-        "\\nu=\\frac{(a+b)^2}{a^2/n_1+b^2/n_2}",
-        "\\nu=\\frac{(a+b)^2}{a^2/(n_1-1)+b^2/(n_2-1)}",
-        "\\nu=\\frac{(a+b)^2}{a/(n_1-1)+b/(n_2-1)}",
-        "\\nu=n_1+n_2-2"
-      ],
-      "correct": 1,
-      "why": "Ở mẫu số, bình phương từng thành phần rồi chia cho số bậc tự do tương ứng trước khi cộng.",
-      "trap": "Không lấy bậc tự do của pooled t cho Welch."
+      "tex": "\\nu=\\frac{(a+b)^2}{a^2/(n_1-1)+b^2/(n_2-1)}"
     },
     {
       "id": "F-L10-S06",
       "section": "L10-S06",
       "name": "Paired t statistic",
-      "cue": "Form the paired t statistic for independent, approximately normal differences with unknown variance and specified null mean.",
-      "tex": "T_0=\\frac{\\bar d-\\Delta_0}{s_d/\\sqrt n}",
-      "symbols": "$\\bar d,s_d$ are the mean and SD of differences, $\\Delta_0$ the null difference and $n$ the number of pairs.",
-      "options": [
-        "T_0=\\frac{\\bar d-\\Delta_0}{s_d/\\sqrt{2n}}",
-        "T_0=\\frac{\\bar d-\\Delta_0}{s_d}",
-        "T_0=\\frac{\\bar d-\\Delta_0}{s_d/\\sqrt n}",
-        "T_0=\\frac{\\bar d-\\Delta_0}{s_d^2/\\sqrt n}"
-      ],
-      "correct": 2,
-      "why": "Một cặp cho một hiệu, nên căn cỡ mẫu là căn số cặp.",
-      "trap": "Đừng đếm cả hai quan sát của mỗi cặp thành hai đơn vị độc lập."
+      "tex": "T_0=\\frac{\\bar d-\\Delta_0}{s_d/\\sqrt n}"
     },
     {
       "id": "F-L10-S07",
       "section": "L10-S07",
       "name": "Expected Wilcoxon rank sum",
-      "cue": "Find the null mean of a group's pooled rank sum.",
-      "tex": "E(W)=\\frac{n_1(N+1)}{2}",
-      "symbols": "$W$ is the group 1 rank sum, $n_1$ its size and $N$ the pooled sample size.",
-      "options": [
-        "E(W)=\\frac{n_1N}{2}",
-        "E(W)=\\frac{n_1(n_1+1)}{2}",
-        "E(W)=\\frac{N(N+1)}{2}",
-        "E(W)=\\frac{n_1(N+1)}{2}"
-      ],
-      "correct": 3,
-      "why": "Hạng trung bình trong mẫu gộp là trung điểm của hạng đầu và cuối.",
-      "trap": "Dùng hạng gộp, không xếp hạng riêng từng nhóm."
+      "tex": "E(W)=\\frac{n_1(N+1)}{2}"
     },
     {
       "id": "F-L11-S02",
       "section": "L11-S02",
       "name": "Regression residual",
-      "cue": "Find a data point's signed vertical deviation from the fitted line.",
-      "tex": "e_i=y_i-\\hat y_i",
-      "symbols": "$y_i$ is the observed response and $\\hat y_i$ its fitted value.",
-      "options": [
-        "e_i=y_i-\\hat y_i",
-        "e_i=\\hat y_i-y_i",
-        "e_i=y_i-\\bar y",
-        "e_i=y_i+\\hat y_i"
-      ],
-      "correct": 0,
-      "why": "Phần dư dương nghĩa là điểm quan sát ở trên đường khớp.",
-      "trap": "Lấy giá trị quan sát trừ giá trị khớp tại đúng điểm đó."
+      "tex": "e_i=y_i-\\hat y_i"
     },
     {
       "id": "F-L11-S03",
       "section": "L11-S03",
       "name": "Least-squares slope",
-      "cue": "Find the fitted change in response per unit predictor from centered sums.",
-      "tex": "\\hat\\beta_1=\\frac{S_{xy}}{S_{xx}}",
-      "symbols": "$S_{xy}$ is the centered cross-product sum and $S_{xx}$ the centered predictor sum of squares.",
-      "options": [
-        "\\hat\\beta_1=\\frac{S_{xx}}{S_{xy}}",
-        "\\hat\\beta_1=\\frac{S_{xy}}{S_{xx}}",
-        "\\hat\\beta_1=\\frac{S_{xy}}{S_{yy}}",
-        "\\hat\\beta_1=\\frac{S_{xy}}{\\sqrt{S_{xx}S_{yy}}}"
-      ],
-      "correct": 1,
-      "why": "Chia tổng tích chéo cho tổng bình phương của biến giải thích.",
-      "trap": "Chuẩn hóa bằng cả hai tổng bình phương sẽ cho tương quan."
+      "tex": "\\hat\\beta_1=\\frac{S_{xy}}{S_{xx}}"
     },
     {
       "id": "F-L11-S03-2",
       "section": "L11-S03",
       "name": "Residual mean square",
-      "cue": "Find the unbiased residual mean square in a simple linear regression with intercept and common error variance.",
-      "tex": "\\MSRes=\\frac{\\SSRes}{n-2}",
-      "symbols": "$\\SSRes$ is residual sum of squares, $\\MSRes$ residual mean square and $n$ sample size.",
-      "options": [
-        "\\MSRes=\\frac{\\SSRes}{n-1}",
-        "\\MSRes=\\frac{\\SSRes}{n}",
-        "\\MSRes=\\frac{\\SSRes}{n-2}",
-        "\\MSRes=\\frac{\\SSRes}{n-3}"
-      ],
-      "correct": 2,
-      "why": "Đường hồi quy đã ước lượng hai hệ số nên chia cho n trừ hai.",
-      "trap": "Đừng dùng bậc tự do của phương sai mẫu một biến."
+      "tex": "\\MSRes=\\frac{\\SSRes}{n-2}"
     },
     {
       "id": "F-L11-S04",
       "section": "L11-S04",
       "name": "Sampling variance of the fitted slope",
-      "cue": "Quantify precision of the slope estimator at known error variance.",
-      "tex": "V(\\hat\\beta_1)=\\frac{\\sigma^2}{S_{xx}}",
-      "symbols": "$\\sigma^2$ is error variance and $S_{xx}$ predictor sum of squares about its mean.",
-      "options": [
-        "V(\\hat\\beta_1)=\\frac{\\sigma}{S_{xx}}",
-        "V(\\hat\\beta_1)=\\frac{\\sigma^2}{S_{yy}}",
-        "V(\\hat\\beta_1)=\\frac{\\sigma^2}{\\sqrt{S_{xx}}}",
-        "V(\\hat\\beta_1)=\\frac{\\sigma^2}{S_{xx}}"
-      ],
-      "correct": 3,
-      "why": "Khi phương sai sai số cố định, độ phân tán của biến giải thích càng lớn thì phương sai của ước lượng hệ số góc càng nhỏ.",
-      "trap": "Tử số là phương sai của sai số, không phải độ lệch chuẩn."
+      "tex": "V(\\hat\\beta_1)=\\frac{\\sigma^2}{S_{xx}}"
     },
     {
       "id": "F-L11-S05",
       "section": "L11-S05",
       "name": "Slope t statistic",
-      "cue": "Test the fitted slope against a specified population slope.",
-      "tex": "T_0=\\frac{\\hat\\beta_1-\\beta_{1,0}}{\\sqrt{\\MSRes/S_{xx}}}",
-      "symbols": "$\\hat\\beta_1$ is fitted slope, $\\beta_{1,0}$ null slope, $\\MSRes$ residual mean square and $S_{xx}$ centered predictor sum of squares.",
-      "options": [
-        "T_0=\\frac{\\hat\\beta_1-\\beta_{1,0}}{\\sqrt{\\MSRes/S_{xx}}}",
-        "T_0=\\frac{\\hat\\beta_1-\\beta_{1,0}}{\\MSRes/S_{xx}}",
-        "T_0=\\frac{\\hat\\beta_1-\\beta_{1,0}}{\\sqrt{\\MSRes/S_{yy}}}",
-        "T_0=\\frac{\\hat\\beta_1-\\beta_{1,0}}{\\sqrt{\\MSRes}}"
-      ],
-      "correct": 0,
-      "why": "Sai số chuẩn của hệ số góc là căn của phương sai ước lượng.",
-      "trap": "Phải tính tới độ phân tán của x trong mẫu số."
+      "tex": "T_0=\\frac{\\hat\\beta_1-\\beta_{1,0}}{\\sqrt{\\MSRes/S_{xx}}}"
     },
     {
       "id": "F-L11-S06",
       "section": "L11-S06",
       "name": "Mean-response interval",
-      "cue": "Construct a two-sided confidence interval for the mean response at a given predictor value under the normal simple linear regression model.",
-      "tex": "\\hat y_0\\pm t_{\\alpha/2,n-2}\\sqrt{\\MSRes h_0}",
-      "symbols": "$\\hat y_0$ is the fitted mean, $h_0=1/n+(x_0-\\bar x)^2/S_{xx}$ is leverage, $MS_{\\mathrm{Res}}$ is the residual mean square, $n$ is sample size and $t_{\\alpha/2,n-2}$ is the upper-tail critical value.",
-      "options": [
-        "\\hat y_0\\pm t_{\\alpha/2,n-2}\\sqrt{\\MSRes(1+h_0)}",
-        "\\hat y_0\\pm t_{\\alpha/2,n-2}\\sqrt{\\MSRes h_0}",
-        "\\hat y_0\\pm t_{\\alpha/2,n-1}\\sqrt{\\MSRes h_0}",
-        "\\hat y_0\\pm t_{\\alpha/2,n-2}\\,\\MSRes h_0"
-      ],
-      "correct": 1,
-      "why": "Khoảng cho trung bình chỉ tính bất định của đường khớp.",
-      "trap": "Số một cộng thêm thuộc khoảng dự báo cá thể."
+      "tex": "\\hat y_0\\pm t_{\\alpha/2,n-2}\\sqrt{\\MSRes h_0}"
     },
     {
       "id": "F-L11-S06-2",
       "section": "L11-S06",
       "name": "Prediction interval",
-      "cue": "Construct a two-sided prediction interval for one new independent response at a given predictor value under the normal simple linear regression model.",
-      "tex": "\\hat y_0\\pm t_{\\alpha/2,n-2}\\sqrt{\\MSRes(1+h_0)}",
-      "symbols": "$\\hat y_0$ is the fitted mean, $h_0=1/n+(x_0-\\bar x)^2/S_{xx}$ is leverage, $MS_{\\mathrm{Res}}$ is the residual mean square, $n$ is sample size and $t_{\\alpha/2,n-2}$ is the upper-tail critical value.",
-      "options": [
-        "\\hat y_0\\pm t_{\\alpha/2,n-2}\\sqrt{\\MSRes h_0}",
-        "\\hat y_0\\pm t_{\\alpha/2,n-1}\\sqrt{\\MSRes(1+h_0)}",
-        "\\hat y_0\\pm t_{\\alpha/2,n-2}\\sqrt{\\MSRes(1+h_0)}",
-        "\\hat y_0\\pm t_{\\alpha,n-2}\\sqrt{\\MSRes(1+h_0)}"
-      ],
-      "correct": 2,
-      "why": "Số một bổ sung biến động của quan sát mới ngoài bất định của đường khớp.",
-      "trap": "Bỏ số một sẽ cho khoảng của trung bình."
+      "tex": "\\hat y_0\\pm t_{\\alpha/2,n-2}\\sqrt{\\MSRes(1+h_0)}"
     },
     {
       "id": "F-L11-S07",
       "section": "L11-S07",
       "name": "Coefficient of determination from residual SS",
-      "cue": "Find the fraction of total variation explained by a fitted line with intercept from the unexplained sum of squares.",
-      "tex": "R^2=1-\\frac{\\SSRes}{SS_T}",
-      "symbols": "$\\SSRes$ is residual sum of squares and $SS_T$ total centered sum of squares.",
-      "options": [
-        "R^2=\\frac{\\SSRes}{SS_T}",
-        "R^2=1-\\frac{SS_T}{\\SSRes}",
-        "R^2=1-\\sqrt{\\frac{\\SSRes}{SS_T}}",
-        "R^2=1-\\frac{\\SSRes}{SS_T}"
-      ],
-      "correct": 3,
-      "why": "Lấy một trừ phần biến động chưa giải thích.",
-      "trap": "Tỷ số phần dư trên tổng chưa phải phần đã giải thích."
+      "tex": "R^2=1-\\frac{\\SSRes}{SS_T}"
     },
     {
       "id": "F-L11-S08",
       "section": "L11-S08",
       "name": "Sample Pearson correlation",
-      "cue": "Measure the signed linear association from centered sums.",
-      "tex": "r=\\frac{S_{xy}}{\\sqrt{S_{xx}S_{yy}}}",
-      "symbols": "$S_{xy}$ is centered cross-product sum and $S_{xx},S_{yy}$ centered sums of squares.",
-      "options": [
-        "r=\\frac{S_{xy}}{\\sqrt{S_{xx}S_{yy}}}",
-        "r=\\frac{S_{xy}}{S_{xx}S_{yy}}",
-        "r=\\frac{S_{xy}}{S_{xx}}",
-        "r=\\frac{\\lvert S_{xy}\\rvert}{\\sqrt{S_{xx}S_{yy}}}"
-      ],
-      "correct": 0,
-      "why": "Dùng căn tích hai tổng bình phương để chuẩn hóa.",
-      "trap": "Giữ dấu của tích chéo để biết hướng liên hệ."
+      "tex": "r=\\frac{S_{xy}}{\\sqrt{S_{xx}S_{yy}}}"
     },
     {
       "id": "F-L12-S03",
       "section": "L12-S03",
       "name": "One-way ANOVA null hypothesis",
-      "cue": "State the joint population-mean claim tested by one-way ANOVA.",
-      "tex": "H_0:\\mu_1=\\cdots=\\mu_a",
-      "symbols": "$\\mu_i$ is the population mean at treatment $i$ and $a$ is the number of treatments, with at least three for this comparison.",
-      "options": [
-        "H_0:\\bar y_{1.}=\\cdots=\\bar y_{a.}",
-        "H_0:\\mu_1=\\cdots=\\mu_a",
-        "H_0:\\sigma_1^2=\\cdots=\\sigma_a^2",
-        "H_0:\\mu_1=\\mu_a"
-      ],
-      "correct": 1,
-      "why": "Giả thuyết $H_0$ phát biểu rằng tất cả các trung bình tổng thể đều bằng nhau.",
-      "trap": "Phương sai bằng nhau là giả thiết mô hình, không phải mục tiêu kiểm định này."
+      "tex": "H_0:\\mu_1=\\cdots=\\mu_a"
     },
     {
       "id": "F-L12-S04",
       "section": "L12-S04",
       "name": "Between-treatment sum of squares",
-      "cue": "Quantify the variation of group means around the grand mean, accounting for group sizes.",
-      "tex": "\\SSTr=\\sum_i n_i(\\bar y_{i.}-\\bar y_{..})^2",
-      "symbols": "$n_i$ is group size, $\\bar y_{i.}$ group mean and $\\bar y_{..}$ observed grand mean.",
-      "options": [
-        "\\SSTr=\\sum_i(\\bar y_{i.}-\\bar y_{..})^2",
-        "\\SSTr=\\sum_i(n_i-1)(\\bar y_{i.}-\\bar y_{..})^2",
-        "\\SSTr=\\sum_i n_i(\\bar y_{i.}-\\bar y_{..})^2",
-        "\\SSTr=\\sum_i n_i(\\bar y_{i.}-\\bar y_{..})"
-      ],
-      "correct": 2,
-      "why": "Mỗi nhóm đóng góp độ lệch bình phương nhân với số quan sát.",
-      "trap": "Không bỏ trọng số cỡ nhóm và không dùng bậc tự do làm trọng số."
+      "tex": "\\SSTr=\\sum_i n_i(\\bar y_{i.}-\\bar y_{..})^2"
     },
     {
       "id": "F-L12-S05",
       "section": "L12-S05",
       "name": "One-way ANOVA test statistic",
-      "cue": "Form the upper-tail one-way ANOVA statistic comparing treatment and error mean squares.",
-      "tex": "F_0=\\frac{\\MSTr}{MS_E}",
-      "symbols": "$\\MSTr$ is treatment mean square, $MS_E$ error mean square, and $SS$ denotes an unscaled sum of squares.",
-      "options": [
-        "F_0=\\frac{MS_E}{\\MSTr}",
-        "F_0=\\frac{\\SSTr}{MS_E}",
-        "F_0=\\frac{\\MSTr}{SS_E}",
-        "F_0=\\frac{\\MSTr}{MS_E}"
-      ],
-      "correct": 3,
-      "why": "Khi các trung bình tổng thể khác nhau, trung bình bình phương giữa các nhóm có xu hướng tăng so với trung bình bình phương sai số.",
-      "trap": "Không dùng tổng bình phương chưa chia bậc tự do."
+      "tex": "F_0=\\frac{\\MSTr}{MS_E}"
     }
   ],
   "explain": [
