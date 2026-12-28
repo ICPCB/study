@@ -13,6 +13,9 @@ const { formulas, explain } = await source('recall.json');
 const sectionIDs = new Set(sections.map(({ id }) => id));
 
 test('solve cards use the exam right-tail critical-value notation', async () => {
+  const leftTail = /[zt](?:\^(?:2|\{2\}))?_\{(?:1-\\(?:alpha|beta)|0\.(?:975|95|90)(?=[},]))/;
+  assert.match(String.raw`z^2_{1-\alpha/2}`, leftTail);
+  assert.match(String.raw`t^{2}_{0.975,15}`, leftTail);
   const dir = new URL('./content/', import.meta.url);
   const files = (await readdir(dir)).filter((name) => /^solve-.*\.tsv$/.test(name));
   const cards = new Map();
@@ -22,13 +25,14 @@ test('solve cards use the exam right-tail critical-value notation', async () => 
       const [, key, prompt, formula, clue, , , work, mistake] = row.split('|');
       const text = [prompt, formula, clue, work, mistake].join(' ');
       cards.set(key, text);
-      assert.doesNotMatch(text, /[zt]_\{(?:1-\\(?:alpha|beta)|0\.(?:975|95|90)(?=[},]))/, key);
+      assert.doesNotMatch(text, leftTail, key);
       assert.doesNotMatch(text, /cumulative\s+0\.\d+|lower-tail standard normal quantile|F_\{[^}]*\\alpha/, key);
     }
   }
   const expected = {
     'clt-reverse': String.raw`z_{0.10}`,
     'unknown-mean-limit': String.raw`t_{0.025,15}`,
+    'conservative-size': String.raw`z^2_{\alpha/2}`,
     'variance-limit': String.raw`L_{\sigma^2}=\frac{(n-1)s^2}{\chi^2_{\alpha/2,n-1}}\qquad U_{\sigma^2}=\frac{(n-1)s^2}{\chi^2_{1-\alpha/2,n-1}}`,
     'sd-limit': String.raw`\chi^2_{1-\alpha/2,n-1}`,
     'chi-upper-stat': String.raw`u_0>\chi^2_{\alpha,n-1}`,
